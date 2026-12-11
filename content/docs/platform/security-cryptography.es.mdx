@@ -1,0 +1,47 @@
+---
+title: Estado de la criptografía
+icon: ShieldCheck
+description: Qué criptografía usa SafeCircle hoy, qué es poscuántico, qué está planeado y qué no se ha medido.
+---
+
+Esta página recoge solo lo que es cierto hoy y, cuando se trata de una medición, cuándo se hizo. No afirma que SafeCircle sea "a prueba de ordenadores cuánticos" ni "totalmente poscuántico". No lo es.
+
+## Resumen
+
+| Área | Qué se usa | Estado |
+|---|---|---|
+| Transporte | TLS 1.3 hacia `api.safecircle.tech`, con el intercambio de claves híbrido `X25519MLKEM768` en el servidor | Servidor: en producción (verificado el 2026-12-03). Compatibilidad del cliente: aún sin medir |
+| Tokens | HMAC-SHA256 con secretos del servidor de al menos 32 caracteres | En producción |
+| Firmas de eventos de riesgo | v1: ECDSA P-256. v2: ECDSA P-256 más ML-DSA-65 | v1: en producción. v2: planeado / en desarrollo, sin desplegar y ninguna app lo envía todavía |
+| Passkeys y Apple App Attest | WebAuthn y App Attest, controlados por la plataforma | Clásico, no poscuántico. Fuera del control de SafeCircle |
+| Datos en reposo | No se describen en esta página | Sin medir |
+
+## Transporte
+
+El servidor en `api.safecircle.tech` negocia el intercambio de claves híbrido `X25519MLKEM768` para TLS 1.3. Lo comprobamos con una sonda de OpenSSL el 2026-12-03. Un intercambio híbrido combina un intercambio de claves clásico con ML-KEM, que es poscuántico, así que una conexión grabada sigue protegida frente a un futuro ordenador cuántico mientras resista cualquiera de las dos partes.
+
+Si un teléfono o navegador concreto ofrece ese grupo **todavía no se ha medido**. Depende del sistema operativo y de la biblioteca TLS de la app. Cuando un dispositivo no lo ofrece, la conexión sigue usando TLS 1.3 con un intercambio de claves clásico. Por eso decimos "cuando tu dispositivo lo admite", no "siempre".
+
+## Tokens
+
+Los tokens familiares y de invitación, y la comparación de secretos en tiempo constante, usan HMAC-SHA256 con secretos del servidor. HMAC es una construcción simétrica y no es una construcción conocida como vulnerable a la computación cuántica con este tamaño de clave. El servidor exige secretos de al menos 32 caracteres. No indicamos una fortaleza en bits.
+
+## Firmas de eventos de riesgo
+
+Un dispositivo del menor firma cada evento de riesgo para que el servidor no pueda inventarlo ni alterarlo sin que se detecte. Esto protege solo la integridad, no la confidencialidad.
+
+- **Protocolo v1 (en producción):** ECDSA P-256 con SHA-256. Es una firma clásica, así que un atacante cuántico futuro podría falsificar eventos de un dispositivo cuya clave conozca. Los eventos se conservan como máximo 7 días.
+- **Protocolo v2 (planeado / en desarrollo):** ECDSA P-256 más ML-DSA-65, y deben verificarse ambas. Está implementado en la rama del backend pero **sin desplegar**, y ninguna app lo envía todavía. Hasta que una versión de la app del menor envíe eventos v2 y se despliegue el backend, considéralo un plan.
+
+## Passkeys y Apple App Attest
+
+Las passkeys (WebAuthn) y Apple App Attest las implementan el sistema operativo y el navegador, no SafeCircle. Hoy usan criptografía clásica. SafeCircle no puede hacerlas poscuánticas y no hace ninguna afirmación poscuántica sobre ellas. (Todavía no hay app para iOS, consulta [iOS](/es/docs/platform/ios/overview).)
+
+## Datos en reposo
+
+Esta página no afirma nada sobre cómo se cifran los datos almacenados. Para saber qué se guarda y durante cuánto tiempo, consulta [Datos y privacidad](/es/docs/developers/data-and-privacy) y [Limitaciones conocidas](/es/docs/support/known-limitations).
+
+## Relacionado
+
+- [Limitaciones conocidas](/es/docs/support/known-limitations)
+- [Autenticación](/es/docs/developers/authentication)

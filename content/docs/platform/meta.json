@@ -11,6 +11,7 @@
     "parent-app",
     "search",
     "ios",
-    "canopy-os"
+    "canopy-os",
+    "security-cryptography"
   ]
 }

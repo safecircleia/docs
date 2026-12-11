@@ -1,0 +1,47 @@
+---
+title: Cryptography status
+icon: ShieldCheck
+description: Which cryptography SafeCircle uses today, what is post-quantum, what is planned and what has not been measured.
+---
+
+This page states only what is true today and, where it is a measurement, when it was made. It does not claim that SafeCircle is "quantum-proof" or "fully post-quantum". It is not.
+
+## Summary
+
+| Area | What is used | Status |
+|---|---|---|
+| Transport | TLS 1.3 to `api.safecircle.tech`, with the hybrid `X25519MLKEM768` key exchange on the server side | Server: shipped (verified 2026-12-03). Client support: not yet measured |
+| Tokens | HMAC-SHA256 with server secrets of at least 32 characters | Shipped |
+| Risk-event signatures | v1: ECDSA P-256. v2: ECDSA P-256 plus ML-DSA-65 | v1: shipped. v2: planned / in development, not deployed, no app sends it yet |
+| Passkeys and Apple App Attest | WebAuthn and App Attest, controlled by the platform | Classical, not post-quantum. Not under SafeCircle's control |
+| Data at rest | Not described on this page | Not measured |
+
+## Transport
+
+The server at `api.safecircle.tech` negotiates the hybrid `X25519MLKEM768` key exchange for TLS 1.3. We checked this with an OpenSSL probe on 2026-12-03. A hybrid exchange combines a classical key exchange with the post-quantum ML-KEM, so a recorded connection stays protected against a future quantum computer as long as either part holds.
+
+Whether a given phone or browser offers that group is **not yet measured**. It depends on the operating system and the TLS library of the app. Where a device does not offer it, the connection still uses TLS 1.3 with a classical key exchange. Say "where your device supports it", not "always".
+
+## Tokens
+
+Family and invitation tokens, and the constant-time comparison of secrets, use HMAC-SHA256 with server-side secrets. HMAC is a symmetric construction and is not a known quantum-vulnerable construction at this key size. The server requires secrets of at least 32 characters. We do not state a bit strength for them.
+
+## Risk-event signatures
+
+A child device signs each risk event so the server cannot invent or alter one without detection. This protects integrity only. It does not provide confidentiality.
+
+- **Protocol v1 (shipped):** ECDSA P-256 with SHA-256. This is a classical signature, so a future quantum attacker could forge events for a known device key. Events are kept for at most 7 days.
+- **Protocol v2 (planned / in development):** ECDSA P-256 plus ML-DSA-65, both of which must verify. It is implemented in the backend branch but **not deployed**, and no app sends it yet. Until a child app release sends v2 events and the backend is deployed, treat this as a plan.
+
+## Passkeys and Apple App Attest
+
+Passkeys (WebAuthn) and Apple App Attest are implemented by the operating system and the browser, not by SafeCircle. They use classical cryptography today. SafeCircle cannot make them post-quantum and makes no post-quantum claim about them. (There is no iOS app yet, see [iOS](/en/docs/platform/ios/overview).)
+
+## Data at rest
+
+This page makes no claim about how stored data is encrypted. For what is stored and for how long, see [Data and privacy](/en/docs/developers/data-and-privacy) and [Known limitations](/en/docs/support/known-limitations).
+
+## Related
+
+- [Known limitations](/en/docs/support/known-limitations)
+- [Authentication](/en/docs/developers/authentication)
