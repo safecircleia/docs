@@ -4,23 +4,35 @@ icon: ShieldCheck
 description: Which cryptography SafeCircle uses today, what is post-quantum, what is planned and what has not been measured.
 ---
 
-This page states only what is true today and, where it is a measurement, when it was made. It does not claim that SafeCircle is "quantum-proof" or "fully post-quantum". It is not.
+This page states only what is true today and, where it is a measurement, when it was made. It does not claim that SafeCircle is protected against quantum computers end to end. It is not: several parts below are classical today.
 
 ## Summary
 
 | Area | What is used | Status |
 |---|---|---|
-| Transport | TLS 1.3 to `api.safecircle.tech`, with the hybrid `X25519MLKEM768` key exchange on the server side | Server: shipped (verified 2026-12-03). Client support: not yet measured |
+| Transport, server | TLS 1.3 to `api.safecircle.tech`, hybrid `X25519MLKEM768` negotiated | Shipped, measured 2026-12-12 |
+| Transport, Android apps | Classical X25519 today. The hybrid group is not offered | Measured on API 37 only, other API levels unmeasured |
+| Transport, parent iOS app | Hybrid offered on iOS 26.5, not offered on iOS 18.6 | Measured on simulators, iOS 26.0 unmeasured. Child iOS unmeasured |
 | Tokens | HMAC-SHA256 with server secrets of at least 32 characters | Shipped |
-| Risk-event signatures | v1: ECDSA P-256. v2: ECDSA P-256 plus ML-DSA-65 | v1: shipped. v2: planned / in development, not deployed, no app sends it yet |
+| Risk-event signatures | v1: ECDSA P-256. v2: ECDSA P-256 plus ML-DSA-65 | v1: shipped. v2: implemented in code, not deployed, no app sends it yet |
 | Passkeys and Apple App Attest | WebAuthn and App Attest, controlled by the platform | Classical, not post-quantum. Not under SafeCircle's control |
 | Data at rest | Not described on this page | Not measured |
 
 ## Transport
 
-The server at `api.safecircle.tech` negotiates the hybrid `X25519MLKEM768` key exchange for TLS 1.3. We checked this with an OpenSSL probe on 2026-12-03. A hybrid exchange combines a classical key exchange with the post-quantum ML-KEM, so a recorded connection stays protected against a future quantum computer as long as either part holds.
+All measurements below were made on 2026-12-12. The question is whether each client offers the hybrid `X25519MLKEM768` group in its TLS 1.3 ClientHello. A hybrid exchange combines a classical key exchange with the post-quantum ML-KEM.
 
-Whether a given phone or browser offers that group is **not yet measured**. It depends on the operating system and the TLS library of the app. Where a device does not offer it, the connection still uses TLS 1.3 with a classical key exchange. Say "where your device supports it", not "always".
+| Client | Result | Status |
+|---|---|---|
+| Server (`api.safecircle.tech`) | Negotiates `X25519MLKEM768` with an OpenSSL 4.1.0 client | Measured, shipped |
+| Android apps (parent and child share the platform TLS stack), API 37 emulator | Offers x25519, secp256r1 and secp384r1 only. **No hybrid**, so connections use classical X25519 | Measured on one emulator image |
+| Android, API 24 to 36 | Not measured. No assumption is made | Unmeasured |
+| Parent iOS app, iOS 26.5 simulator | Offers `X25519MLKEM768` | Measured |
+| Parent iOS app, iOS 18.6 simulator | No hybrid (not a supported target, extra data) | Measured |
+| Parent iOS app, iOS 26.0 | Not measured | Unmeasured |
+| Child iOS app | Not measured | Unmeasured |
+
+Android's TLS stack can be updated separately from the OS, and the Android probe used the platform HTTP client rather than the apps' own client, so results on real devices may differ. iOS results come from simulators, not real devices. Because the Android apps do not offer the hybrid group, Android connections to SafeCircle are **not** protected by post-quantum key exchange today, although they are still encrypted with TLS 1.3.
 
 ## Tokens
 
@@ -31,7 +43,7 @@ Family and invitation tokens, and the constant-time comparison of secrets, use H
 A child device signs each risk event so the server cannot invent or alter one without detection. This protects integrity only. It does not provide confidentiality.
 
 - **Protocol v1 (shipped):** ECDSA P-256 with SHA-256. This is a classical signature, so a future quantum attacker could forge events for a known device key. Events are kept for at most 7 days.
-- **Protocol v2 (planned / in development):** ECDSA P-256 plus ML-DSA-65, both of which must verify. It is implemented in the backend branch but **not deployed**, and no app sends it yet. Until a child app release sends v2 events and the backend is deployed, treat this as a plan.
+- **Protocol v2 (implemented in code, not deployed):** ECDSA P-256 plus ML-DSA-65, both of which must verify. It exists in the backend code but is **not deployed**, and no app sends it yet. Until the backend is deployed and a child app release sends v2 events, treat it as a plan.
 
 ## Passkeys and Apple App Attest
 

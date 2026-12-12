@@ -4,23 +4,35 @@ icon: ShieldCheck
 description: Qué criptografía usa SafeCircle hoy, qué es poscuántico, qué está planeado y qué no se ha medido.
 ---
 
-Esta página recoge solo lo que es cierto hoy y, cuando se trata de una medición, cuándo se hizo. No afirma que SafeCircle sea "a prueba de ordenadores cuánticos" ni "totalmente poscuántico". No lo es.
+Esta página recoge solo lo que es cierto hoy y, cuando se trata de una medición, cuándo se hizo. No afirma que SafeCircle esté protegido de extremo a extremo frente a los ordenadores cuánticos. No lo está: varias partes de abajo son clásicas hoy.
 
 ## Resumen
 
 | Área | Qué se usa | Estado |
 |---|---|---|
-| Transporte | TLS 1.3 hacia `api.safecircle.tech`, con el intercambio de claves híbrido `X25519MLKEM768` en el servidor | Servidor: en producción (verificado el 2026-12-03). Compatibilidad del cliente: aún sin medir |
+| Transporte, servidor | TLS 1.3 hacia `api.safecircle.tech`, se negocia el híbrido `X25519MLKEM768` | En producción, medido el 2026-12-12 |
+| Transporte, apps Android | X25519 clásico hoy. No se ofrece el grupo híbrido | Medido solo en API 37, el resto de versiones de API sin medir |
+| Transporte, app para padres de iOS | Híbrido ofrecido en iOS 26.5, no ofrecido en iOS 18.6 | Medido en simuladores, iOS 26.0 sin medir. App del menor en iOS sin medir |
 | Tokens | HMAC-SHA256 con secretos del servidor de al menos 32 caracteres | En producción |
-| Firmas de eventos de riesgo | v1: ECDSA P-256. v2: ECDSA P-256 más ML-DSA-65 | v1: en producción. v2: planeado / en desarrollo, sin desplegar y ninguna app lo envía todavía |
+| Firmas de eventos de riesgo | v1: ECDSA P-256. v2: ECDSA P-256 más ML-DSA-65 | v1: en producción. v2: implementado en el código, sin desplegar y ninguna app lo envía todavía |
 | Passkeys y Apple App Attest | WebAuthn y App Attest, controlados por la plataforma | Clásico, no poscuántico. Fuera del control de SafeCircle |
 | Datos en reposo | No se describen en esta página | Sin medir |
 
 ## Transporte
 
-El servidor en `api.safecircle.tech` negocia el intercambio de claves híbrido `X25519MLKEM768` para TLS 1.3. Lo comprobamos con una sonda de OpenSSL el 2026-12-03. Un intercambio híbrido combina un intercambio de claves clásico con ML-KEM, que es poscuántico, así que una conexión grabada sigue protegida frente a un futuro ordenador cuántico mientras resista cualquiera de las dos partes.
+Todas las mediciones de abajo se hicieron el 2026-12-12. La pregunta es si cada cliente ofrece el grupo híbrido `X25519MLKEM768` en su ClientHello de TLS 1.3. Un intercambio híbrido combina un intercambio de claves clásico con ML-KEM, que es poscuántico.
 
-Si un teléfono o navegador concreto ofrece ese grupo **todavía no se ha medido**. Depende del sistema operativo y de la biblioteca TLS de la app. Cuando un dispositivo no lo ofrece, la conexión sigue usando TLS 1.3 con un intercambio de claves clásico. Por eso decimos "cuando tu dispositivo lo admite", no "siempre".
+| Cliente | Resultado | Estado |
+|---|---|---|
+| Servidor (`api.safecircle.tech`) | Negocia `X25519MLKEM768` con un cliente OpenSSL 4.1.0 | Medido, en producción |
+| Apps Android (la de padres y la del menor comparten la pila TLS de la plataforma), emulador API 37 | Ofrece solo x25519, secp256r1 y secp384r1. **Sin híbrido**, así que las conexiones usan X25519 clásico | Medido en una sola imagen de emulador |
+| Android, API 24 a 36 | No medido. No se supone nada | Sin medir |
+| App para padres de iOS, simulador iOS 26.5 | Ofrece `X25519MLKEM768` | Medido |
+| App para padres de iOS, simulador iOS 18.6 | Sin híbrido (no es una versión compatible, dato extra) | Medido |
+| App para padres de iOS, iOS 26.0 | No medido | Sin medir |
+| App del menor en iOS | No medido | Sin medir |
+
+La pila TLS de Android puede actualizarse por separado del sistema operativo, y la sonda de Android usó el cliente HTTP de la plataforma y no el de las apps, así que los resultados en dispositivos reales pueden diferir. Los resultados de iOS vienen de simuladores, no de dispositivos reales. Como las apps Android no ofrecen el grupo híbrido, las conexiones de Android con SafeCircle **no** están protegidas hoy por un intercambio de claves poscuántico, aunque siguen cifradas con TLS 1.3.
 
 ## Tokens
 
@@ -31,7 +43,7 @@ Los tokens familiares y de invitación, y la comparación de secretos en tiempo 
 Un dispositivo del menor firma cada evento de riesgo para que el servidor no pueda inventarlo ni alterarlo sin que se detecte. Esto protege solo la integridad, no la confidencialidad.
 
 - **Protocolo v1 (en producción):** ECDSA P-256 con SHA-256. Es una firma clásica, así que un atacante cuántico futuro podría falsificar eventos de un dispositivo cuya clave conozca. Los eventos se conservan como máximo 7 días.
-- **Protocolo v2 (planeado / en desarrollo):** ECDSA P-256 más ML-DSA-65, y deben verificarse ambas. Está implementado en la rama del backend pero **sin desplegar**, y ninguna app lo envía todavía. Hasta que una versión de la app del menor envíe eventos v2 y se despliegue el backend, considéralo un plan.
+- **Protocolo v2 (implementado en el código, sin desplegar):** ECDSA P-256 más ML-DSA-65, y deben verificarse ambas. Existe en el código del backend pero está **sin desplegar**, y ninguna app lo envía todavía. Hasta que se despliegue el backend y una versión de la app del menor envíe eventos v2, considéralo un plan.
 
 ## Passkeys y Apple App Attest
 
