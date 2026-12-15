@@ -11,10 +11,10 @@ This page states only what is true today and, where it is a measurement, when it
 | Area | What is used | Status |
 |---|---|---|
 | Transport, server | TLS 1.3 to `api.safecircle.tech`, hybrid `X25519MLKEM768` negotiated | Shipped, measured 2026-12-12 |
-| Transport, Android apps | Classical X25519 today. The hybrid group is not offered | Measured on API 37 only, other API levels unmeasured |
+| Transport, Android apps | Child 1.5.7 and parent 0.14 bundle a TLS provider (Conscrypt) that offers the hybrid group. Earlier versions: classical X25519 | Tested on one API 35 emulator only. Not measured on a real device |
 | Transport, parent iOS app | Hybrid offered on iOS 26.5, not offered on iOS 18.6 | Measured on simulators, iOS 26.0 unmeasured. Child iOS unmeasured |
 | Tokens | HMAC-SHA256 with server secrets of at least 32 characters | Shipped |
-| Risk-event signatures | v1: ECDSA P-256. v2: ECDSA P-256 plus ML-DSA-65 | v1: shipped. v2: the server verifies it (deployed 2026-12-14). No public app release sends it yet |
+| Risk-event signatures | v1: ECDSA P-256. v2: ECDSA P-256 plus ML-DSA-65 | v1: shipped. v2: the server verifies it (deployed 2026-12-14). Child 1.5.7 includes the signer; how many devices use it is not measured |
 | Passkeys and Apple App Attest | WebAuthn and App Attest, controlled by the platform | Classical, not post-quantum. Not under SafeCircle's control |
 | Data at rest | Not described on this page | Not measured |
 
@@ -25,14 +25,15 @@ All measurements below were made on 2026-12-12. The question is whether each cli
 | Client | Result | Status |
 |---|---|---|
 | Server (`api.safecircle.tech`) | Negotiates `X25519MLKEM768` with an OpenSSL 4.1.0 client | Measured, shipped |
-| Android apps (parent and child share the platform TLS stack), API 37 emulator | Offers x25519, secp256r1 and secp384r1 only. **No hybrid**, so connections use classical X25519 | Measured on one emulator image |
-| Android, API 24 to 36 | Not measured. No assumption is made | Unmeasured |
+| Android child 1.5.7 and parent 0.14 (the apps' own HTTP client), API 35 emulator | Offers `X25519MLKEM768` and completes a real request to the backend | Measured 2026-12-15 on one emulator image, in the apps' automated tests. Not measured on a real device |
+| Android child 1.5.6, parent 0.13 and earlier (platform TLS stack), API 37 emulator | Offers x25519, secp256r1 and secp384r1 only. **No hybrid**, so connections use classical X25519 | Measured 2026-12-12 on one emulator image, with the platform HTTP client and not the apps' own |
+| Android, other API levels and real devices | Not measured. No assumption is made | Unmeasured |
 | Parent iOS app, iOS 26.5 simulator | Offers `X25519MLKEM768` | Measured |
 | Parent iOS app, iOS 18.6 simulator | No hybrid (not a supported target, extra data) | Measured |
 | Parent iOS app, iOS 26.0 | Not measured | Unmeasured |
 | Child iOS app | Not measured | Unmeasured |
 
-Android's TLS stack can be updated separately from the OS, and the Android probe used the platform HTTP client rather than the apps' own client, so results on real devices may differ. iOS results come from simulators, not real devices. Because the Android apps do not offer the hybrid group, Android connections to SafeCircle are **not** protected by post-quantum key exchange today, although they are still encrypted with TLS 1.3.
+Android results come from emulators. Android's TLS stack can be updated separately from the OS, and real devices may differ, so SafeCircle does **not** claim that Android connections are protected by post-quantum key exchange. They are encrypted with TLS 1.3 either way. iOS results come from simulators, not real devices.
 
 ## Tokens
 
@@ -43,7 +44,7 @@ Family and invitation tokens, and the constant-time comparison of secrets, use H
 A child device signs each risk event so the server cannot invent or alter one without detection. This protects integrity only. It does not provide confidentiality.
 
 - **Protocol v1 (shipped):** ECDSA P-256 with SHA-256. This is a classical signature, so a future quantum attacker could forge events for a known device key. Events are kept for at most 7 days.
-- **Protocol v2 (server side deployed, no public app sends it yet):** ECDSA P-256 plus ML-DSA-65, both of which must verify. The backend has verified v2 events since 2026-12-14. A child app that signs with ML-DSA-65 exists, but it has so far only been in internal testing, so until a public child app release sends v2 events, real events are still signed with v1 only and the classical-signature caveat above applies to them.
+- **Protocol v2 (server deployed, child app 1.5.7 includes the signer):** ECDSA P-256 plus ML-DSA-65, both of which must verify. The backend has verified v2 events since 2026-12-14, and child app 1.5.7 includes the ML-DSA-65 signer; a v2-signed event from a release build of the child app was produced in testing. Older child builds, and devices that have not registered an ML-DSA key, still sign with v1, so the classical-signature caveat above still applies to them. How many devices have updated is not measured.
 
 ## Passkeys and Apple App Attest
 
