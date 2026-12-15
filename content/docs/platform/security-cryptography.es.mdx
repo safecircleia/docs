@@ -14,7 +14,7 @@ Esta página recoge solo lo que es cierto hoy y, cuando se trata de una medició
 | Transporte, apps Android | X25519 clásico hoy. No se ofrece el grupo híbrido | Medido solo en API 37, el resto de versiones de API sin medir |
 | Transporte, app para padres de iOS | Híbrido ofrecido en iOS 26.5, no ofrecido en iOS 18.6 | Medido en simuladores, iOS 26.0 sin medir. App del menor en iOS sin medir |
 | Tokens | HMAC-SHA256 con secretos del servidor de al menos 32 caracteres | En producción |
-| Firmas de eventos de riesgo | v1: ECDSA P-256. v2: ECDSA P-256 más ML-DSA-65 | v1: en producción. v2: implementado en el código, sin desplegar y ninguna app lo envía todavía |
+| Firmas de eventos de riesgo | v1: ECDSA P-256. v2: ECDSA P-256 más ML-DSA-65 | v1: en producción. v2: el servidor lo verifica (desplegado el 2026-12-14). Ninguna versión pública de la app lo envía todavía |
 | Passkeys y Apple App Attest | WebAuthn y App Attest, controlados por la plataforma | Clásico, no poscuántico. Fuera del control de SafeCircle |
 | Datos en reposo | No se describen en esta página | Sin medir |
 
@@ -43,7 +43,7 @@ Los tokens familiares y de invitación, y la comparación de secretos en tiempo 
 Un dispositivo del menor firma cada evento de riesgo para que el servidor no pueda inventarlo ni alterarlo sin que se detecte. Esto protege solo la integridad, no la confidencialidad.
 
 - **Protocolo v1 (en producción):** ECDSA P-256 con SHA-256. Es una firma clásica, así que un atacante cuántico futuro podría falsificar eventos de un dispositivo cuya clave conozca. Los eventos se conservan como máximo 7 días.
-- **Protocolo v2 (implementado en el código, sin desplegar):** ECDSA P-256 más ML-DSA-65, y deben verificarse ambas. Existe en el código del backend pero está **sin desplegar**, y ninguna app lo envía todavía. Hasta que se despliegue el backend y una versión de la app del menor envíe eventos v2, considéralo un plan.
+- **Protocolo v2 (servidor desplegado, ninguna app pública lo envía todavía):** ECDSA P-256 más ML-DSA-65, y deben verificarse ambas. El backend verifica eventos v2 desde el 2026-12-14. Existe una app del menor que firma con ML-DSA-65, pero hasta ahora solo ha estado en pruebas internas, así que mientras una versión pública de la app del menor no envíe eventos v2, los eventos reales siguen firmándose solo con v1 y la advertencia sobre firmas clásicas de arriba se aplica a ellos.
 
 ## Passkeys y Apple App Attest
 
