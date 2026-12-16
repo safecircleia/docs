@@ -1,4 +1,25 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/safecircleia/vigil/main/docs/assets/safecircle-logo.png" alt="SafeCircle" height="64">
+
 # SafeCircle Docs
+
+**Documentation for SafeCircle.**
+The parent dashboard, the Android apps, the private beta and the developer API, in English and Spanish.
+
+[Website](https://safecircle.tech) · [Dashboard](https://github.com/safecircleia/dashboard) · [Backend](https://github.com/safecircleia/backend)
+
+</div>
+
+<p align="center">
+  <img alt="framework" src="https://img.shields.io/badge/framework-Next.js%2016-black.svg">
+  <img alt="docs" src="https://img.shields.io/badge/docs-Fumadocs-0f172a.svg">
+  <img alt="content" src="https://img.shields.io/badge/content-MDX-1b1f24.svg">
+  <img alt="languages" src="https://img.shields.io/badge/languages-EN%20%7C%20ES-blue.svg">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-green.svg">
+</p>
+
+---
 
 Documentation for [SafeCircle](https://safecircle.tech): the parent dashboard, the Android child and parent apps, the private beta and the developer API. Built with Next.js 16 and [Fumadocs](https://fumadocs.dev), in English and Spanish. The UI is ported from the SafeCircle dashboard (the "bleh" design system).
 
@@ -77,3 +98,7 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<p align="center">Part of <a href="https://safecircle.tech">SafeCircle</a></p>
