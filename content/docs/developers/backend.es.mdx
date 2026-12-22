@@ -74,7 +74,7 @@ Las tablas principales, todas en PostgreSQL:
 | `children` | El perfil de un menor, perteneciente a un padre o madre |
 | `devices` | Un dispositivo de menor vinculado y su token de dispositivo |
 | `pairing_tokens` | Códigos de vinculación de 6 dígitos y corta duración |
-| `alerts` | Una fila por alerta: nivel de riesgo, categorías, confianza, razonamiento, app de origen, hora de lectura |
+| `alerts` | Una fila por alerta: nivel de riesgo, categoría, confianza, hora, razonamiento y app de origen (ambos vacíos en las alertas de la app del menor actual), hora de lectura |
 | `push_tokens` | Los tokens push registrados de un padre o madre |
 | `notification_preferences` | Preferencias de alertas por padre o madre y por hijo |
 | `app_settings` | Ajustes en tiempo de ejecución, como el interruptor de registro |
@@ -88,11 +88,11 @@ Hijos, dispositivos, alertas, códigos de vinculación, tokens push y preferenci
 <Steps>
   <Step>
     ### Detección en el dispositivo
-    El Servicio de accesibilidad de la app del menor lee el texto visible en las apps compatibles y mantiene un búfer continuo por app. El modelo local lo clasifica. No se envía nada a menos que el riesgo supere un umbral. Tras una alerta de una app, la app del menor espera **5 minutos** antes de enviar otra de la misma app.
+    El Servicio de accesibilidad de la app del menor lee el texto visible en las apps compatibles y mantiene un búfer continuo por app. El modelo local lo clasifica. No se envía nada a menos que el riesgo supere un umbral. Tras analizar una app, la app del menor espera **5 minutos** antes de volver a analizarla.
   </Step>
   <Step>
     ### Se envía la alerta
-    La app del menor llama a `alerts.create` con su `x-device-token`. La carga incluye un nivel de riesgo (`medium` o `high`), las categorías, una confianza de 0 a 1, una nota breve (actualmente un resumen de las categorías) y el nombre de paquete de la app de origen. No incluye la conversación.
+    La app del menor envía las alertas con `riskEvents.submit` cuando puede firmarlas, y con `alerts.create` si no puede. Ambas llevan un nivel de riesgo (`medium` o `high`), una categoría, una confianza de 0 a 1 y la hora. Ninguna incluye la conversación. La app del menor actual envía los valores `reasoning` y `appSource` vacíos a `alerts.create`.
   </Step>
   <Step>
     ### El backend la guarda

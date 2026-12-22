@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 295" width="860" height="295" role="img" aria-label="How the child app decides whether an app can open">
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;fill:#1e293b}
+.t{font-size:15px;font-weight:600}
+.s{font-size:12px;fill:#334155}
+.lbl{font-size:12px;fill:#475569}
+</style>
+<rect x="0" y="0" width="860" height="295" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="20" y="50" width="118" height="146" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="79.0" y="74" text-anchor="middle" class="t">1</text>
+<text x="79.0" y="97" text-anchor="middle" class="s">Dialer,</text>
+<text x="79.0" y="114" text-anchor="middle" class="s">emergency,</text>
+<text x="79.0" y="131" text-anchor="middle" class="s">Google and</text>
+<text x="79.0" y="148" text-anchor="middle" class="s">Android</text>
+<text x="79.0" y="165" text-anchor="middle" class="s">messages</text>
+<text x="79.0" y="218" text-anchor="middle" class="lbl">Always allowed</text>
+<rect x="152" y="50" width="118" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="211.0" y="74" text-anchor="middle" class="t">2</text>
+<text x="211.0" y="97" text-anchor="middle" class="s">Parent lock</text>
+<text x="211.0" y="218" text-anchor="middle" class="lbl">Phone locked</text>
+<rect x="284" y="50" width="118" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="343.0" y="74" text-anchor="middle" class="t">3</text>
+<text x="343.0" y="97" text-anchor="middle" class="s">Downtime</text>
+<text x="343.0" y="218" text-anchor="middle" class="lbl">Downtime</text>
+<rect x="416" y="50" width="118" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="475.0" y="74" text-anchor="middle" class="t">4</text>
+<text x="475.0" y="97" text-anchor="middle" class="s">App turned</text>
+<text x="475.0" y="114" text-anchor="middle" class="s">off</text>
+<text x="475.0" y="218" text-anchor="middle" class="lbl">App not allowed</text>
+<rect x="548" y="50" width="118" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="607.0" y="74" text-anchor="middle" class="t">5</text>
+<text x="607.0" y="97" text-anchor="middle" class="s">App time used</text>
+<text x="607.0" y="114" text-anchor="middle" class="s">up</text>
+<text x="607.0" y="218" text-anchor="middle" class="lbl">App time is up</text>
+<rect x="680" y="50" width="118" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="739.0" y="74" text-anchor="middle" class="t">6</text>
+<text x="739.0" y="97" text-anchor="middle" class="s">Daily time</text>
+<text x="739.0" y="114" text-anchor="middle" class="s">used up</text>
+<text x="739.0" y="218" text-anchor="middle" class="lbl">Screen time is</text>
+<text x="739.0" y="234" text-anchor="middle" class="lbl">up</text>
+<text x="20" y="275" class="lbl">Checked when an app opens, then every 30 seconds. Under each check: the message the child sees when it blocks.</text>
+</svg>

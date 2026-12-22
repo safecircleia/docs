@@ -25,11 +25,11 @@ Open an alert from the list to see its details.
 |---|---|
 | **Risk level** | High or medium, plus a **Read** / **Unread** badge |
 | **Child** | Which child's device it came from |
-| **Source app** | The app where the signal was detected |
+| **Source app** | The app where the signal was detected. Alerts from the current child app don't include it, so this is empty for them |
 | **Confidence** | How sure the model is, from 0 to 100% |
 | **Detected** | When it was detected |
-| **Categories** | One or more risk labels from the model |
-| **AI Reasoning** | A short note on why it was flagged. For now this is a plain summary of the detected categories (for example, *Detected: grooming*). It never quotes the conversation |
+| **Categories** | The risk label from the model. Alerts from the current child app carry one |
+| **AI Reasoning** | The note on the alert. Alerts from the current child app have no note, so this section is empty for them. An alert never quotes the conversation |
 
 ## Finding alerts
 

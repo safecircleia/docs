@@ -10,17 +10,27 @@ This page describes what the code stores today. For the parent-facing view, see 
 
 The AI model runs **on the child's device**. The child app reads visible text locally and keeps a rolling buffer in memory to classify it. The backend has no field for message text.
 
-When risk is detected, the app sends one alert:
+When risk is detected, the app sends one alert through one of two API endpoints, `riskEvents.submit` or `alerts.create`:
 
 | Field | Meaning |
 |---|---|
 | `riskLevel` | `medium` or `high` |
-| `categories` | One or more category labels |
+| `category` | One category label |
 | `confidence` | A number from 0 to 1 |
-| `reasoning` | A short note. The current child app sends a summary of the categories, such as `Detected: grooming`, not model-written text |
-| `appSource` | The package name of the app where it happened |
+| `occurredAt` | When the risk was detected |
+| `reasoning` and `appSource` | Empty strings from the current child app. Older app versions sent a note and the package name of the app |
 
-The backend stores these as received, after removing HTML tags and null bytes. `reasoning` is free text that the API accepts as sent, so it is stored as received.
+The child app sends no message text, no model-written explanation and no contact names. The backend stores the text fields only as they were received from older app versions, after removing HTML tags and null bytes.
+
+The child app also sends these, on its own schedule:
+
+| Data | When | Meaning |
+|---|---|---|
+| Device status | About every 15 minutes | Battery level, whether the phone is charging, whether the Accessibility Service, screen lock and web-filter VPN are on, and whether the AI model is ready |
+| Installed apps | When the list changes, and at least once a day | The name and package name of each app with a launcher icon, so you can choose apps in rules |
+| Daily app usage | Once you have set a screen-time rule and usage access is on | Seconds of foreground time for each app today, up to 300 apps |
+| Blocked sites | When the web filter blocks a name | The blocked name, why it was blocked (your list or a category) and how many times, for today and yesterday |
+| Time requests | When the child taps **Ask for more time** | The reason (daily or app) and, for an app request, the app's package name |
 
 ## What the backend stores
 
@@ -32,7 +42,10 @@ The backend stores these as received, after removing HTML tags and null bytes. `
 | Sessions | Token, expiry, IP address and user agent of each sign-in |
 | Security | Authenticator-app secret and backup codes (managed by Better Auth), passkey public keys |
 | Children | Name, and optional photo and banner timestamps |
-| Devices | Device name, device token, paired time, last-seen time |
+| Devices | Device name, device token, paired time, last-seen time, the status fields and the installed-app list above |
+| Screen-time usage | Per device and day: each app's package name and seconds of foreground time |
+| Blocked sites | Per device and day: each blocked name, its cause and its count. Allowed sites are never stored |
+| Time requests | Child, device, reason, app package name for app requests, status and granted minutes. Pending requests expire after 24 hours |
 | Pairing codes | The code, who made it, expiry and when it was used |
 | Alerts | The fields above, plus read time and creation time |
 | Push tokens | Each registered phone's push token and platform |

@@ -12,10 +12,12 @@ The SafeCircle child app runs in the background on the child's Android phone. It
 
 ## Requirements
 
-- Android 11 or later
+- Android 7.0 or later
 - An internet connection
 - A pairing code (6 digits) or QR code from the dashboard — see [parent dashboard setup](/en/docs/platform/dashboard/setup)
 - A Google account signed in to Google Play on the phone — see [Get the apps](/en/docs/platform/private-beta/join)
+
+![Child app setup in five steps](/diagrams/setup-en.svg)
 
 <Steps>
   <Step>
@@ -35,16 +37,12 @@ The SafeCircle child app runs in the background on the child's Android phone. It
     On **SETUP 2 OF 5** (**Connect with your parent.**), choose how to pair:
 
     - **Scan QR code** — scan the QR code shown in the dashboard.
-    - **Enter 6-digit code** — type the code manually in **6-digit code**, then tap **Confirm**.
+    - **Enter pairing code** — type the 6-digit code, then tap **Confirm**.
 
     When pairing succeeds the app moves on, and the dashboard shows **Device connected**.
 
     <Callout type="warn">
       Pairing codes are valid for **5 minutes** and work once. If one expires, generate a new one in the dashboard.
-    </Callout>
-
-    <Callout type="info">
-      The screen also shows a **Hold phones together** (NFC) option. It isn't active yet — use the QR code or the 6-digit code.
     </Callout>
   </Step>
   <Step>
@@ -70,6 +68,8 @@ The SafeCircle child app runs in the background on the child's Android phone. It
 ## What the child sees
 
 - The **Home** screen with the protection status, and a **Settings** screen. There is no alert list and no message history.
+- A full-screen message when a screen-time rule or a parent lock applies, and a **Web filter** notification while the web filter runs. See [Screen time and web filter](/en/docs/platform/android/screen-time-and-web-filter).
+- A banner asking you to allow the web filter when your parent turns it on.
 - A short notification while a model downloads, and — when a newer AI model is available — a **SafeCircle update available** notification.
 - An entry named **SafeCircle Protection** in Android's Accessibility settings, which Android describes as monitoring conversations to detect safety risks and notify the parent.
 
@@ -85,5 +85,6 @@ To stop monitoring, uninstall the app on the child's phone and revoke the device
   <Card title="How it works" href="/en/docs/platform/android/how-it-works" description="What the app reads, what it sends and how often." />
   <Card title="Supported apps" href="/en/docs/platform/android/supported-apps" description="The messaging apps the child app monitors." />
   <Card title="Permissions" href="/en/docs/platform/android/permissions" description="What each permission is for." />
-  <Card title="Troubleshooting" href="/en/docs/platform/android/troubleshooting" description="Pairing failed, status shows a problem, device offline." />
+  <Card title="Screen time and web filter" href="/en/docs/platform/android/screen-time-and-web-filter" description="What the child sees when a time rule, lock or the web filter applies." />
+  <Card title="Troubleshooting" href="/en/docs/platform/android/troubleshooting" description="Pairing failed, status shows a problem, device offline."/>
 </Cards>

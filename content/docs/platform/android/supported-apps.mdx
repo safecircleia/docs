@@ -1,28 +1,51 @@
 ---
 title: Supported apps
 icon: AppWindow
-description: The messaging apps the Android child app monitors, with their package names.
+description: The apps the Android child app reads on screen, with their package names, and the apps it never reads.
 ---
 
-The child app only reads the screen of these five apps. Android enforces the limit: the Accessibility Service is registered for these apps and no others.
+The child app reads the screen only in the apps listed below. The list is built into the app. Android's Accessibility Service receives screen events from every app, and SafeCircle ignores all of them except the apps on this list.
 
-| App | Package name |
-|---|---|
-| WhatsApp | `com.whatsapp` |
-| Instagram | `com.instagram.android` |
-| Telegram | `org.telegram.messenger` |
-| Snapchat | `com.snapchat.android` |
-| TikTok | `com.zhiliaoapp.musically` |
+![Which apps the child app reads and which it never reads](/diagrams/scope-en.svg)
 
-Any app that isn't on this list isn't monitored, even if it's a messaging app.
+## Apps the child app reads
+
+| Group | App | Package name |
+|---|---|---|
+| Messaging | WhatsApp | `com.whatsapp` |
+| Messaging | WhatsApp Business | `com.whatsapp.w4b` |
+| Messaging | Telegram | `org.telegram.messenger`, `org.telegram.messenger.web` |
+| Messaging | Signal | `org.thoughtcrime.securesms` |
+| Messaging | Discord | `com.discord` |
+| Messaging | Facebook Messenger | `com.facebook.orca` |
+| Messaging | Messenger Lite | `com.facebook.mlite` |
+| Messaging | Google Messages | `com.google.android.apps.messaging` |
+| Messaging | Samsung Messages | `com.samsung.android.messaging` |
+| Messaging | Android Messaging (AOSP) | `com.android.mms` |
+| Social and video | Instagram | `com.instagram.android` |
+| Social and video | Snapchat | `com.snapchat.android` |
+| Social and video | TikTok | `com.zhiliaoapp.musically`, `com.ss.android.ugc.trill` |
+| Social and video | X (Twitter) | `com.twitter.android` |
+| Social and video | Reddit | `com.reddit.frontpage` |
+
+## Apps the child app never reads
+
+Some apps are never read, even if they would otherwise be on the list. The block list always wins.
+
+- **Banking, payments and crypto**, such as PayPal, Venmo, Cash App, Revolut, N26, Coinbase, Binance, Google Wallet and Wise.
+- **Password managers and authenticators**, such as Bitwarden, 1Password, LastPass, Dashlane, Proton Pass, Keeper, Google Authenticator and Authy.
+- **Health, period and mental-health apps**, such as Clue, Glow, Samsung Health, Google Fit, Fitbit, MyFitnessPal, Calm, Headspace and Talkspace.
+- **Phone settings, permission screens, Google Play and Google Play services**, and the SafeCircle Child app itself.
+- **Any app whose package name contains** words such as `bank`, `health`, `password`, `wallet`, `therapy`, `pharmacy` or `medical`.
 
 ## What this means for you
 
-- The app name shown in an alert comes from the package name above.
+- Apps that aren't on the list, including other messaging apps, are not read.
 - Detection only runs while the child has one of these apps open on screen.
 - Each app is analysed at most once every 5 minutes. See [How the child app works](/en/docs/platform/android/how-it-works).
-- Only the Android versions of these apps are covered. There is no iOS child app — see [iOS](/en/docs/platform/ios/overview).
+- Alerts from current app versions don't include the app's name. See [How the child app works](/en/docs/platform/android/how-it-works#what-is-sent).
+- Only the Android versions of these apps are covered. There is no iOS child app. See [iOS](/en/docs/platform/ios/overview).
 
 <Callout type="info">
-  The list is fixed in the app and can't be changed from the dashboard. If you need another app covered, tell us through **More › Request a feature** in the dashboard or at **support@safecircle.tech**.
+  The list is built into the app and the parent dashboard can't change it today. If you need another app covered, tell us through **More › Request a feature** in the dashboard or at **support@safecircle.tech**.
 </Callout>

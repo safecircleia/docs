@@ -1,0 +1,100 @@
+---
+title: Screen time and web filter
+icon: Timer
+description: What the child sees on the Android child app when screen-time rules, a device lock or the web filter apply, and what the parent receives.
+---
+
+Besides detection, the child app can enforce two things the parent sets: **screen-time rules** (downtime, app limits and daily limits, and a remote lock) and a **web filter** that refuses lookups for unsafe sites. This page describes what happens on the child's phone. The alerts and detection are described in [How the child app works](/en/docs/platform/android/how-it-works).
+
+<Callout type="info">
+  Nothing here is shown as an alert, and the child can't see the parent's rules. The only messages the child sees are the ones on this page.
+</Callout>
+
+## Screen-time rules
+
+![How the child app decides whether an app can open](/diagrams/screen-time-en.svg)
+
+The checks run in this order. The first one that applies decides:
+
+1. **Always allowed:** the phone app, emergency calling, Google Messages and Android's own messaging app, and SafeCircle Child itself.
+2. **Parent lock:** the parent locked the phone for now.
+3. **Downtime:** a downtime window is active.
+4. **App turned off:** the parent has blocked this app.
+5. **App time used up:** today's limit for this app is reached.
+6. **Daily time used up:** today's screen-time limit is reached.
+
+If none applies, the app opens normally.
+
+### What the child sees
+
+When an app is blocked, the child sees a full-screen message over it:
+
+| Reason | Title | Message |
+|---|---|---|
+| Parent lock | Phone locked | Your parent locked this phone for now. |
+| Downtime | Downtime | This phone is resting. Apps are back when downtime ends. |
+| App turned off | App not allowed | Your parent has turned this app off. |
+| App time used up | App time is up | You used all of today's time for this app. |
+| Daily time used up | Screen time is up | You used all of today's screen time. Calls and messages still work. |
+
+- The text follows the phone's language, English or Spanish.
+- **OK** sends the child to the home screen.
+- **Ask for more time** appears only for app time and daily time limits. It sends a request to the parent, and the screen then says **Request sent. Your parent will see it.**
+
+### When the checks run
+
+- When an app comes to the front, and again every **30 seconds** while it stays open.
+- The rules use the time the SafeCircle server reported at the last sync, not only the phone's clock.
+
+### What needs what
+
+- The blocking screen is drawn by the **Accessibility Service**. If that service is off, no blocking screen appears. The status screen shows **PERMISSION MISSING**.
+- **App time and daily time limits** need **usage access**. The app has no screen that asks for it, so turn it on in Android's special app access settings. Downtime, parent lock and turned-off apps don't depend on it.
+- **Screen lock:** a parent lock and downtime also turn the screen off, but only when the child has turned on **Screen lock** in the child app's **Settings** (**Turn on**, then accept Android's device admin prompt). Limits and blocked apps show the blocking screen only.
+
+## Web filter
+
+![How the web filter handles a site name](/diagrams/web-filter-en.svg)
+
+### Turning it on
+
+The parent turns web filtering on in the SafeCircle Parent app. The child app then shows **Web filter needs your OK.** on the status screen, and **Web filter** in **Settings** with the button **Allow**.
+
+Tap **Allow** and a short explanation appears first:
+
+- SafeCircle sets up a VPN on the phone only to filter website names (DNS). Your other traffic doesn't go through it and is not read.
+- There is no VPN server. The filtering happens on the phone.
+- If you tap **No thanks**, the VPN is not turned on and web filtering stays off.
+
+Android then shows its own VPN prompt. The filter runs only when the parent has it on and the VPN permission is granted.
+
+### What it blocks
+
+- Website categories chosen by the parent, from **adult**, **gambling** and **malware**.
+- Sites the parent has added to the block list. Sites on the parent's allow list are never blocked by category.
+- With safe search on, lookups for Google, Bing, YouTube and DuckDuckGo are answered with the address of their safe-search version.
+
+When a site is blocked, its name is refused and the site doesn't load. The browser or app shows its usual "can't find the site" error. SafeCircle shows no block page.
+
+While the filter runs, a notification says **Web filter: SafeCircle is blocking unsafe sites on this phone.**
+
+Lookups for names that aren't blocked go to the DNS server the phone already uses, or to 1.1.1.1 when none is found.
+
+### What the parent receives
+
+- For each blocked site name, the name and how many times it was blocked that day, for today and yesterday. At most 100 names per day are sent.
+- Allowed sites are never recorded or sent.
+- The phone keeps these counts in memory only, and they start again after the app or phone restarts.
+- The parent's **Blocked sites** view in the dashboard shows counts by reason. It doesn't show addresses. See [Analytics and Timeline](/en/docs/platform/dashboard/analytics-timeline).
+
+### Turning it off
+
+The parent turns the filter off in the SafeCircle Parent app.
+
+## Related
+
+<Cards>
+  <Card title="Permissions" href="/en/docs/platform/android/permissions" description="Usage access, device admin, VPN and the other special accesses." />
+  <Card title="How the child app works" href="/en/docs/platform/android/how-it-works" description="What is read, analysed and sent for alerts." />
+  <Card title="Troubleshooting" href="/en/docs/platform/android/troubleshooting" description="Blocks not showing, limits not applying, and the web filter." />
+</Cards>

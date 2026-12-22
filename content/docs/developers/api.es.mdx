@@ -111,7 +111,7 @@ Todos los procedimientos siguientes se llaman como `/trpc/<router>.<procedimient
 
 | Procedimiento | Tipo | Autenticación | Entrada | Salida |
 |---|---|---|---|---|
-| `alerts.create` | mutación | Dispositivo | `riskLevel` (`medium` o `high`), `categories` (al menos una cadena), `confidence` (0–1), `reasoning`, `appSource` | `{ id }`. Dispara el envío del push |
+| `alerts.create` | mutación | Dispositivo | `riskLevel` (`medium` o `high`), `categories` (al menos una cadena), `confidence` (0–1), `reasoning` y `appSource` (cadenas; la app del menor actual envía vacías) | `{ id }`. Dispara el envío del push |
 | `alerts.list` | consulta | Padre o madre | `childId`, `limit` (1–100, por defecto 50) | Alertas, las más recientes primero |
 | `alerts.get` | consulta | Padre o madre | `alertId` | Una alerta |
 | `alerts.markRead` | mutación | Padre o madre | `alertId` | `{ ok: true }` |

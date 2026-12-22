@@ -8,7 +8,7 @@ El análisis se ejecuta en el teléfono de tu hijo. Esta página enumera exactam
 
 ## Qué se analiza
 
-- **El texto visible en pantalla** en un conjunto reducido de apps de mensajería, leído mediante el Servicio de accesibilidad de Android: WhatsApp, Instagram, Telegram, Snapchat y TikTok.
+- **El texto visible en pantalla** en una lista integrada de apps de mensajería y redes sociales, leído mediante el Servicio de accesibilidad de Android. Las apps de la lista de bloqueo, como banca, gestores de contraseñas y apps de salud, nunca se leen.
 - Los fragmentos más recientes de cada app (los diez últimos), guardados **en memoria** como un búfer rotativo. Cada actualización de pantalla sustituye el búfer.
 - Solo texto. No se leen imágenes, mensajes de voz, vídeo ni otras apps.
 
@@ -29,10 +29,10 @@ Cuando un resultado es `medium` o `high`, la app infantil envía una alerta con:
 | Campo | Ejemplo | Notas |
 |---|---|---|
 | Nivel de riesgo | `high` | El servidor solo acepta `medium` y `high` |
-| Categorías | `grooming` | Una o más de las siete categorías |
+| Categoría | `grooming` | Una de las siete categorías |
 | Confianza | `0.9` | Un número de 0 a 1 |
-| Razonamiento | `Detected: grooming` | Un resumen breve de las categorías, no texto de mensajes |
-| App de origen | El nombre de paquete de una app | De qué app procede la señal |
+| Hora | Una marca de tiempo | Cuándo se detectó el riesgo |
+| App de origen | Vacío | La app del menor actual no la envía. Las alertas de versiones anteriores podían incluirla |
 
 La alerta se almacena asociada al dispositivo y al menor emparejados, con una marca de tiempo y un estado de leída/no leída. La notificación push que recibes como padre o madre contiene el nombre de tu hijo, el nivel de riesgo y los nombres de las categorías, pero ningún contenido de mensajes.
 

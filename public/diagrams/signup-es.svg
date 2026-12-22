@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 245" width="838" height="245" role="img" aria-label="De la cuenta al dispositivo vinculado">
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;fill:#1e293b}
+.t{font-size:15px;font-weight:600}
+.s{font-size:12px;fill:#334155}
+.lbl{font-size:12px;fill:#475569}
+</style>
+<rect x="0" y="0" width="838" height="245" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="20" y="50" width="150" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="95.0" y="74" text-anchor="middle" class="t">1. Crear cuenta</text>
+<text x="95.0" y="97" text-anchor="middle" class="s">app.safecircle.tech</text>
+<rect x="182" y="50" width="150" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="257.0" y="74" text-anchor="middle" class="t">2. Verificar</text>
+<text x="257.0" y="93" text-anchor="middle" class="t">correo</text>
+<text x="257.0" y="116" text-anchor="middle" class="s">Pulsa el enlace</text>
+<text x="257.0" y="133" text-anchor="middle" class="s">del correo</text>
+<rect x="344" y="50" width="150" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="419.0" y="74" text-anchor="middle" class="t">3. Instalar las</text>
+<text x="419.0" y="93" text-anchor="middle" class="t">apps</text>
+<text x="419.0" y="116" text-anchor="middle" class="s">Para padres y del</text>
+<text x="419.0" y="133" text-anchor="middle" class="s">menor, desde</text>
+<text x="419.0" y="150" text-anchor="middle" class="s">Google Play</text>
+<rect x="506" y="50" width="150" height="146" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="581.0" y="74" text-anchor="middle" class="t">4. Configurar</text>
+<text x="581.0" y="93" text-anchor="middle" class="t">la app del</text>
+<text x="581.0" y="112" text-anchor="middle" class="t">menor</text>
+<text x="581.0" y="135" text-anchor="middle" class="s">En el teléfono del</text>
+<text x="581.0" y="152" text-anchor="middle" class="s">menor</text>
+<rect x="668" y="50" width="150" height="146" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="743.0" y="74" text-anchor="middle" class="t">5. Vincular el</text>
+<text x="743.0" y="93" text-anchor="middle" class="t">dispositivo</text>
+<text x="743.0" y="116" text-anchor="middle" class="s">Código o QR del</text>
+<text x="743.0" y="133" text-anchor="middle" class="s">panel</text>
+<text x="20" y="225" class="lbl">El registro puede pausarlo el equipo de SafeCircle. Los pasos van en este orden.</text>
+</svg>

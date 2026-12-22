@@ -27,7 +27,7 @@ SafeCircle uses a small AI model that runs **on your child's Android phone**. It
   </Step>
   <Step>
     ### You are notified
-    The alert (risk level, categories, confidence, a short note and the source app) is sent to SafeCircle and shown in your dashboard, with a push notification. See [Understanding alerts](/en/docs/platform/dashboard/alerts).
+    The alert (risk level, one category, confidence and the time) is sent to SafeCircle and shown in your dashboard, with a push notification. See [Understanding alerts](/en/docs/platform/dashboard/alerts).
   </Step>
 </Steps>
 
@@ -38,7 +38,7 @@ SafeCircle uses a small AI model that runs **on your child's Android phone**. It
 | The text of the messages | Risk level (`medium` or `high`) |
 | The model's working, including the recent-messages buffer | Risk categories |
 | The model file itself, once downloaded | Confidence value |
-| | A short note and the app name |
+| | The time of detection |
 
 Read [Privacy](/en/docs/ai/privacy) for the full picture, including what the server stores.
 
@@ -63,7 +63,7 @@ Seven categories: grooming, bullying, sexual content, isolation, personal inform
 The model family is called **Horizon**. It is trained on synthetic (AI-generated) conversations, not on real children's messages. See [Horizon models](/en/docs/ai/horizon) for how it is trained and evaluated.
 
 <Cards>
-  <Card title="Risk categories" href="/en/docs/ai/risk-categories" description="The seven categories, risk levels, confidence and the reasoning note." />
+  <Card title="Risk categories" href="/en/docs/ai/risk-categories" description="The seven categories, risk levels and confidence." />
   <Card title="Privacy" href="/en/docs/ai/privacy" description="What is analysed, what never leaves the device, and what the server sees." />
   <Card title="On-device runtime" href="/en/docs/ai/on-device" description="Model tiers, download, supported apps, cooldown and performance." />
   <Card title="Limitations" href="/en/docs/ai/limitations" description="Accuracy caveats and known gaps, from the evidence we have." />

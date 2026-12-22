@@ -10,7 +10,7 @@ For app-specific fixes, the [child app troubleshooting page](/en/docs/platform/a
 
 <Accordions>
   <Accordion title="What does the child app read?">
-    It uses Android's **Accessibility Service** to read the **text visible on screen** in five apps: WhatsApp, Instagram, Telegram, Snapchat and TikTok. It does not read notifications, contacts, photos, location or any other app. The analysis happens on the child's phone, and the message text is never sent to SafeCircle. See [How the child app works](/en/docs/platform/android/how-it-works) and [AI privacy](/en/docs/ai/privacy).
+    It uses Android's **Accessibility Service** to read the **text visible on screen** in a built-in list of messaging and social apps, including WhatsApp, Instagram, Telegram, Snapchat and TikTok. Apps on the block list, such as banking, password managers and health apps, are never read. It does not read notifications, contacts, photos or location, and it doesn't read any app that isn't on the list. The analysis happens on the child's phone, and the message text is never sent to SafeCircle. See [How the child app works](/en/docs/platform/android/how-it-works) and [AI privacy](/en/docs/ai/privacy).
   </Accordion>
 
   <Accordion title="Do I need to download an AI model?">
@@ -20,7 +20,11 @@ For app-specific fixes, the [child app troubleshooting page](/en/docs/platform/a
   </Accordion>
 
   <Accordion title="What do I see in an alert?">
-    The risk level (**medium** or **high**), the child, the source app, the time, the categories, a confidence score and an **AI Reasoning** note. For now that note is a short summary of the detected categories, for example *Detected: grooming*. It never contains message text or quotes from the conversation. See [Understanding alerts](/en/docs/platform/dashboard/alerts) and [Risk categories](/en/docs/ai/risk-categories).
+    The risk level (**medium** or **high**), the child, the time, one category and a confidence score. An alert from the current child app doesn't contain message text, the name of the app or the model's explanation. Alerts from older child app versions may include the app's name and a short note. See [Understanding alerts](/en/docs/platform/dashboard/alerts) and [Risk categories](/en/docs/ai/risk-categories).
+  </Accordion>
+
+  <Accordion title="What does my child see when a time limit or the web filter applies?">
+    A full-screen message over the blocked app, or the usual "can't find the site" error for a blocked website. The child can't see your rules. See [Screen time and web filter](/en/docs/platform/android/screen-time-and-web-filter).
   </Accordion>
 
   <Accordion title="How accurate is it?">
@@ -28,7 +32,7 @@ For app-specific fixes, the [child app troubleshooting page](/en/docs/platform/a
   </Accordion>
 
   <Accordion title="Which phones and apps are supported?">
-    The child app needs **Android 11 or later** and monitors WhatsApp, Instagram, Telegram, Snapchat and TikTok. There is no iOS app, so an iPhone or iPad can't be paired or monitored. The dashboard works in any browser, and the parent app is Android only. See [Supported apps](/en/docs/platform/android/supported-apps) and [iOS](/en/docs/platform/ios/overview).
+    The child app needs **Android 7.0 or later** and reads messaging and social apps on a built-in list, such as WhatsApp, Instagram, Telegram, Snapchat and TikTok. There is no iOS app, so an iPhone or iPad can't be paired or monitored. The dashboard works in any browser, and the parent app is Android only. See [Supported apps](/en/docs/platform/android/supported-apps) and [iOS](/en/docs/platform/ios/overview).
   </Accordion>
 
   <Accordion title="Can my child see the alerts?">
@@ -46,7 +50,7 @@ For app-specific fixes, the [child app troubleshooting page](/en/docs/platform/a
   <Accordion title="Pairing failed — 'Invalid code' or 'Pairing failed'">
     <Steps>
       <Step>
-        **Check the code** — confirm it is exactly 6 digits with no spaces, entered exactly as shown on the dashboard. You can also scan the **QR code** instead. The **Hold phones together** (NFC) option in the child app isn't active yet.
+        **Check the code** — confirm it is exactly 6 digits with no spaces, entered exactly as shown on the dashboard. You can also scan the **QR code** instead.
       </Step>
       <Step>
         **Check expiry** — codes are valid for **5 minutes** and work once. Watch the countdown on the dashboard. If it expired, generate a new one from the child's profile.
@@ -65,7 +69,7 @@ For app-specific fixes, the [child app troubleshooting page](/en/docs/platform/a
   </Accordion>
 
   <Accordion title="The app isn't in Google Play">
-    The app needs a phone running Android 11 or later and an up-to-date Play Store. Try opening the [Google Play link](https://play.google.com/store/apps/details?id=com.safecircle.child) directly on the phone. See [Get the apps](/en/docs/platform/private-beta/join#troubleshooting).
+    The app needs a phone running Android 7.0 or later and an up-to-date Play Store. Try opening the [Google Play link](https://play.google.com/store/apps/details?id=com.safecircle.child) directly on the phone. See [Get the apps](/en/docs/platform/private-beta/join#troubleshooting).
   </Accordion>
 
   <Accordion title="The status says PERMISSION MISSING">
@@ -85,7 +89,7 @@ For app-specific fixes, the [child app troubleshooting page](/en/docs/platform/a
 
     - The child app's status screen shows **MONITORING ACTIVE**. If it says **PERMISSION MISSING**, enable the Accessibility Service.
     - The conversation is in one of the [supported apps](/en/docs/platform/android/supported-apps) and was on screen. Each app is analysed at most once every 5 minutes, and only medium and high risks create alerts.
-    - The child's phone had an internet connection when the alert was sent. Alerts are not resent later.
+    - The child's phone had an internet connection when the alert was sent. Alerts are saved on the phone and sent once it is back online. The phone keeps at most 100 waiting alerts and drops ones older than 24 hours.
     - The child app has not been stopped by battery saver. Set **Settings → Apps → SafeCircle Child → Battery** to **Unrestricted**. The exact path varies by phone maker.
     - In **Basic** mode detection is less accurate and misses more. Consider switching to an AI model.
     - You are looking in the right place: live alerts show in the dashboard while it is open (check **Show alert toasts** in **Settings › Interface › Notifications**), and push notifications need the [parent app](/en/docs/platform/parent-app/notifications).
@@ -105,7 +109,7 @@ For app-specific fixes, the [child app troubleshooting page](/en/docs/platform/a
   </Accordion>
 
   <Accordion title="An alert seems wrong">
-    Alerts can be false positives, and the note only summarises categories. Ask your child what happened before you open the details with them. See [Risk categories](/en/docs/ai/risk-categories#reading-false-positives). You can report problems in the dashboard under **More › Report a bug**.
+    Alerts can be false positives, and an alert only carries one category and a confidence score. Ask your child what happened before you open the details with them. See [Risk categories](/en/docs/ai/risk-categories#reading-false-positives). You can report problems in the dashboard under **More › Report a bug**.
   </Accordion>
 </Accordions>
 
@@ -155,7 +159,7 @@ For app-specific fixes, the [child app troubleshooting page](/en/docs/platform/a
 
 <Cards>
   <Card title="Email" href="mailto:support@safecircle.tech" description="support@safecircle.tech — include your account email and a description of the issue." />
-  <Card title="In the dashboard" href="https://app.safecircle.tech" description="Use **More › Report a bug** or **Request a feature** inside the dashboard." />
+  <Card title="In the dashboard" href="https://app.safecircle.tech" description="Use **More › Report a bug** or **Request a feature**, or open **Settings › General › Help**." />
   <Card title="In the child app" href="/en/docs/platform/android/troubleshooting#report-a-problem" description="Settings › Report a bug." />
 </Cards>
 

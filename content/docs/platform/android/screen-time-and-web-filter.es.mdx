@@ -1,0 +1,101 @@
+---
+title: Tiempo de pantalla y filtro web
+icon: Timer
+description: Qué ve el menor en la app de Android cuando se aplica una regla de tiempo de pantalla, un bloqueo o el filtro web, y qué recibe el padre o la madre.
+---
+
+Además de la detección, la app del menor puede aplicar dos cosas que configura el padre o la madre: **reglas de tiempo de pantalla** (tiempo de descanso, límites por app y límites diarios, y un bloqueo remoto) y un **filtro web** que rechaza las consultas a sitios no seguros. Esta página describe lo que pasa en el teléfono del menor. Las alertas y la detección se describen en [Cómo funciona la app del menor](/es/docs/platform/android/how-it-works).
+
+<Callout type="info">
+  Nada de esto aparece como alerta, y el menor no puede ver las reglas del padre o la madre. Los únicos mensajes que ve el menor son los de esta página.
+</Callout>
+
+## Reglas de tiempo de pantalla
+
+![Cómo decide la app del menor si una app puede abrirse](/diagrams/screen-time-es.svg)
+
+Las comprobaciones se hacen en este orden. La primera que se aplica decide:
+
+1. **Siempre permitido:** la app del teléfono, las llamadas de emergencia, Mensajes de Google y la app de mensajería de Android, y la propia app SafeCircle Child.
+2. **Bloqueo del padre o la madre:** el padre o la madre ha bloqueado el teléfono por ahora.
+3. **Tiempo de descanso:** hay una franja de tiempo de descanso activa.
+4. **App desactivada:** el padre o la madre ha bloqueado esta app.
+5. **Tiempo de la app agotado:** se ha alcanzado el límite de hoy para esta app.
+6. **Tiempo diario agotado:** se ha alcanzado el límite de tiempo de pantalla de hoy.
+
+Si no se aplica ninguna, la app se abre con normalidad.
+
+### Lo que ve el menor
+
+Cuando una app está bloqueada, el menor ve un mensaje a pantalla completa sobre ella:
+
+| Motivo | Título | Mensaje |
+|---|---|---|
+| Bloqueo del padre o la madre | Phone locked | Your parent locked this phone for now. |
+| Tiempo de descanso | Downtime | This phone is resting. Apps are back when downtime ends. |
+| App desactivada | App not allowed | Your parent has turned this app off. |
+| Tiempo de la app agotado | App time is up | You used all of today's time for this app. |
+| Tiempo diario agotado | Screen time is up | You used all of today's screen time. Calls and messages still work. |
+
+- **OK** lleva al menor a la pantalla de inicio.
+- **Ask for more time** aparece solo en los límites de tiempo de la app y diarios. Envía una solicitud al padre o la madre, y la pantalla muestra entonces **Request sent. Your parent will see it.**
+
+Los títulos y mensajes siguen el idioma del teléfono (inglés o español). En esta página se muestran en inglés, tal como aparecen en la app en inglés.
+
+### Cuándo se comprueba
+
+- Cuando una app pasa al primer plano, y de nuevo cada **30 segundos** mientras sigue abierta.
+- Las reglas usan la hora que informó el servidor de SafeCircle en la última sincronización, no solo el reloj del teléfono.
+
+### Qué necesita cada cosa
+
+- La pantalla de bloqueo la dibuja el **Servicio de accesibilidad**. Si ese servicio está desactivado, no aparece ninguna pantalla de bloqueo. El estado muestra **PERMISSION MISSING**.
+- Los **límites de tiempo por app y diarios** necesitan **acceso de uso**, que la app no tiene pantalla para pedir. Actívalo en los ajustes de acceso especial de Android. El tiempo de descanso, el bloqueo del padre o la madre y las apps desactivadas no dependen de él.
+- **Bloqueo de pantalla:** un bloqueo del padre o la madre y el tiempo de descanso también apagan la pantalla, pero solo si el menor ha activado **Screen lock** en los ajustes de la app del menor (**Turn on**, y después aceptar el aviso de administrador del dispositivo de Android). Los límites y las apps bloqueadas muestran solo la pantalla de bloqueo.
+
+## Filtro web
+
+![Cómo trata el filtro web un nombre de sitio](/diagrams/web-filter-es.svg)
+
+### Activarlo
+
+El padre o la madre activa el filtro web en la app SafeCircle Parent. Después, la app del menor muestra **Web filter needs your OK.** en la pantalla de estado, y **Web filter** en **Settings** con el botón **Allow**.
+
+Al tocar **Allow** aparece antes una explicación:
+
+- SafeCircle configura una VPN en el teléfono solo para filtrar los nombres de sitios web (DNS). El resto del tráfico no pasa por ella y no se lee.
+- No hay ningún servidor VPN. El filtrado se hace en el teléfono.
+- Si tocas **No thanks**, la VPN no se activa y el filtro web sigue desactivado.
+
+Después, Android muestra su propio aviso de VPN. El filtro solo funciona cuando el padre o la madre lo tiene activado y se ha concedido el permiso de VPN.
+
+### Qué bloquea
+
+- Las categorías de sitios que elija el padre o la madre, entre **adult** (adulto), **gambling** (juego de azar) y **malware**.
+- Los sitios que el padre o la madre ha añadido a la lista de bloqueo. Los sitios de su lista de permitidos nunca se bloquean por categoría.
+- Con la búsqueda segura activada, las consultas a Google, Bing, YouTube y DuckDuckGo se responden con la dirección de su versión de búsqueda segura.
+
+Cuando se bloquea un sitio, su nombre se rechaza y el sitio no carga. El navegador o la app muestran su error habitual de «no se encuentra el sitio». SafeCircle no muestra ninguna página de bloqueo.
+
+Mientras el filtro funciona, una notificación dice **Web filter: SafeCircle is blocking unsafe sites on this phone.**
+
+Las consultas de nombres que no están bloqueados van al servidor DNS que ya usa el teléfono, o a 1.1.1.1 si no se encuentra ninguno.
+
+### Qué recibe el padre o la madre
+
+- Para cada nombre de sitio bloqueado, el nombre y cuántas veces se bloqueó ese día, de hoy y de ayer. Se envían como máximo 100 nombres por día.
+- Los sitios permitidos nunca se registran ni se envían.
+- El teléfono guarda estos recuentos solo en memoria, y vuelven a empezar tras reiniciar la app o el teléfono.
+- La vista **Sitios bloqueados** del panel muestra recuentos por motivo. No muestra direcciones. Consulta [Estadísticas e Historial](/es/docs/platform/dashboard/analytics-timeline).
+
+### Desactivarlo
+
+El padre o la madre desactiva el filtro en la app SafeCircle Parent.
+
+## Relacionado
+
+<Cards>
+  <Card title="Permisos" href="/es/docs/platform/android/permissions" description="Acceso de uso, administrador del dispositivo, VPN y los demás accesos especiales." />
+  <Card title="Cómo funciona la app del menor" href="/es/docs/platform/android/how-it-works" description="Qué se lee, analiza y envía para las alertas." />
+  <Card title="Solución de problemas" href="/es/docs/platform/android/troubleshooting" description="Bloqueos que no aparecen, límites que no se aplican y el filtro web." />
+</Cards>

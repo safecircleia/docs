@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" role="img" aria-label="De texto en pantalla a alerta">
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;fill:#1e293b}
+.t{font-size:15px;font-weight:600}
+.s{font-size:12px;fill:#334155}
+.lbl{font-size:12px;fill:#475569}
+</style>
+<rect x="0" y="0" width="860" height="250" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="20" y="60" width="146" height="130" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="93.0" y="84" text-anchor="middle" class="t">1 Leer</text>
+<text x="93.0" y="107" text-anchor="middle" class="s">Servicio de</text>
+<text x="93.0" y="124" text-anchor="middle" class="s">accesibilidad,</text>
+<text x="93.0" y="141" text-anchor="middle" class="s">solo apps</text>
+<text x="93.0" y="158" text-anchor="middle" class="s">supervisadas</text>
+<line x1="166" y1="125" x2="186" y2="125" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="186" y="60" width="146" height="130" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="259.0" y="84" text-anchor="middle" class="t">2 Analizar</text>
+<text x="259.0" y="107" text-anchor="middle" class="s">En el teléfono,</text>
+<text x="259.0" y="124" text-anchor="middle" class="s">como máximo una</text>
+<text x="259.0" y="141" text-anchor="middle" class="s">vez por app</text>
+<text x="259.0" y="158" text-anchor="middle" class="s">cada 5 minutos</text>
+<line x1="332" y1="125" x2="352" y2="125" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="352" y="60" width="146" height="130" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="425.0" y="84" text-anchor="middle" class="t">3 Decidir</text>
+<text x="425.0" y="107" text-anchor="middle" class="s">El riesgo bajo se</text>
+<text x="425.0" y="124" text-anchor="middle" class="s">descarta</text>
+<text x="425.0" y="141" text-anchor="middle" class="s">Medio y alto</text>
+<text x="425.0" y="158" text-anchor="middle" class="s">continúan</text>
+<line x1="498" y1="125" x2="518" y2="125" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="518" y="60" width="146" height="130" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="591.0" y="84" text-anchor="middle" class="t">4 Encolar</text>
+<text x="591.0" y="107" text-anchor="middle" class="s">Se guarda en el</text>
+<text x="591.0" y="124" text-anchor="middle" class="s">teléfono</text>
+<text x="591.0" y="141" text-anchor="middle" class="s">antes de subir</text>
+<text x="591.0" y="158" text-anchor="middle" class="s">nada</text>
+<line x1="664" y1="125" x2="684" y2="125" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="684" y="60" width="146" height="130" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="757.0" y="84" text-anchor="middle" class="t">5 Enviar</text>
+<text x="757.0" y="107" text-anchor="middle" class="s">Se envía con</text>
+<text x="757.0" y="124" text-anchor="middle" class="s">conexión</text>
+<text x="757.0" y="141" text-anchor="middle" class="s">Se guarda hasta</text>
+<text x="757.0" y="158" text-anchor="middle" class="s">24 h, máx. 100</text>
+<text x="430" y="230" text-anchor="middle" class="lbl">El texto de los mensajes nunca forma parte de la alerta.</text>
+</svg>
