@@ -18,7 +18,7 @@ The app also has the permissions below. None of them is needed for the first set
 
 | Permission or access | When | Why |
 |---|---|---|
-| **Usage access** (special access) | Only when the parent sets app or daily time limits | Lets the app see how long each app was open today, so time limits can be applied. The app has no screen that asks for it. Without it, time limits don't block anything. Downtime, lock and blocked apps still work. |
+| **Usage access** (special access) | Only when the parent sets app or daily time limits | Lets the app see how long each app was open today, so time limits can be applied. The app has no screen that asks for it. Time limits need this permission. Downtime, lock and blocked apps don't use it. |
 | **Device admin** (**Screen lock**) | Only if you tap **Turn on** next to **Screen lock** in the child app's **Settings** | Lets the app lock the screen when the parent starts a lock or downtime. It uses no other device admin powers. |
 | **VPN** (web filter) | Only when the parent turns on web filtering and you tap **Allow** next to **Web filter** (or on the **Web filter needs your OK.** banner) and accept Android's VPN prompt | Runs a VPN that only handles website name lookups (DNS). Other traffic doesn't go through it. See [Screen time and web filter](/en/docs/platform/android/screen-time-and-web-filter). |
 | **Restart on boot** | Always | Lets Android restart the app's background work after the phone restarts. |
@@ -40,6 +40,6 @@ Android treats this as a sensitive permission, so you grant it yourself in Andro
 
 ## Turning permissions off
 
-Switching a permission off in Android settings takes effect immediately. Turning off the Accessibility Service stops monitoring and screen-time blocks. Turning off notifications only hides download and update notices. Turning off usage access stops app and daily time limits from applying.
+Switching a permission off in Android settings takes effect immediately. Turning off the Accessibility Service stops monitoring and screen-time blocks. Turning off notifications only hides download and update notices. App and daily time limits apply only while usage access is on.
 
 To stop monitoring for good, uninstall the app and revoke the device in the dashboard. See [Children and devices](/en/docs/platform/dashboard/children-devices).

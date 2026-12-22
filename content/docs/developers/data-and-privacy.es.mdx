@@ -10,7 +10,7 @@ Esta página describe lo que el código guarda hoy. Para la vista orientada a pa
 
 El modelo de IA se ejecuta **en el dispositivo del menor**. La app del menor lee el texto visible localmente y mantiene un búfer continuo en memoria para clasificarlo. El backend no tiene ningún campo para el texto de los mensajes.
 
-Cuando se detecta un riesgo, la app envía una alerta, firmada (`riskEvents.submit`) o, si no puede firmarla, sin firmar (`alerts.create`):
+Cuando se detecta un riesgo, la app envía una alerta a través de uno de dos endpoints de la API, `riskEvents.submit` o `alerts.create`:
 
 | Campo | Significado |
 |---|---|

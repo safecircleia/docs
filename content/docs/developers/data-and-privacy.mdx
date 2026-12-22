@@ -10,7 +10,7 @@ This page describes what the code stores today. For the parent-facing view, see 
 
 The AI model runs **on the child's device**. The child app reads visible text locally and keeps a rolling buffer in memory to classify it. The backend has no field for message text.
 
-When risk is detected, the app sends one alert, either signed (`riskEvents.submit`) or, if it can't sign, unsigned (`alerts.create`):
+When risk is detected, the app sends one alert through one of two API endpoints, `riskEvents.submit` or `alerts.create`:
 
 | Field | Meaning |
 |---|---|

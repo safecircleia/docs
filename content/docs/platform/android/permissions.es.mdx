@@ -18,7 +18,7 @@ La app también tiene los permisos y accesos de la tabla siguiente. Ninguno es n
 
 | Permiso o acceso | Cuándo | Para qué |
 |---|---|---|
-| **Acceso de uso** (acceso especial) | Solo cuando el padre o la madre configura límites de tiempo por app o diarios | Permite a la app ver cuánto tiempo estuvo abierta cada app hoy, para aplicar los límites. La app no tiene ninguna pantalla que lo pida. Sin él, los límites de tiempo no bloquean nada. El tiempo de descanso, el bloqueo y las apps desactivadas siguen funcionando. |
+| **Acceso de uso** (acceso especial) | Solo cuando el padre o la madre configura límites de tiempo por app o diarios | Permite a la app ver cuánto tiempo estuvo abierta cada app hoy, para aplicar los límites. La app no tiene ninguna pantalla que lo pida. Los límites de tiempo necesitan este permiso. El tiempo de descanso, el bloqueo y las apps desactivadas no lo usan. |
 | **Administrador del dispositivo** (**Screen lock**) | Solo si tocas **Turn on** junto a **Screen lock** en los ajustes de la app del menor | Permite a la app bloquear la pantalla cuando el padre o la madre inicia un bloqueo o un tiempo de descanso. No usa otros poderes de administrador. |
 | **VPN** (filtro web) | Solo cuando el padre o la madre activa el filtro web y tocas **Allow** junto a **Web filter** (o en el aviso **Web filter needs your OK.**) y aceptas el aviso de VPN de Android | Ejecuta una VPN que solo gestiona las consultas de nombres de sitios web (DNS). El resto del tráfico no pasa por ella. Consulta [Tiempo de pantalla y filtro web](/es/docs/platform/android/screen-time-and-web-filter). |
 | **Reinicio al arrancar** | Siempre | Permite a Android reiniciar el trabajo en segundo plano de la app cuando el teléfono se reinicia. |
@@ -40,7 +40,7 @@ Android lo trata como un permiso sensible, así que lo concedes tú en los ajust
 
 ## Desactivar permisos
 
-Desactivar un permiso en los ajustes de Android tiene efecto de inmediato. Desactivar el Servicio de accesibilidad detiene la supervisión y los bloqueos de tiempo de pantalla. Desactivar las notificaciones solo oculta los avisos de descarga y actualización. Desactivar el acceso de uso hace que los límites de tiempo dejen de aplicarse.
+Desactivar un permiso en los ajustes de Android tiene efecto de inmediato. Desactivar el Servicio de accesibilidad detiene la supervisión y los bloqueos de tiempo de pantalla. Desactivar las notificaciones solo oculta los avisos de descarga y actualización. Los límites de tiempo por app y diarios solo se aplican mientras el acceso de uso está activado.
 
 Para dejar de supervisar definitivamente, desinstala la app y revoca el dispositivo en el panel. Consulta [Hijos y dispositivos](/es/docs/platform/dashboard/children-devices).
 
