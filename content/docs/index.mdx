@@ -6,7 +6,9 @@ description: An introduction to SafeCircle — what it does, how it works, and w
 
 SafeCircle is a family safety platform that helps parents stay informed about possible risks in their child's online chats, without reading their messages.
 
-It has three parts you use today: a **parent dashboard** (a web app at `app.safecircle.tech`), a **parent app** for Android, and a **child app** for Android. The child app reads the text visible on screen in a few messaging apps and analyses it **on the child's phone**. When it sees a possible risk, you get an alert with the risk level, the categories, a confidence score and a short note. The message text itself is never sent to SafeCircle's servers.
+It has three parts you use today: a **parent dashboard** (a web app at `app.safecircle.tech`), a **parent app** for Android, and a **child app** for Android. The child app reads the text visible on screen in a built-in list of messaging and social apps and analyses it **on the child's phone**. When it sees a possible risk, you get an alert with the risk level, the category, a confidence score and the time. The message text itself is never sent to SafeCircle's servers.
+
+![How data moves from the child's phone to the parent](/diagrams/overview-en.svg)
 
 <Callout type="info" title="An assistant, not a verdict">
   The detection can be wrong in both directions: it can flag harmless chats and miss real ones. Treat an alert as a prompt to talk with your child, not as proof. See [AI limitations](/en/docs/ai/limitations).
@@ -21,21 +23,21 @@ It has three parts you use today: a **parent dashboard** (a web app at `app.safe
   </Step>
   <Step>
     ### The child app reads on-screen text
-    Using Android's Accessibility Service, the app reads the text that is visible in the [supported apps](/en/docs/platform/android/supported-apps) (WhatsApp, Instagram, Telegram, Snapchat and TikTok), and nothing else. It starts in **Basic** mode, which scans for keywords and needs no download. You can switch it to an on-device AI model for more accurate detection. See [How the child app works](/en/docs/platform/android/how-it-works).
+    Using Android's Accessibility Service, the app reads the text that is visible in the [supported apps](/en/docs/platform/android/supported-apps) (including WhatsApp, Instagram, Telegram, Snapchat, TikTok and Discord), and nothing else. It starts in **Basic** mode, which scans for keywords and needs no download. You can switch it to an on-device AI model for more accurate detection. See [How the child app works](/en/docs/platform/android/how-it-works).
   </Step>
   <Step>
     ### Only a short summary is sent
-    When the result is medium or high risk, the app sends an alert with the category, confidence, timestamp, source app and a short note. Weaker results are discarded on the phone. The app analyses each monitored app at most once every 5 minutes.
+    When the result is medium or high risk, the app sends an alert with one category, a confidence score and the time. Weaker results are discarded on the phone. The app analyses each monitored app at most once every 5 minutes.
   </Step>
   <Step>
     ### You review the alert
-    The alert appears in the dashboard and as a push notification in the parent app, with a **risk level** (`medium` or `high`), the categories, a confidence score and the **AI Reasoning** note. For now that note is a plain summary of the detected categories, not a quote from the conversation. See [Understanding alerts](/en/docs/platform/dashboard/alerts).
+    The alert appears in the dashboard and as a push notification in the parent app, with a **risk level** (`medium` or `high`), the category, a confidence score and the time. It doesn't contain message text or the app's name. See [Understanding alerts](/en/docs/platform/dashboard/alerts).
   </Step>
 </Steps>
 
 ## Supported apps and devices
 
-- **Messaging apps the child app reads:** WhatsApp, Instagram, Telegram, Snapchat and TikTok. Other apps are not monitored. See [Supported apps](/en/docs/platform/android/supported-apps).
+- **Apps the child app reads:** messaging and social apps on a built-in list, including WhatsApp, Instagram, Telegram, Snapchat, TikTok, Discord and Facebook Messenger. Other apps are not read. See [Supported apps](/en/docs/platform/android/supported-apps).
 - **Child's phone:** Android 11 or later. There is no iOS app. See [iOS](/en/docs/platform/ios/overview).
 - **Parents:** the dashboard works in any browser, and the parent app runs on Android 11 or later.
 
@@ -43,10 +45,12 @@ It has three parts you use today: a **parent dashboard** (a web app at `app.safe
 
 | What SafeCircle stores | What it does NOT receive |
 |---|---|
-| Risk level, categories and confidence score | The text of messages, in any form |
-| Timestamp, source app and a short note (a summary of the categories) | Screenshots or screen recordings |
-| Your account, children, devices and pairing status | Contacts, location, photos or the microphone |
-| Alert read state | Browsing history |
+| Risk level, one category, confidence score and time of detection | The text of messages, in any form |
+| Your account, children, devices and pairing status | Screenshots or screen recordings |
+| Alert read state | Contacts, location, photos or the microphone |
+| With the web filter on: blocked site names and a daily count | Browsing history of allowed sites |
+
+Alerts sent by older versions of the child app may also hold the app's name and a short note.
 
 Traffic between the apps and SafeCircle's servers uses HTTPS. The recent chat text the app analyses stays on the phone, in memory only. Read [AI privacy](/en/docs/ai/privacy) and [Data and privacy](/en/docs/developers/data-and-privacy) for the full detail.
 

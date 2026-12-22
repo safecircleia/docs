@@ -9,7 +9,7 @@ description: Fixes for the most common problems with the Android child app.
     - Pairing codes last **5 minutes** and work once. Generate a new one in the dashboard (**New pairing code**) and try again.
     - Check that the phone has an internet connection.
     - If you typed the code, make sure it has exactly 6 digits.
-    - If you scan the QR code and nothing happens, allow the camera when Android asks, or use **Enter 6-digit code** instead.
+    - If you scan the QR code and nothing happens, allow the camera when Android asks, or use **Enter pairing code** instead.
   </Accordion>
   <Accordion title="The app isn't visible in Google Play">
     Check that the phone runs Android 11 or later and that the Play Store is up to date, then search for the app again. See [Get the apps](/en/docs/platform/private-beta/join#troubleshooting).
@@ -27,7 +27,7 @@ description: Fixes for the most common problems with the Android child app.
     - Check that the status shows **MONITORING ACTIVE**.
     - Only the [supported apps](/en/docs/platform/android/supported-apps) are monitored, and only medium and high risks create alerts.
     - Each app is analysed at most once every 5 minutes.
-    - The phone needs a connection when an alert is sent. Alerts aren't resent later.
+    - Alerts are saved on the phone and sent when it is back online. The phone keeps at most 100 waiting alerts and drops ones older than 24 hours.
     - In Basic mode, detection is less accurate. See [Basic mode and the AI model](/en/docs/platform/android/how-it-works#basic-mode-and-the-ai-model).
   </Accordion>
   <Accordion title="The device shows as offline in the dashboard">
@@ -38,6 +38,12 @@ description: Fixes for the most common problems with the Android child app.
   </Accordion>
   <Accordion title="I reinstalled the app and it asks me to set up again">
     This is expected. A new installation starts from the beginning: read the privacy note, pair with a new code, and enable the Accessibility Service again. Revoke the old device in the dashboard if it still appears.
+  </Accordion>
+  <Accordion title="A website I need is blocked">
+    The web filter refuses names on the parent's block list and the enabled categories (adult, gambling, malware). The parent can change this in the SafeCircle Parent app. The phone doesn't show which rule applied. See [Screen time and web filter](/en/docs/platform/android/screen-time-and-web-filter#what-it-blocks).
+  </Accordion>
+  <Accordion title="A time limit isn't applying">
+    App time and daily time limits need usage access, which the app can't request on its own screen. Turn it on in Android's special app access settings, then check the status screen. Downtime, parent lock and turned-off apps don't need it. See [Permissions](/en/docs/platform/android/permissions).
   </Accordion>
   <Accordion title="The app is in English">
     In the current version the app's screens are in English. The Accessibility Service description in Android settings is available in English and Spanish.

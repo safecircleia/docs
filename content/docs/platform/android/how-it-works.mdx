@@ -6,45 +6,55 @@ description: What the Android app reads, how it decides something is a risk, wha
 
 The child app watches for risk signals in a few messaging apps, analyses them **on the child's phone**, and sends you a short summary only when something looks risky.
 
+![From screen text to alert: read, analyse, decide, queue, send](/diagrams/pipeline-en.svg)
+
 ## From screen to alert
 
 <Steps>
   <Step>
     ### Read
-    The app uses Android's **Accessibility Service** to read the text visible on screen in the [supported apps](/en/docs/platform/android/supported-apps), and only in those apps. For each app it keeps the most recent lines of visible text (up to 10) in memory.
+    The app uses Android's **Accessibility Service** to read the text visible on screen, and only in the [supported apps](/en/docs/platform/android/supported-apps). Apps on the block list, such as banking, password managers and health apps, are never read. For each supported app it keeps the most recent lines of visible text (up to 10) in memory.
   </Step>
   <Step>
     ### Analyse on the device
-    Every so often it analyses that text locally. Nothing is sent to a server for analysis. It looks for these categories: grooming, bullying, sexual content, isolation, personal information, moving the conversation to another platform, and threats.
+    When the text on screen has changed, the app analyses it locally. Nothing is sent to a server for analysis. It looks for these categories: grooming, bullying, sexual content, isolation, personal information, moving the conversation to another platform, and threats.
   </Step>
   <Step>
     ### Decide
     The result is a risk level — **low**, **medium** or **high**. Low results are discarded on the phone. Only **medium** and **high** create an alert.
   </Step>
   <Step>
-    ### Send a summary
-    The app sends the alert to the SafeCircle backend, and it appears in your [dashboard](/en/docs/platform/dashboard/alerts).
+    ### Save and send
+    The alert is saved on the phone first, then sent to the SafeCircle backend when the phone is online. It then appears in your [dashboard](/en/docs/platform/dashboard/alerts) and, if you use it, the [parent app](/en/docs/platform/parent-app/notifications).
   </Step>
 </Steps>
 
 ## What is sent
 
-An alert contains:
+An alert contains only:
 
 - The risk level (medium or high)
-- The detected categories
+- One detected category, such as `grooming`
 - A confidence score
-- A short reason, such as which categories were detected
-- The name of the app where it was detected (for example `com.whatsapp`)
+- The time the risk was detected
+- A signature made with a key kept in the phone's Android Keystore, so the server can check that the alert came from the paired device
 
-It does **not** contain the message text, contact names or screenshots, and the conversation is not stored by the app.
+It does **not** contain the message text, the name of the app, contact names, screenshots, or the model's own explanation. The conversation is not stored by the app.
+
+<Callout type="info">
+  Alerts sent by older versions of the child app could include the app's name and a short note. Current versions don't.
+</Callout>
 
 ## How often
 
-To avoid flooding you, the app analyses each monitored app at most **once every 5 minutes**. Alerts are created from what is on screen at that moment.
+To avoid flooding you, the app analyses each monitored app at most **once every 5 minutes**, and only when the text on screen has changed. Alerts are created from what is on screen at that moment.
+
+## When the phone is offline
+
+Each alert is saved on the phone before it is sent. If the phone is offline, the app keeps the alert and sends it when the connection returns, retrying with increasing waits. This also survives a restart of the app or the phone.
 
 <Callout type="info">
-  The app doesn't queue alerts. If the phone has no connection when an alert would be sent, that alert isn't resent later.
+  The phone keeps at most **100** alerts that are still waiting to be sent, and drops any that have waited longer than **24 hours**. The oldest are dropped first when the limit is reached.
 </Callout>
 
 ## Basic mode and the AI model
@@ -86,9 +96,11 @@ See [Updates](/en/docs/platform/android/updates) for how model updates arrive, a
 
 ## Limits
 
-- Only the [supported apps](/en/docs/platform/android/supported-apps) are monitored.
+- Only the [supported apps](/en/docs/platform/android/supported-apps) are read.
 - Detection isn't perfect. Use alerts as a prompt to talk to your child, not as proof.
 - Protection stops while the Accessibility Service is off. The status shows **PERMISSION MISSING** until it is enabled again.
 - Android 11 or later is required.
+
+Screen-time limits and the web filter are separate features. See [Screen time and web filter](/en/docs/platform/android/screen-time-and-web-filter).
 
 More in [Known limitations](/en/docs/support/known-limitations).

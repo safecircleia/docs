@@ -10,7 +10,11 @@ Para arreglos específicos de la app, la [página de solución de problemas de l
 
 <Accordions>
   <Accordion title="¿Qué lee la app del menor?">
-    Usa el **Servicio de accesibilidad** de Android para leer el **texto visible en pantalla** en cinco apps: WhatsApp, Instagram, Telegram, Snapchat y TikTok. No lee notificaciones, contactos, fotos, ubicación ni ninguna otra app. El análisis se hace en el teléfono del menor y el texto de los mensajes nunca se envía a SafeCircle. Consulta [Cómo funciona la app del menor](/es/docs/platform/android/how-it-works) y [la privacidad de la IA](/es/docs/ai/privacy).
+    Usa el **Servicio de accesibilidad** de Android para leer el **texto visible en pantalla** en una lista integrada de apps de mensajería y redes sociales, como WhatsApp, Instagram, Telegram, Snapchat y TikTok. Las apps de la lista de bloqueo, como banca, gestores de contraseñas y apps de salud, nunca se leen. No lee notificaciones, contactos, fotos ni ubicación, ni ninguna app que no esté en la lista. El análisis se hace en el teléfono del menor y el texto de los mensajes nunca se envía a SafeCircle. Consulta [Cómo funciona la app del menor](/es/docs/platform/android/how-it-works) y [la privacidad de la IA](/es/docs/ai/privacy).
+  </Accordion>
+
+  <Accordion title="¿Qué ve el menor cuando se aplica un límite de tiempo o el filtro web?">
+    Una pantalla a pantalla completa sobre la app bloqueada, o el error habitual de «no se encuentra el sitio» para un sitio web bloqueado. El menor no puede ver tus reglas. Consulta [Tiempo de pantalla y filtro web](/es/docs/platform/android/screen-time-and-web-filter).
   </Accordion>
 
   <Accordion title="¿Tengo que descargar un modelo de IA?">
@@ -20,7 +24,7 @@ Para arreglos específicos de la app, la [página de solución de problemas de l
   </Accordion>
 
   <Accordion title="¿Qué veo en una alerta?">
-    El nivel de riesgo (**medio** o **alto**), el hijo, la app de origen, la hora, las categorías, una puntuación de confianza y una nota de **Razonamiento IA**. Por ahora esa nota es un breve resumen de las categorías detectadas, por ejemplo *Detected: grooming*. Nunca contiene texto de mensajes ni citas de la conversación. Consulta [Entender las alertas](/es/docs/platform/dashboard/alerts) y [Categorías de riesgo](/es/docs/ai/risk-categories).
+    El nivel de riesgo (**medio** o **alto**), el hijo, la hora, una categoría y una puntuación de confianza. Una alerta de la versión actual de la app del menor no contiene texto de mensajes, ni el nombre de la app, ni la explicación del modelo. Las alertas de versiones anteriores pueden incluir el nombre de la app y una nota breve. Consulta [Entender las alertas](/es/docs/platform/dashboard/alerts) y [Categorías de riesgo](/es/docs/ai/risk-categories).
   </Accordion>
 
   <Accordion title="¿Qué precisión tiene?">
@@ -46,7 +50,7 @@ Para arreglos específicos de la app, la [página de solución de problemas de l
   <Accordion title="Vinculación fallida — 'Código inválido' o 'Vinculación fallida'">
     <Steps>
       <Step>
-        **Comprueba el código** — confirma que son exactamente 6 dígitos sin espacios, introducidos tal como aparecen en el panel. También puedes escanear el **código QR**. La opción **Hold phones together** (NFC) de la app del menor todavía no está activa.
+        **Comprueba el código** — confirma que son exactamente 6 dígitos sin espacios, introducidos tal como aparecen en el panel. También puedes escanear el **código QR**. 
       </Step>
       <Step>
         **Comprueba la caducidad** — los códigos son válidos durante **5 minutos** y se usan una sola vez. Observa la cuenta atrás en el panel. Si caducó, genera uno nuevo desde el perfil del hijo.
@@ -85,7 +89,7 @@ Para arreglos específicos de la app, la [página de solución de problemas de l
 
     - La pantalla de estado de la app del menor muestra **MONITORING ACTIVE**. Si dice **PERMISSION MISSING**, activa el Servicio de accesibilidad.
     - La conversación está en una de las [apps compatibles](/es/docs/platform/android/supported-apps) y estaba en pantalla. Cada app se analiza como máximo una vez cada 5 minutos y solo los riesgos medios y altos generan alertas.
-    - El teléfono del menor tenía conexión a internet cuando se envió la alerta. Las alertas no se reenvían más tarde.
+    - El teléfono del menor tenía conexión a internet cuando se envió la alerta. Las alertas se guardan en el teléfono y se envían cuando vuelve la conexión. El teléfono guarda como máximo 100 alertas pendientes y descarta las de más de 24 horas.
     - El ahorro de batería no ha detenido la app del menor. Establece **Ajustes → Aplicaciones → SafeCircle Child → Batería** en **Sin restricciones**. La ruta exacta varía según el fabricante.
     - En modo **Básico** la detección es menos precisa y se le escapan más cosas. Valora cambiar a un modelo de IA.
     - Estás mirando en el sitio correcto: las alertas en directo aparecen en el panel mientras está abierto (comprueba **Mostrar avisos de alertas** en **Ajustes › Interfaz › Notificaciones**), y las notificaciones push requieren la [app para padres](/es/docs/platform/parent-app/notifications).
@@ -105,7 +109,7 @@ Para arreglos específicos de la app, la [página de solución de problemas de l
   </Accordion>
 
   <Accordion title="Una alerta parece incorrecta">
-    Las alertas pueden ser falsos positivos y la nota solo resume categorías. Pregunta a tu hijo qué pasó antes de abrir los detalles con él. Consulta [Categorías de riesgo](/es/docs/ai/risk-categories#cómo-interpretar-los-falsos-positivos). Puedes informar de problemas en el panel, en **Más › Informar de un error**.
+    Las alertas pueden ser falsos positivos y una alerta solo lleva una categoría y una puntuación de confianza. Pregunta a tu hijo qué pasó antes de abrir los detalles con él. Consulta [Categorías de riesgo](/es/docs/ai/risk-categories#cómo-interpretar-los-falsos-positivos). Puedes informar de problemas en el panel, en **Más › Informar de un error**.
   </Accordion>
 </Accordions>
 
@@ -155,7 +159,7 @@ Para arreglos específicos de la app, la [página de solución de problemas de l
 
 <Cards>
   <Card title="Correo electrónico" href="mailto:support@safecircle.tech" description="support@safecircle.tech — incluye tu correo de cuenta y una descripción del problema." />
-  <Card title="En el panel" href="https://app.safecircle.tech" description="Usa **Más › Informar de un error** o **Solicitar una función** dentro del panel." />
+  <Card title="En el panel" href="https://app.safecircle.tech" description="Usa **Más › Informar de un error** o **Solicitar una función** dentro del panel, o abre **Ajustes › General › Ayuda y soporte**." />
   <Card title="En la app del menor" href="/es/docs/platform/android/troubleshooting#reportar-un-problema" description="Settings › Report a bug." />
 </Cards>
 

@@ -9,7 +9,7 @@ description: Soluciones a los problemas más habituales de la app del menor en A
     - Los códigos de vinculación duran **5 minutos** y se usan una sola vez. Genera uno nuevo en el panel (**Nuevo código de vinculación**) e inténtalo de nuevo.
     - Comprueba que el teléfono tiene conexión a internet.
     - Si escribiste el código, asegúrate de que tiene exactamente 6 dígitos.
-    - Si escaneas el código QR y no pasa nada, permite la cámara cuando Android lo pida, o usa **Introducir código de 6 dígitos**.
+    - Si escaneas el código QR y no pasa nada, permite la cámara cuando Android lo pida, o usa **Introducir código de vinculación**.
   </Accordion>
   <Accordion title="No veo la app en Google Play">
     Comprueba que el teléfono tiene Android 11 o posterior y que Play Store está actualizada, y busca la app otra vez. Consulta [Consigue las apps](/es/docs/platform/private-beta/join#solución-de-problemas).
@@ -27,7 +27,7 @@ description: Soluciones a los problemas más habituales de la app del menor en A
     - Comprueba que el estado muestra **MONITORIZACIÓN ACTIVA**.
     - Solo se supervisan las [apps compatibles](/es/docs/platform/android/supported-apps) y solo los riesgos medios y altos crean alertas.
     - Cada app se analiza como máximo una vez cada 5 minutos.
-    - El teléfono necesita conexión cuando se envía una alerta. Las alertas no se reenvían más tarde.
+    - Las alertas se guardan en el teléfono y se envían cuando vuelve la conexión. El teléfono guarda como máximo 100 alertas pendientes y descarta las de más de 24 horas.
     - En modo Básico la detección es menos precisa. Consulta [Modo básico y modelo de IA](/es/docs/platform/android/how-it-works#modo-básico-y-modelo-de-ia).
   </Accordion>
   <Accordion title="El dispositivo aparece sin conexión en el panel">
@@ -38,6 +38,12 @@ description: Soluciones a los problemas más habituales de la app del menor en A
   </Accordion>
   <Accordion title="Reinstalé la app y me pide configurarla de nuevo">
     Es lo esperado. Una instalación nueva empieza desde el principio: lee la nota de privacidad, vincula con un código nuevo y vuelve a activar el Servicio de accesibilidad. Revoca el dispositivo anterior en el panel si sigue apareciendo.
+  </Accordion>
+  <Accordion title="Un sitio web que necesito está bloqueado">
+    El filtro web rechaza los nombres de la lista de bloqueo del padre o la madre y las categorías activadas (adulto, juego de azar, malware). El padre o la madre puede cambiarlo en la app SafeCircle Parent. El teléfono no muestra qué regla se aplicó. Consulta [Tiempo de pantalla y filtro web](/es/docs/platform/android/screen-time-and-web-filter#qué-bloquea).
+  </Accordion>
+  <Accordion title="Un límite de tiempo no se aplica">
+    Los límites de tiempo por app y diarios necesitan acceso de uso, que la app no puede pedir en su propia pantalla. Actívalo en los ajustes de acceso especial de Android y luego revisa el estado. El tiempo de descanso, el bloqueo del padre o la madre y las apps desactivadas no lo necesitan. Consulta [Permisos](/es/docs/platform/android/permissions).
   </Accordion>
   <Accordion title="La app está en inglés">
     En la versión actual las pantallas de la app están en inglés. La descripción del Servicio de accesibilidad en los ajustes de Android está disponible en inglés y español.

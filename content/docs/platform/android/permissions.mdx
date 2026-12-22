@@ -1,20 +1,28 @@
 ---
 title: Permissions
 icon: KeyRound
-description: Every permission the Android child app uses and why it needs it.
+description: Every permission and special access the Android child app uses, and why it needs it.
 ---
 
-The child app asks for as little as it can. Only the first two items need you to do something.
+The child app asks for as little as it can. Only the first two items need you to do something during setup.
 
 | Permission | When | Why |
 |---|---|---|
-| **Accessibility Service** | Setup, step 4 | Lets the app read the text visible on screen in the [supported apps](/en/docs/platform/android/supported-apps). Without it the app can't detect anything. |
+| **Accessibility Service** | Setup, step 4 | Lets the app read the text visible on screen in the [supported apps](/en/docs/platform/android/supported-apps). Without it the app can't detect anything. It also draws the screen-time blocks described in [Screen time and web filter](/en/docs/platform/android/screen-time-and-web-filter). |
 | **Notifications** (Android 13 and later) | Setup, step 4 | Download progress while a model is downloading, and the **SafeCircle update available** notice when a newer AI model exists. |
 | **Camera** | Pairing, when you choose **Scan QR code** | Android asks the first time you scan the pairing QR code. It isn't used for anything else. |
 | **Internet** | Always | Pair with your account, send alerts and download or check for AI model updates. |
 | **Foreground service (data sync)** | During model downloads | Keeps a model download running if you leave the app. You see a **Downloading safety model** notification while it runs. |
 
-The app also declares the **NFC** permission for a tap-to-pair option that isn't active yet.
+The app also has the permissions below. None of them is needed for the first setup. They apply only when the parent turns on the matching feature.
+
+| Permission or access | When | Why |
+|---|---|---|
+| **Usage access** (special access) | Only when the parent sets app or daily time limits | Lets the app see how long each app was open today, so time limits can be applied. The app has no screen that asks for it. Without it, time limits don't block anything. Downtime, lock and blocked apps still work. |
+| **Device admin** (**Screen lock**) | Only if you tap **Turn on** next to **Screen lock** in the child app's **Settings** | Lets the app lock the screen when the parent starts a lock or downtime. It uses no other device admin powers. |
+| **VPN** (web filter) | Only when the parent turns on web filtering and you tap **Allow** next to **Web filter** (or on the **Web filter needs your OK.** banner) and accept Android's VPN prompt | Runs a VPN that only handles website name lookups (DNS). Other traffic doesn't go through it. See [Screen time and web filter](/en/docs/platform/android/screen-time-and-web-filter). |
+| **Restart on boot** | Always | Lets Android restart the app's background work after the phone restarts. |
+| **Special-use foreground service** | While the web filter is on | Keeps the web filter running. You see a **Web filter** notification while it runs. |
 
 The app doesn't ask for access to contacts, location, SMS, the microphone, photos or files.
 
@@ -22,7 +30,7 @@ The app doesn't ask for access to contacts, location, SMS, the microphone, photo
 
 Android treats this as a sensitive permission, so you grant it yourself in Android settings and Android shows a warning before you can enable it. In **Settings › Accessibility**, SafeCircle appears as **SafeCircle Protection**.
 
-- **What it can read** — text visible in WhatsApp, Instagram, Telegram, Snapchat and TikTok.
+- **What it can read** — text visible in the [supported apps](/en/docs/platform/android/supported-apps) only. Apps on the block list, such as banking, password managers and health apps, are never read.
 - **What it does with it** — analyses it on the phone and keeps only the latest few lines in memory. See [How the child app works](/en/docs/platform/android/how-it-works).
 - **What happens if it's off** — the status screen shows **PERMISSION MISSING** and **Not protected.** Tap the status to open Android's accessibility settings, or tap **Open Settings** in the **Permission required** dialog, and enable the toggle again.
 
@@ -32,6 +40,6 @@ Android treats this as a sensitive permission, so you grant it yourself in Andro
 
 ## Turning permissions off
 
-Switching a permission off in Android settings takes effect immediately. Turning off the Accessibility Service stops monitoring. Turning off notifications only hides download and update notices.
+Switching a permission off in Android settings takes effect immediately. Turning off the Accessibility Service stops monitoring and screen-time blocks. Turning off notifications only hides download and update notices. Turning off usage access stops app and daily time limits from applying.
 
-To stop monitoring for good, uninstall the app and revoke the device in the dashboard — see [Children and devices](/en/docs/platform/dashboard/children-devices).
+To stop monitoring for good, uninstall the app and revoke the device in the dashboard. See [Children and devices](/en/docs/platform/dashboard/children-devices).
