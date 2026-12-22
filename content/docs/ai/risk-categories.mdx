@@ -1,7 +1,7 @@
 ---
 title: Risk categories
 icon: Tags
-description: The seven risk categories SafeCircle detects, how risk levels, confidence and the reasoning note work, and how to read false positives.
+description: The seven risk categories SafeCircle detects, how risk levels and confidence work, and how to read false positives.
 ---
 
 Each time the model analyses a conversation it returns a structured result with four parts: a **risk level**, one or more **categories**, a **confidence** value and a short **reasoning** note.
@@ -48,9 +48,7 @@ Confidence is a number from 0 to 1 that the dashboard shows as a percentage. Tre
 
 ## The reasoning note
 
-Each alert carries a short note. In the current child app the note is a plain summary of the categories found (for example "Detected: grooming, personal_info"). The note does **not** quote the conversation, and the model's own free-text explanation is not sent. You will not see message excerpts in an alert.
-
-When the phone uses the keyword-scan fallback instead of the model, the note says a keyword matched and confidence is shown as low.
+The current child app doesn't send a note with an alert. An alert carries one category, a confidence score and the time. The model's own free-text explanation is not sent, and the alert never quotes the conversation. You will not see message excerpts in an alert.
 
 ## Reading false positives
 

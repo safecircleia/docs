@@ -8,19 +8,29 @@ Esta página describe lo que el código guarda hoy. Para la vista orientada a pa
 
 ## Qué envía la app del menor
 
-El modelo de IA se ejecuta **en el dispositivo del menor**. La app del menor lee el texto visible de forma local y mantiene un búfer continuo en memoria para clasificarlo. El backend no tiene ningún campo para el texto de los mensajes.
+El modelo de IA se ejecuta **en el dispositivo del menor**. La app del menor lee el texto visible localmente y mantiene un búfer continuo en memoria para clasificarlo. El backend no tiene ningún campo para el texto de los mensajes.
 
-Cuando se detecta riesgo, la app envía una alerta:
+Cuando se detecta un riesgo, la app envía una alerta, firmada (`riskEvents.submit`) o, si no puede firmarla, sin firmar (`alerts.create`):
 
 | Campo | Significado |
 |---|---|
 | `riskLevel` | `medium` o `high` |
-| `categories` | Una o más etiquetas de categoría |
+| `category` | Una etiqueta de categoría |
 | `confidence` | Un número de 0 a 1 |
-| `reasoning` | Una nota breve. La app del menor actual envía un resumen de las categorías, como `Detected: grooming`, no un texto redactado por el modelo |
-| `appSource` | El nombre de paquete de la app donde ocurrió |
+| `occurredAt` | Cuándo se detectó el riesgo |
+| `reasoning` y `appSource` | Cadenas vacías en la app del menor actual. Las versiones anteriores enviaban una nota y el nombre de paquete de la app |
 
-El backend los guarda tal como los recibe, tras quitar las etiquetas HTML y los bytes nulos. `reasoning` es texto libre que la API acepta tal como llega, así que se guarda tal como se recibe.
+La app del menor no envía texto de los mensajes, ni explicación escrita por el modelo, ni nombres de contactos. El backend guarda los campos de texto solo tal como los recibió de versiones anteriores, tras quitar las etiquetas HTML y los bytes nulos.
+
+La app del menor envía también estos datos, con su propia programación:
+
+| Datos | Cuándo | Significado |
+|---|---|---|
+| Estado del dispositivo | Cada 15 minutos aproximadamente | Nivel de batería, si el teléfono está cargando, si el Servicio de accesibilidad, el bloqueo de pantalla y la VPN del filtro web están activados, y si el modelo de IA está listo |
+| Apps instaladas | Cuando cambia la lista, y al menos una vez al día | El nombre y el nombre de paquete de cada app con icono en el lanzador, para que puedas elegir apps en las reglas |
+| Uso diario de apps | Cuando has configurado una regla de tiempo de pantalla y el acceso de uso está activado | Segundos de tiempo en primer plano de cada app hoy, hasta 300 apps |
+| Sitios bloqueados | Cuando el filtro web bloquea un nombre | El nombre bloqueado, el motivo (tu lista o una categoría) y cuántas veces, de hoy y de ayer |
+| Solicitudes de tiempo | Cuando el menor toca **Ask for more time** | El motivo (diario o app) y, en una solicitud de app, el nombre de paquete de la app |
 
 ## Qué guarda el backend
 
@@ -32,7 +42,10 @@ El backend los guarda tal como los recibe, tras quitar las etiquetas HTML y los 
 | Sesiones | Token, caducidad, dirección IP y agente de usuario de cada inicio de sesión |
 | Seguridad | Secreto de la app de autenticación y códigos de respaldo (gestionados por Better Auth), claves públicas de las llaves de acceso |
 | Hijos | Nombre, y marcas de tiempo opcionales de la foto y el banner |
-| Dispositivos | Nombre del dispositivo, token de dispositivo, hora de vinculación, hora de última conexión |
+| Dispositivos | Nombre del dispositivo, token de dispositivo, hora de vinculación, hora de última conexión, los campos de estado y la lista de apps instaladas de arriba |
+| Uso de pantalla | Por dispositivo y día: el nombre de paquete de cada app y sus segundos en primer plano |
+| Sitios bloqueados | Por dispositivo y día: cada nombre bloqueado, su motivo y su recuento. Los sitios permitidos nunca se guardan |
+| Solicitudes de tiempo | Hijo, dispositivo, motivo, nombre de paquete de la app en las solicitudes de app, estado y minutos concedidos. Las solicitudes pendientes caducan a las 24 horas |
 | Códigos de vinculación | El código, quién lo creó, la caducidad y cuándo se usó |
 | Alertas | Los campos anteriores, más la hora de lectura y la de creación |
 | Tokens push | El token push y la plataforma de cada teléfono registrado |

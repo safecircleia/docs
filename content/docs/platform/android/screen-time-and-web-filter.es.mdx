@@ -40,7 +40,7 @@ Cuando una app está bloqueada, el menor ve un mensaje a pantalla completa sobre
 - **OK** lleva al menor a la pantalla de inicio.
 - **Ask for more time** aparece solo en los límites de tiempo de la app y diarios. Envía una solicitud al padre o la madre, y la pantalla muestra entonces **Request sent. Your parent will see it.**
 
-Los títulos y mensajes están en inglés porque así aparecen en la app.
+Los títulos y mensajes siguen el idioma del teléfono (inglés o español). En esta página se muestran en inglés, tal como aparecen en la app en inglés.
 
 ### Cuándo se comprueba
 
@@ -50,9 +50,8 @@ Los títulos y mensajes están en inglés porque así aparecen en la app.
 ### Qué necesita cada cosa
 
 - La pantalla de bloqueo la dibuja el **Servicio de accesibilidad**. Si ese servicio está desactivado, no aparece ninguna pantalla de bloqueo. El estado muestra **PERMISSION MISSING**.
-- Los **límites de tiempo por app y diarios** necesitan **acceso de uso**. La app no tiene ninguna pantalla que lo pida, así que hay que activarlo en los ajustes de acceso especial de Android. Sin él, estos dos límites no bloquean nada. El tiempo de descanso, el bloqueo del padre o la madre y las apps desactivadas siguen funcionando.
+- Los **límites de tiempo por app y diarios** necesitan **acceso de uso**, que la app no tiene pantalla para pedir. Actívalo en los ajustes de acceso especial de Android. El tiempo de descanso, el bloqueo del padre o la madre y las apps desactivadas no dependen de él.
 - **Bloqueo de pantalla:** un bloqueo del padre o la madre y el tiempo de descanso también apagan la pantalla, pero solo si el menor ha activado **Screen lock** en los ajustes de la app del menor (**Turn on**, y después aceptar el aviso de administrador del dispositivo de Android). Los límites y las apps bloqueadas muestran solo la pantalla de bloqueo.
-- Un bloqueo o un tiempo de descanso apaga la pantalla como máximo una vez cada 10 segundos.
 
 ## Filtro web
 
@@ -80,12 +79,14 @@ Cuando se bloquea un sitio, su nombre se rechaza y el sitio no carga. El navegad
 
 Mientras el filtro funciona, una notificación dice **Web filter: SafeCircle is blocking unsafe sites on this phone.**
 
+Las consultas de nombres que no están bloqueados van al servidor DNS que ya usa el teléfono, o a 1.1.1.1 si no se encuentra ninguno.
+
 ### Qué recibe el padre o la madre
 
 - Para cada nombre de sitio bloqueado, el nombre y cuántas veces se bloqueó ese día, de hoy y de ayer. Se envían como máximo 100 nombres por día.
 - Los sitios permitidos nunca se registran ni se envían.
 - El teléfono guarda estos recuentos solo en memoria, y vuelven a empezar tras reiniciar la app o el teléfono.
-- La vista **Sitios bloqueados** del panel muestra recuentos por motivo. No muestra direcciones. Consulta [Hijos y dispositivos](/es/docs/platform/dashboard/children-devices).
+- La vista **Sitios bloqueados** del panel muestra recuentos por motivo. No muestra direcciones. Consulta [Estadísticas e Historial](/es/docs/platform/dashboard/analytics-timeline).
 
 ### Desactivarlo
 

@@ -74,7 +74,7 @@ The main tables, all in PostgreSQL:
 | `children` | A child profile, owned by one parent |
 | `devices` | A paired child device and its device token |
 | `pairing_tokens` | Short-lived 6-digit pairing codes |
-| `alerts` | One row per alert: risk level, categories, confidence, reasoning, source app, read time |
+| `alerts` | One row per alert: risk level, categories, confidence, time, reasoning and source app (both empty for alerts from the current child app), read time |
 | `push_tokens` | A parent's registered push tokens |
 | `notification_preferences` | Per-parent and per-child alert preferences |
 | `app_settings` | Runtime settings, such as the sign-up switch |
@@ -92,7 +92,7 @@ Children, devices, alerts, pairing codes, push tokens and preferences are linked
   </Step>
   <Step>
     ### The alert is sent
-    The child app calls `alerts.create` with its `x-device-token`. The payload contains a risk level (`medium` or `high`), the categories, a confidence from 0 to 1, a short note (currently a summary of the categories) and the source app's package name. It does not contain the conversation.
+    The child app sends alerts with `riskEvents.submit` when it can sign them, and with `alerts.create` otherwise. Both carry a risk level (`medium` or `high`), one category, a confidence from 0 to 1 and the time. Neither carries the conversation. The current child app sends empty `reasoning` and `appSource` values to `alerts.create`.
   </Step>
   <Step>
     ### The backend stores it

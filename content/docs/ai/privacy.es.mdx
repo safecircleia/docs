@@ -29,10 +29,10 @@ Cuando un resultado es `medium` o `high`, la app infantil envía una alerta con:
 | Campo | Ejemplo | Notas |
 |---|---|---|
 | Nivel de riesgo | `high` | El servidor solo acepta `medium` y `high` |
-| Categorías | `grooming` | Una o más de las siete categorías |
+| Categoría | `grooming` | Una de las siete categorías |
 | Confianza | `0.9` | Un número de 0 a 1 |
-| Razonamiento | `Detected: grooming` | Un resumen breve de las categorías, no texto de mensajes |
-| App de origen | El nombre de paquete de una app | De qué app procede la señal |
+| Hora | Una marca de tiempo | Cuándo se detectó el riesgo |
+| App de origen | Vacío | La app del menor actual no la envía. Las alertas de versiones anteriores podían incluirla |
 
 La alerta se almacena asociada al dispositivo y al menor emparejados, con una marca de tiempo y un estado de leída/no leída. La notificación push que recibes como padre o madre contiene el nombre de tu hijo, el nivel de riesgo y los nombres de las categorías, pero ningún contenido de mensajes.
 

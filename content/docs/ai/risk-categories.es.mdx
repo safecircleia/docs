@@ -1,7 +1,7 @@
 ---
 title: Categorías de riesgo
 icon: Tags
-description: Las siete categorías de riesgo que detecta SafeCircle, cómo funcionan los niveles de riesgo, la confianza y la nota de razonamiento, y cómo interpretar los falsos positivos.
+description: Las siete categorías de riesgo que detecta SafeCircle, cómo funcionan los niveles de riesgo y la confianza, y cómo interpretar los falsos positivos.
 ---
 
 Cada vez que el modelo analiza una conversación devuelve un resultado estructurado con cuatro partes: un **nivel de riesgo**, una o más **categorías**, un valor de **confianza** y una breve nota de **razonamiento**.
@@ -48,9 +48,7 @@ La confianza es un número de 0 a 1 que el panel muestra como porcentaje. Consid
 
 ## La nota de razonamiento
 
-Cada alerta lleva una nota breve. En la app infantil actual, la nota es un resumen simple de las categorías encontradas (por ejemplo, "Detected: grooming, personal_info"). La nota **no** cita la conversación y la explicación en texto libre del propio modelo no se envía. En una alerta no verás fragmentos de mensajes.
-
-Cuando el teléfono usa el análisis por palabras clave en lugar del modelo, la nota indica que coincidió una palabra clave y la confianza se muestra como baja.
+La app del menor actual no envía una nota con la alerta. Una alerta lleva una categoría, un valor de confianza y la hora. La explicación en texto libre del propio modelo no se envía, y la alerta nunca cita la conversación. En una alerta no verás fragmentos de mensajes.
 
 ## Cómo interpretar los falsos positivos
 

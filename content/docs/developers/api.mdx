@@ -111,7 +111,7 @@ All procedures below are called as `/trpc/<router>.<procedure>`. Parent procedur
 
 | Procedure | Type | Auth | Input | Output |
 |---|---|---|---|---|
-| `alerts.create` | mutation | Device | `riskLevel` (`medium` or `high`), `categories` (at least one string), `confidence` (0–1), `reasoning`, `appSource` | `{ id }`. Triggers push delivery |
+| `alerts.create` | mutation | Device | `riskLevel` (`medium` or `high`), `categories` (at least one string), `confidence` (0–1), `reasoning` and `appSource` (strings; the current child app sends empty ones) | `{ id }`. Triggers push delivery |
 | `alerts.list` | query | Parent | `childId`, `limit` (1–100, default 50) | Alerts, newest first |
 | `alerts.get` | query | Parent | `alertId` | One alert |
 | `alerts.markRead` | mutation | Parent | `alertId` | `{ ok: true }` |

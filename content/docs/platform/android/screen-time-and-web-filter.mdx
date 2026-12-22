@@ -37,6 +37,7 @@ When an app is blocked, the child sees a full-screen message over it:
 | App time used up | App time is up | You used all of today's time for this app. |
 | Daily time used up | Screen time is up | You used all of today's screen time. Calls and messages still work. |
 
+- The text follows the phone's language, English or Spanish.
 - **OK** sends the child to the home screen.
 - **Ask for more time** appears only for app time and daily time limits. It sends a request to the parent, and the screen then says **Request sent. Your parent will see it.**
 
@@ -48,9 +49,8 @@ When an app is blocked, the child sees a full-screen message over it:
 ### What needs what
 
 - The blocking screen is drawn by the **Accessibility Service**. If that service is off, no blocking screen appears. The status screen shows **PERMISSION MISSING**.
-- **App time and daily time limits** need **usage access**. The app has no screen that asks for it, so it has to be turned on in Android's special app access settings. Without it, these two limits don't block anything. Downtime, parent lock and apps turned off still work.
+- **App time and daily time limits** need **usage access**. The app has no screen that asks for it, so turn it on in Android's special app access settings. Downtime, parent lock and turned-off apps don't depend on it.
 - **Screen lock:** a parent lock and downtime also turn the screen off, but only when the child has turned on **Screen lock** in the child app's **Settings** (**Turn on**, then accept Android's device admin prompt). Limits and blocked apps show the blocking screen only.
-- A lock or downtime turns the screen off at most once every 10 seconds.
 
 ## Web filter
 
@@ -78,12 +78,14 @@ When a site is blocked, its name is refused and the site doesn't load. The brows
 
 While the filter runs, a notification says **Web filter: SafeCircle is blocking unsafe sites on this phone.**
 
+Lookups for names that aren't blocked go to the DNS server the phone already uses, or to 1.1.1.1 when none is found.
+
 ### What the parent receives
 
 - For each blocked site name, the name and how many times it was blocked that day, for today and yesterday. At most 100 names per day are sent.
 - Allowed sites are never recorded or sent.
 - The phone keeps these counts in memory only, and they start again after the app or phone restarts.
-- The parent's **Blocked sites** view in the dashboard shows counts by reason. It doesn't show addresses. See [Children and devices](/en/docs/platform/dashboard/children-devices).
+- The parent's **Blocked sites** view in the dashboard shows counts by reason. It doesn't show addresses. See [Analytics and Timeline](/en/docs/platform/dashboard/analytics-timeline).
 
 ### Turning it off
 

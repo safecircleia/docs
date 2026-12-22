@@ -29,10 +29,10 @@ When a result is `medium` or `high`, the child app sends an alert with:
 | Field | Example | Notes |
 |---|---|---|
 | Risk level | `high` | Only `medium` and `high` are accepted by the server |
-| Categories | `grooming` | One or more of the seven categories |
+| Category | `grooming` | One of the seven categories |
 | Confidence | `0.9` | A number from 0 to 1 |
-| Reasoning | `Detected: grooming` | A short summary of the categories, not message text |
-| Source app | An app package name | Which app the signal came from |
+| Time | A timestamp | When the risk was detected |
+| Source app | Empty | Not sent by the current child app. Alerts from older app versions could include it |
 
 The alert is stored against the paired device and child, with a timestamp and a read/unread state. Your parent push notification contains your child's name, the risk level and the category names, and no message content.
 
