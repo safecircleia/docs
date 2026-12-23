@@ -6,6 +6,21 @@ description: What SafeCircle's services store, what never leaves a child's devic
 
 This page describes what the code stores today. For the parent-facing view, see [Account and security](/en/docs/platform/dashboard/account-security).
 
+## Data flow and access
+
+The diagram shows what each part of SafeCircle sends and receives. Screen text and the AI model stay on the child's phone, and alerts are sent without message text. The AI Playground works differently: a rating submitted there includes the conversation the user typed.
+
+![Data flow between the child's phone, the parents, the SafeCircle backend and the services it uses](/diagrams/data-flow-en.svg)
+
+The table covers family accounts.
+
+| Who | What they can see or change |
+|---|---|
+| A parent in the child's family | The children, devices, alerts, usage, blocked-site reports and time requests of that family, and the rules set for them |
+| The child's phone | Its own device record. It sends reports and fetches its own policy |
+| The Telegram bot | For parents who link Telegram: their children, alerts and time requests, and it can lock or unlock a child's device. The alert messages Telegram receives contain the child's name, the categories and, for alerts from older child app versions, the stored note |
+| Platform administrators | The list of accounts with names and email addresses, roles and bans, and read-only access to profile images. They can also temporarily sign in as a user, for up to one hour |
+
 ## What the child app sends
 
 The AI model runs **on the child's device**. The child app reads visible text locally and keeps a rolling buffer in memory to classify it. The backend has no field for message text.

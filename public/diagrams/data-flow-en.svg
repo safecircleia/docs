@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="Data flow between the child's phone, the parents, the SafeCircle backend and the services it uses">
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;fill:#1e293b}
+.t{font-size:15px;font-weight:600}
+.s{font-size:12px;fill:#334155}
+.lbl{font-size:11px;fill:#475569}
+</style>
+<rect x="0" y="0" width="1000" height="700" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="20" y="20" width="300" height="210" rx="10" fill="#e0ecff" stroke="#3b6fd6" stroke-width="1.5"/>
+<text x="170" y="46" text-anchor="middle" class="t">Child's Android phone</text>
+<text x="170" y="70" text-anchor="middle" class="s">Reads visible text in supported apps</text>
+<text x="170" y="88" text-anchor="middle" class="s">AI model runs on the phone</text>
+<text x="170" y="106" text-anchor="middle" class="s">Message text stays on the phone</text>
+<text x="170" y="124" text-anchor="middle" class="s">Keeps only medium and high risk</text>
+<text x="170" y="142" text-anchor="middle" class="s">Web filter and screen-time rules</text>
+<text x="170" y="160" text-anchor="middle" class="s">Installed apps and daily app usage</text>
+<text x="170" y="178" text-anchor="middle" class="s">Unfiltered DNS lookups go to the</text>
+<text x="170" y="196" text-anchor="middle" class="s">phone's own DNS resolver</text>
+<rect x="680" y="20" width="300" height="210" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="830" y="46" text-anchor="middle" class="t">Parents</text>
+<text x="830" y="70" text-anchor="middle" class="s">Dashboard (browser)</text>
+<text x="830" y="88" text-anchor="middle" class="s">Parent app (Android)</text>
+<text x="830" y="106" text-anchor="middle" class="s">Read alerts, status and usage</text>
+<text x="830" y="124" text-anchor="middle" class="s">Change rules, children and devices</text>
+<text x="830" y="142" text-anchor="middle" class="s">Answer time requests</text>
+<rect x="380" y="290" width="240" height="350" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="500" y="316" text-anchor="middle" class="t">SafeCircle backend</text>
+<text x="500" y="340" text-anchor="middle" class="s">Accounts and families</text>
+<text x="500" y="358" text-anchor="middle" class="s">Children, devices and alerts</text>
+<text x="500" y="376" text-anchor="middle" class="s">Usage, blocked sites and rules</text>
+<text x="500" y="394" text-anchor="middle" class="s">Each request checks the account</text>
+<text x="500" y="412" text-anchor="middle" class="s">and what it may access</text>
+<rect x="400" y="520" width="200" height="100" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<text x="500" y="546" text-anchor="middle" class="t">PostgreSQL database</text>
+<text x="500" y="568" text-anchor="middle" class="s">Accounts, family data</text>
+<text x="500" y="586" text-anchor="middle" class="s">and alerts</text>
+<rect x="20" y="300" width="240" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="140" y="322" text-anchor="middle" class="t">Analytics store</text>
+<text x="140" y="342" text-anchor="middle" class="s">Request metrics, anonymous events</text>
+<rect x="20" y="376" width="240" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="140" y="398" text-anchor="middle" class="t">File storage</text>
+<text x="140" y="418" text-anchor="middle" class="s">Images; AI Playground ratings</text>
+<rect x="20" y="452" width="240" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="140" y="474" text-anchor="middle" class="t">Telegram</text>
+<text x="140" y="494" text-anchor="middle" class="s">Bot sends alerts to linked chats</text>
+<rect x="740" y="300" width="240" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="860" y="322" text-anchor="middle" class="t">Push services</text>
+<text x="860" y="342" text-anchor="middle" class="s">Google FCM and Apple APNs</text>
+<rect x="740" y="376" width="240" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="860" y="398" text-anchor="middle" class="t">Email sending</text>
+<text x="860" y="418" text-anchor="middle" class="s">Verification, reset, invitations</text>
+<rect x="740" y="452" width="240" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="860" y="474" text-anchor="middle" class="t">Sign-in providers</text>
+<text x="860" y="494" text-anchor="middle" class="s">Google, Apple, Discord, X</text>
+<rect x="740" y="528" width="240" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="860" y="550" text-anchor="middle" class="t">Play Integrity</text>
+<text x="860" y="570" text-anchor="middle" class="s">App integrity check (parent app)</text>
+<rect x="740" y="604" width="240" height="56" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="860" y="626" text-anchor="middle" class="t">GitHub issue tracker</text>
+<text x="860" y="646" text-anchor="middle" class="s">Bug and feature reports</text>
+<path d="M200,230 V260 H440 V290" fill="none" stroke="#64748b" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="320" y="252" text-anchor="middle" class="lbl">reports up, policies down</text>
+<path d="M800,230 V260 H560 V290" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="680" y="252" text-anchor="middle" class="lbl">reads and rule changes</text>
+<line x1="380" y1="328" x2="260" y2="328" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="320" y="322" text-anchor="middle" class="lbl">metrics</text>
+<line x1="380" y1="404" x2="260" y2="404" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="320" y="398" text-anchor="middle" class="lbl">files</text>
+<line x1="380" y1="480" x2="260" y2="480" stroke="#64748b" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="320" y="474" text-anchor="middle" class="lbl">alerts, lock</text>
+<line x1="620" y1="328" x2="740" y2="328" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="680" y="322" text-anchor="middle" class="lbl">alert notices</text>
+<line x1="620" y1="404" x2="740" y2="404" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="680" y="398" text-anchor="middle" class="lbl">emails</text>
+<line x1="620" y1="480" x2="740" y2="480" stroke="#64748b" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="680" y="474" text-anchor="middle" class="lbl">sign-in</text>
+<line x1="620" y1="556" x2="740" y2="556" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="680" y="550" text-anchor="middle" class="lbl">app check</text>
+<line x1="620" y1="632" x2="740" y2="632" stroke="#64748b" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="680" y="626" text-anchor="middle" class="lbl">feedback</text>
+<text x="20" y="688" class="s">Stays on the phone: screen text, the AI model and message text. Arrows show the direction of the main data.</text>
+</svg>

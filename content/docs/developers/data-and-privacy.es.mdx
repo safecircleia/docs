@@ -6,6 +6,21 @@ description: Qué guardan los servicios de SafeCircle, qué nunca sale del dispo
 
 Esta página describe lo que el código guarda hoy. Para la vista orientada a padres, consulta [Cuenta y seguridad](/es/docs/platform/dashboard/account-security).
 
+## Flujo de datos y acceso
+
+El diagrama muestra qué envía y qué recibe cada parte de SafeCircle. El texto de la pantalla y el modelo de IA se quedan en el teléfono del menor, y las alertas se envían sin texto de los mensajes. AI Playground funciona de otra forma: una valoración enviada desde allí incluye la conversación que escribió el usuario.
+
+![Flujo de datos entre el teléfono del menor, los padres, el backend de SafeCircle y los servicios que usa](/diagrams/data-flow-es.svg)
+
+La tabla cubre las cuentas familiares.
+
+| Quién | Qué puede ver o cambiar |
+|---|---|
+| Un padre o madre de la familia del menor | Los menores, equipos, alertas, uso, informes de sitios bloqueados y solicitudes de tiempo de esa familia, y las reglas que se les asignan |
+| El teléfono del menor | Su propio registro de equipo. Envía informes y obtiene su propia política |
+| El bot de Telegram | Para los padres que vinculan Telegram: sus menores, alertas y solicitudes de tiempo, y puede bloquear o desbloquear el teléfono de un menor. Los mensajes de alerta que recibe Telegram contienen el nombre del menor, las categorías y, en las alertas de versiones antiguas de la app del menor, la nota guardada |
+| Administradores de la plataforma | La lista de cuentas con nombres y correos, roles y bloqueos, y acceso de solo lectura a las imágenes de perfil. También pueden iniciar sesión temporalmente como un usuario, durante un máximo de una hora |
+
 ## Qué envía la app del menor
 
 El modelo de IA se ejecuta **en el dispositivo del menor**. La app del menor lee el texto visible localmente y mantiene un búfer continuo en memoria para clasificarlo. El backend no tiene ningún campo para el texto de los mensajes.
