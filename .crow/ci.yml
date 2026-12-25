@@ -1,0 +1,21 @@
+when:
+  - event: pull_request
+  - event: push
+    branch: main
+
+cache:
+  - key: bun-{{ arch }}-{{ checksum "bun.lock" }}
+    restore_keys: ["bun-{{ arch }}-"]
+    paths: [.cache/bun]
+
+steps:
+  - name: check
+    image: oven/bun:1
+    environment:
+      BUN_INSTALL_CACHE_DIR: ${CI_WORKSPACE}/.cache/bun
+    commands:
+      - "bun install --frozen-lockfile"
+      - "bun run types:check"
+      - "bun run lint"
+      - "bun run test"
+      - "bun run build:next"
