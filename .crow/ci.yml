@@ -1,0 +1,20 @@
+when:
+  - event: pull_request
+  - event: push
+    branch: main
+
+cache:
+  - key: next-{{ arch }}-${CI_COMMIT_SHA}
+    restore_keys: ["next-{{ arch }}-"]
+    paths: [.next/cache]
+
+steps:
+  - name: check
+    image: node:24-trixie
+    commands:
+      - "npm i -g bun@1"
+      - "bun install --frozen-lockfile"
+      - "bun run types:check"
+      - "bun run lint"
+      - "bun run test"
+      - "bun run build:next"
