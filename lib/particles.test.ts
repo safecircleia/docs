@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import {
   createFlakes, createRng, flakeDiameter, flakePosition, MAX_DT, spriteSpec, stepFlakes, type Viewport,
 } from './particles';

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, jest } from 'bun:test';
 import { getSettings, resetSettingsStore } from './settings';
 import { PREPAINT_SCRIPT } from './prepaint';
 
@@ -7,11 +7,11 @@ const prepaint = PREPAINT_SCRIPT;
 const NOW = new Date(2026, 8, 30, 20); // halloween
 
 function mockMatchMedia(prefersDark: boolean) {
-  window.matchMedia = vi.fn().mockImplementation((q: string) => ({
+  window.matchMedia = jest.fn().mockImplementation((q: string) => ({
     matches: q.includes('dark') ? prefersDark : false,
     media: q,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
   })) as unknown as typeof window.matchMedia;
 }
 
@@ -61,11 +61,11 @@ const store = (diff: Record<string, unknown>) => () => localStorage.setItem('sc_
 
 describe('index.html prepaint script', () => {
   beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(NOW);
+    jest.useFakeTimers();
+    jest.setSystemTime(NOW);
   });
   afterEach(() => {
-    vi.useRealTimers();
+    jest.useRealTimers();
     localStorage.clear();
     clearRoot();
     resetSettingsStore();
@@ -84,7 +84,7 @@ describe('index.html prepaint script', () => {
   it('agrees with the season table on every boundary day', () => {
     const days: [number, number][] = [[1, 1], [1, 14], [1, 15], [4, 2], [6, 30], [9, 10], [9, 23], [9, 24], [10, 31], [11, 1], [11, 12], [11, 13], [11, 22], [11, 23], [12, 31]];
     for (const [month, day] of days) {
-      vi.setSystemTime(new Date(2026, month - 1, day, 12));
+      jest.setSystemTime(new Date(2026, month - 1, day, 12));
       const { fromHtml, fromTs } = both(() => undefined);
       expect(fromHtml.attrs['data-bleh--season'], `${month}/${day}`).toBe(fromTs.attrs['data-bleh--season']);
     }
@@ -126,13 +126,13 @@ describe('index.html prepaint script', () => {
   });
 
   it('picks the season for other dates', () => {
-    vi.setSystemTime(new Date(2026, 9, 31, 23, 59)); // last minute of halloween
+    jest.setSystemTime(new Date(2026, 9, 31, 23, 59)); // last minute of halloween
     expect(both(() => undefined).fromHtml.attrs['data-bleh--season']).toBe('halloween');
-    vi.setSystemTime(new Date(2026, 10, 1, 13));
+    jest.setSystemTime(new Date(2026, 10, 1, 13));
     const pre = both(() => undefined);
     expect(pre.fromHtml).toEqual(pre.fromTs);
     expect(pre.fromHtml.attrs['data-bleh--season']).toBe('pre_fall');
-    vi.setSystemTime(new Date(2026, 4, 15));
+    jest.setSystemTime(new Date(2026, 4, 15));
     const none = both(() => undefined);
     expect(none.fromHtml).toEqual(none.fromTs);
     expect(none.fromHtml.attrs['data-bleh--season']).toBeUndefined();

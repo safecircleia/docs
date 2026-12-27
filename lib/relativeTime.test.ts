@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 import { relativeTime } from './relativeTime';
 
 const NOW = new Date(2026, 8, 30, 12, 0, 0);

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, jest, spyOn } from 'bun:test';
 import { en, es } from '../../i18n/resources';
 import {
   ACCENT_PRESETS, DEFAULTS, REGISTRY, SEASONAL_ACCENT_PRESETS, SETTING_KEYS, exportSettings, getSetting, getSettings, importSettings, isIncompatible, isModified,
@@ -11,11 +11,11 @@ const stored = () => JSON.parse(localStorage.getItem('sc_settings') ?? 'null');
 
 function mockMedia(dark: boolean, reduced = false) {
   const listeners: Array<() => void> = [];
-  window.matchMedia = vi.fn().mockImplementation((q: string) => ({
+  window.matchMedia = jest.fn().mockImplementation((q: string) => ({
     matches: q.includes('prefers-color-scheme') ? dark : q.includes('reduced-motion') ? reduced : false,
     media: q,
     addEventListener: (_: string, fn: () => void) => listeners.push(fn),
-    removeEventListener: vi.fn(),
+    removeEventListener: jest.fn(),
   })) as unknown as typeof window.matchMedia;
   return listeners;
 }
@@ -27,7 +27,7 @@ beforeEach(() => {
   for (const name of root().getAttributeNames()) if (name.startsWith('data-')) root().removeAttribute(name);
   resetSettingsStore();
   mockMedia(true);
-  vi.useRealTimers();
+  jest.useRealTimers();
 });
 
 describe('registry', () => {
@@ -159,7 +159,7 @@ describe('store', () => {
   });
 
   it('notifies subscribers once per effective change and keeps the snapshot stable otherwise', () => {
-    const fn = vi.fn();
+    const fn = jest.fn();
     const off = subscribeSettings(fn);
     const before = getSettings();
     setSetting('compact', false);
@@ -192,7 +192,7 @@ describe('store', () => {
   });
 
   it('survives blocked storage', () => {
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+    const spy = spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
     expect(() => setSetting('compact', true)).not.toThrow();
     expect(getSetting('compact')).toBe(true);
     spy.mockRestore();
@@ -230,8 +230,8 @@ describe('theme resolution', () => {
 
 describe('seasons', () => {
   it('sets data-bleh--season while seasonal is on and removes it when off', () => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date(2026, 8, 30, 20));
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date(2026, 8, 30, 20));
     expect(getSetting('seasonal')).toBe(true);
     expect(root().getAttribute('data-bleh--season')).toBe('halloween');
     setSetting('seasonal', false);
@@ -241,8 +241,8 @@ describe('seasons', () => {
   });
 
   it('has no season attribute outside a season', () => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date(2026, 4, 15));
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date(2026, 4, 15));
     getSettings();
     expect(root().hasAttribute('data-bleh--season')).toBe(false);
   });

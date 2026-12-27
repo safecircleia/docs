@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 import { en, es } from '../i18n/resources';
 import { resolveSeason, particleCount, SEASONS, seasonById } from './seasons';
 

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 import { computePosition } from './position';
 
 const viewport = { width: 1000, height: 800 };

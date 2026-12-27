@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, jest } from 'bun:test';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Popout } from './Popout';
 import { MenuItem } from './Menu';
@@ -27,7 +27,7 @@ describe('Popout typeahead', () => {
 
   it('ignores shortcuts with a modifier key', () => {
     const el = menu();
-    const spy = vi.fn();
+    const spy = jest.fn();
     el.addEventListener('keydown', e => spy(e.defaultPrevented));
     fireEvent.keyDown(el, { key: 'b', ctrlKey: true });
     expect(spy).toHaveBeenCalledWith(false);

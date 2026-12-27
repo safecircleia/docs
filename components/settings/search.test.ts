@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { buildSettingsIndex, findMatchRanges, searchSettings, type SearchEntry } from './search';
 
 const entries: SearchEntry[] = [
