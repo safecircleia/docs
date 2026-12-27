@@ -3,13 +3,14 @@
 > **DRAFT for owner decision. Not implemented. Not a product feature.**
 > This document is a research proposal. No SafeCircle app, backend or API issues or accepts age claims today, and nothing here is a commitment to ship any of it. It is kept out of the documentation site routes (`content/docs/`) on purpose. Tracking issue: safecircleia/docs#5.
 
-Status: draft v0, prepared 2026-12-22. Sources were checked on that date; standards named as drafts can change. Claim names marked *(provisional)* are invented for this draft and are not registered anywhere.
+Status: draft v0, prepared 2026-12-22. Sources were checked on that date; standards named as drafts can change. Claim names marked _(provisional)_ are invented for this draft and are not registered anywhere.
 
 ## 1. Goal and non-goals
 
 **Goal.** Let a SafeCircle-controlled service tell a relying party (for example a website or app that must gate content by age) that the holder is in a given age band, without revealing a date of birth, name, guardian identity, or anything beyond the band. Start with the simplest design that is unlinkable enough to be defensible and that fits the rules that apply. Add zero-knowledge proofs only where a concrete requirement needs them.
 
 **Non-goals (v0).**
+
 - Full identity verification. Age assurance is not identity proof.
 - Replacing a government age-assurance scheme (for example the EU blueprint or a national wallet). This spec is about what SafeCircle could issue or assert itself.
 - Any cross-service identifier.
@@ -25,14 +26,14 @@ Status: draft v0, prepared 2026-12-22. Sources were checked on that date; standa
 
 Bands are derived from legal thresholds, not chosen for convenience.
 
-| Band | Derived from | Notes |
-| --- | --- | --- |
-| under 13 | COPPA defines "child" as "an individual under the age of 13" ([16 CFR 312.2](https://www.law.cornell.edu/cfr/text/16/312.2)) | US federal threshold for children's online data rules. |
-| 13 to 15 | GDPR Article 8 allows a member state to set a lower age for consent to information-society services, but "not below 13 years"; the default is 16 ([GDPR Art. 8](https://legislation.gov.uk/eur/2016/679/article/8/2020-01-31)) | Member-state ages differ. **The exact age for each market has not been verified in this draft.** Do not hardcode one. |
-| 16 to 17 | GDPR default of 16; UK Ofcom's under-16 social-media work ([Ofcom](https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance)) | Ofcom draft guidance for under-16 access is still in consultation as of this draft. |
-| 18 and over | Adult threshold: Ofcom's current guidance covers age checks at 18 for pornography services, and the EU age-verification profile includes `age_over_18` in every attestation (secondary source) | |
+| Band        | Derived from                                                                                                                                                                                                                   | Notes                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| under 13    | COPPA defines "child" as "an individual under the age of 13" ([16 CFR 312.2](https://www.law.cornell.edu/cfr/text/16/312.2))                                                                                                   | US federal threshold for children's online data rules.                                                                |
+| 13 to 15    | GDPR Article 8 allows a member state to set a lower age for consent to information-society services, but "not below 13 years"; the default is 16 ([GDPR Art. 8](https://legislation.gov.uk/eur/2016/679/article/8/2020-01-31)) | Member-state ages differ. **The exact age for each market has not been verified in this draft.** Do not hardcode one. |
+| 16 to 17    | GDPR default of 16; UK Ofcom's under-16 social-media work ([Ofcom](https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance))                                                                                  | Ofcom draft guidance for under-16 access is still in consultation as of this draft.                                   |
+| 18 and over | Adult threshold: Ofcom's current guidance covers age checks at 18 for pornography services, and the EU age-verification profile includes `age_over_18` in every attestation (secondary source)                                 |                                                                                                                       |
 
-Proposed boolean claims, one per threshold, so a verifier can ask only for what it needs: `age_over_13`, `age_over_16`, `age_over_18` *(provisional)*. The EU blueprint and Danish wallet documentation use the same `age_over_NN` style, and a Danish source also lists `age_over_15` ([Danish wallet age verification](https://digst.dk/media/5gybwsaq/implementing-age-verification-with-danish-digital-identity-wallet-dktb-09.pdf), via search summary, not read in full). **Open decision:** whether `age_over_15` is needed for a market we serve.
+Proposed boolean claims, one per threshold, so a verifier can ask only for what it needs: `age_over_13`, `age_over_16`, `age_over_18` _(provisional)_. The EU blueprint and Danish wallet documentation use the same `age_over_NN` style, and a Danish source also lists `age_over_15` ([Danish wallet age verification](https://digst.dk/media/5gybwsaq/implementing-age-verification-with-danish-digital-identity-wallet-dktb-09.pdf), via search summary, not read in full). **Open decision:** whether `age_over_15` is needed for a market we serve.
 
 Platform age ranges use their own bands. Apple reports bands or categories "depending on legal requirements in the region" ([Apple](https://developer.apple.com/support/age-assurance)). Google's defaults are 0-12, 13-15, 16-17 and 18+, and developers can set custom minimum ages in Play Console ([Play Age Signals](https://developer.android.com/google/play/age-signals/overview) via search summary; the overview page fetched in this draft described the beta and did not list the bands, so treat the band list as unverified). Any mapping from platform bands to `age_over_NN` must be explicit and tested.
 
@@ -59,6 +60,7 @@ Each option is compared on the same points in section 9.
   ```
 
   Each `age_over_NN` is a selectively disclosable claim. A presentation reveals only the disclosures the verifier asked for, plus a Key Binding JWT.
+
 - Holder binding: `cnf` plus Key Binding. RFC 9901 warns that "leaked SD-JWTs may also allow attackers to impersonate Holders unless Key Binding is enforced" ([RFC 9901, section 10.2](https://datatracker.ietf.org/doc/rfc9901/)).
 - Decoy digests are recommended by RFC 9901 section 10.4, so the number of claims is not revealed.
 
@@ -87,7 +89,7 @@ Each option is compared on the same points in section 9.
 - **Single-use batch issuance.** Issue a batch of N credentials, each with fresh keys and salts. Present each credential at most once. RFC 9901 says verifier-verifier and presentation unlinkability "can be achieved using batch issuance", and that "New Key Binding keys and salts MUST be used for each credential in the batch" ([RFC 9901, section 10.1](https://datatracker.ietf.org/doc/rfc9901/)). Batch size and refill rate are open decisions.
 - **Lifetime.** Short `exp`, coarse. Expiry set to the exact birthday leaks the birth date, so expiry should be rounded (for example to the first of the month), by inference from the claim design. **Inference, not verified.**
 - **Evidence for issuance.** Options: (a) parent declaration inside SafeCircle, (b) platform age range, (c) a third-party age assurance provider. Each has a different assurance level. Ofcom's current guidance lists methods considered "highly effective" at 18 and, in its draft for under 16, methods such as photo ID, digital ID, banking checks and facial age estimation ([Ofcom](https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance)). A parent's declaration is probably not on that list. **Owner decision.**
-- **Assurance field.** The claim should carry an assurance/source value so verifiers can decide. *(provisional: `assurance_source` with values such as `parent_declared`, `platform_declared`, `third_party_checked`.)* The spec must not describe any SafeCircle claim as "highly effective" age assurance unless the evidence meets that bar.
+- **Assurance field.** The claim should carry an assurance/source value so verifiers can decide. _(provisional: `assurance_source` with values such as `parent_declared`, `platform_declared`, `third_party_checked`.)_ The spec must not describe any SafeCircle claim as "highly effective" age assurance unless the evidence meets that bar.
 
 ## 6. Presentation
 
@@ -109,43 +111,44 @@ Revocation is needed for: parental withdrawal, a child's account being removed, 
 
 Unlinkability needs to be stated against four adversaries, because each format answers them differently.
 
-| Adversary | Option A (SD-JWT VC, batch) | Option B (mdoc) | Option C (BBS) | Option D (platform API) |
-| --- | --- | --- | --- | --- |
-| Two verifiers compare presentations | Good with single-use batch (RFC 9901) | Randomisers reduce this (secondary source only) | Unlinkable per presentation | Not a credential; the app result stays in its own app |
-| One verifier, repeated visits | Good with single-use batch | Depends on refresh of MSOs and keys | Unlinkable | Not applicable |
-| Issuer colludes with a verifier | **Not achievable** with salted-hash selective disclosure (RFC 9901 section 10.1) | Not verified | Not verified in this draft | Platform sees the request |
-| Issuer learns each presentation | Issuer does not see presentations, per RFC 9901 section 10.1 | Not verified | Not verified | Platform is in the loop |
+| Adversary                           | Option A (SD-JWT VC, batch)                                                      | Option B (mdoc)                                 | Option C (BBS)              | Option D (platform API)                               |
+| ----------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------- | ----------------------------------------------------- |
+| Two verifiers compare presentations | Good with single-use batch (RFC 9901)                                            | Randomisers reduce this (secondary source only) | Unlinkable per presentation | Not a credential; the app result stays in its own app |
+| One verifier, repeated visits       | Good with single-use batch                                                       | Depends on refresh of MSOs and keys             | Unlinkable                  | Not applicable                                        |
+| Issuer colludes with a verifier     | **Not achievable** with salted-hash selective disclosure (RFC 9901 section 10.1) | Not verified                                    | Not verified in this draft  | Platform sees the request                             |
+| Issuer learns each presentation     | Issuer does not see presentations, per RFC 9901 section 10.1                     | Not verified                                    | Not verified                | Platform is in the loop                               |
 
 Other linkability sources to design out:
+
 - The issuer's signature and `iss` value are the same in every presentation, so a holder with one issuer has a shared fingerprint. Batches with fresh signatures reduce this.
 - The issuer knows that a SafeCircle-signed age claim exists. The claim's issuer name alone reveals that the holder is a SafeCircle-managed child account. **Inference:** the issuer identity can be a signal, so an issuer name that does not reveal the product (for example, a neutral issuer domain) should be considered. This is an owner decision.
 - Platform APIs are cached and tied to the app and device. Do not forward them.
 
 ## 9. Threat model
 
-| Threat | Mitigation | Residual risk |
-| --- | --- | --- |
-| Child shares the credential with an adult | Short expiry, key binding to a device key, and optional device-bound proof | Shared device or shared device key is possible; bounded by expiry |
-| Replay of a captured presentation | Verifier nonce and audience in the Key Binding JWT | None if verifier checks the nonce |
-| Verifier asks for more than it needs | Boolean-only claims; holder UI shows what is requested | Verifier may ask for several booleans; policy on the verifier side |
-| Leaked SD-JWT used to impersonate | Key Binding enforced (RFC 9901 section 10.2) | Depends on holder key protection |
-| Issuer key compromise | Key rotation, published trust list, short credential life | Batch of credentials signed by the compromised key remains valid until expiry |
-| False parental declaration | Assurance field; do not claim high assurance | Core gap for parental-declared claims |
-| Over-claiming in marketing or docs | This draft states what is not implemented; no product copy uses it | Process risk |
-| Exclusion of people without a credential | Offer alternative checks; do not require a credential for the whole service | Policy decision |
-| Age inference presented as assurance | Ofcom's July 2026 report says services relying on age inference should switch to methods it lists as highly effective ([Ofcom report on the use of age assurance](https://www.ofcom.org.uk/siteassets/resources/documents/online-safety/information-for-industry/age-assurance-report-2026/report-on-the-use-of-age-assurance.pdf), via search summary) | Not verified against the report text |
-| Circumvention of any age method | Ofcom's rapid assessment says "no age assurance method is completely robust against circumvention by children" (via search summary) | Accept and state publicly |
+| Threat                                    | Mitigation                                                                                                                                                                                                                                                                                                                                              | Residual risk                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Child shares the credential with an adult | Short expiry, key binding to a device key, and optional device-bound proof                                                                                                                                                                                                                                                                              | Shared device or shared device key is possible; bounded by expiry             |
+| Replay of a captured presentation         | Verifier nonce and audience in the Key Binding JWT                                                                                                                                                                                                                                                                                                      | None if verifier checks the nonce                                             |
+| Verifier asks for more than it needs      | Boolean-only claims; holder UI shows what is requested                                                                                                                                                                                                                                                                                                  | Verifier may ask for several booleans; policy on the verifier side            |
+| Leaked SD-JWT used to impersonate         | Key Binding enforced (RFC 9901 section 10.2)                                                                                                                                                                                                                                                                                                            | Depends on holder key protection                                              |
+| Issuer key compromise                     | Key rotation, published trust list, short credential life                                                                                                                                                                                                                                                                                               | Batch of credentials signed by the compromised key remains valid until expiry |
+| False parental declaration                | Assurance field; do not claim high assurance                                                                                                                                                                                                                                                                                                            | Core gap for parental-declared claims                                         |
+| Over-claiming in marketing or docs        | This draft states what is not implemented; no product copy uses it                                                                                                                                                                                                                                                                                      | Process risk                                                                  |
+| Exclusion of people without a credential  | Offer alternative checks; do not require a credential for the whole service                                                                                                                                                                                                                                                                             | Policy decision                                                               |
+| Age inference presented as assurance      | Ofcom's July 2026 report says services relying on age inference should switch to methods it lists as highly effective ([Ofcom report on the use of age assurance](https://www.ofcom.org.uk/siteassets/resources/documents/online-safety/information-for-industry/age-assurance-report-2026/report-on-the-use-of-age-assurance.pdf), via search summary) | Not verified against the report text                                          |
+| Circumvention of any age method           | Ofcom's rapid assessment says "no age assurance method is completely robust against circumvention by children" (via search summary)                                                                                                                                                                                                                     | Accept and state publicly                                                     |
 
 ## 10. Comparison and recommendation
 
-| Criterion | A: SD-JWT VC | B: mdoc age_over | C: BBS | D: Platform API |
-| --- | --- | --- | --- | --- |
-| Standards status (checked 2026-12-22) | RFC 9901 published; VC profile is an IETF draft in IESG queue | ISO/IEC 18013-5 (not read); EU profile is the expected target | IRTF draft, Informational, not an RFC | Vendor documentation, not a standard |
-| Unlinkability to verifiers | Good with single-use batches; issuer collusion not solved | Partly verified | Strongest per presentation | Not a credential |
-| Third-party verifiability | Yes | Yes | Yes | Not documented as possible |
-| Regulator fit (EU) | Not the format the EU blueprint names (secondary source) | Matches the EU profile (secondary source) | Not verified | Not a credential |
-| Implementation maturity for SafeCircle | Mature libraries exist for SD-JWT (not verified here) | Less familiar stack for us | Least mature | Simplest, but restricted |
-| Cost | Low | Medium | High | Low |
+| Criterion                              | A: SD-JWT VC                                                  | B: mdoc age_over                                              | C: BBS                                | D: Platform API                      |
+| -------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------- | ------------------------------------ |
+| Standards status (checked 2026-12-22)  | RFC 9901 published; VC profile is an IETF draft in IESG queue | ISO/IEC 18013-5 (not read); EU profile is the expected target | IRTF draft, Informational, not an RFC | Vendor documentation, not a standard |
+| Unlinkability to verifiers             | Good with single-use batches; issuer collusion not solved     | Partly verified                                               | Strongest per presentation            | Not a credential                     |
+| Third-party verifiability              | Yes                                                           | Yes                                                           | Yes                                   | Not documented as possible           |
+| Regulator fit (EU)                     | Not the format the EU blueprint names (secondary source)      | Matches the EU profile (secondary source)                     | Not verified                          | Not a credential                     |
+| Implementation maturity for SafeCircle | Mature libraries exist for SD-JWT (not verified here)         | Less familiar stack for us                                    | Least mature                          | Simplest, but restricted             |
+| Cost                                   | Low                                                           | Medium                                                        | High                                  | Low                                  |
 
 **Recommendation (draft, for owner decision):**
 

@@ -9,9 +9,7 @@ import { THEME_ICONS } from './themes';
 const FALLBACK_BACKDROP = 'linear-gradient(135deg, oklch(var(--h4) / 80%), oklch(var(--h3) / 25%) 70%)';
 
 /** 60x48 preview of one theme, drawn with that theme's own tokens (`.theme-scope`). */
-export function ThemeBubble({ id, selected, onSelect, backdrop }: {
-  id: ThemeId; selected: boolean; onSelect: () => void; backdrop?: string | null;
-}) {
+export function ThemeBubble({ id, selected, onSelect, backdrop }: { id: ThemeId; selected: boolean; onSelect: () => void; backdrop?: string | null }) {
   const { t } = useTranslation();
   const label = t(`prefs.theme.opt.${id}`);
   const bg = backdrop ? `url("${backdrop}")` : FALLBACK_BACKDROP;
@@ -37,7 +35,11 @@ export function ThemeBubble({ id, selected, onSelect, backdrop }: {
             <span className="theme-mini-side" />
           </span>
         </span>
-        {EXTERNAL_THEMES.has(id) && <Badge tone="sticker" className="theme-new animate-sticker">{t('prefs.theme_group.new_tag')}</Badge>}
+        {EXTERNAL_THEMES.has(id) && (
+          <Badge tone="sticker" className="theme-new animate-sticker">
+            {t('prefs.theme_group.new_tag')}
+          </Badge>
+        )}
       </span>
       <strong className="theme-label">
         {THEME_ICONS[id]}

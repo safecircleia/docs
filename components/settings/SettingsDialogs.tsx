@@ -22,7 +22,9 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
     }
   };
   const share = () => {
-    navigator.share({ title: t('settings_ui.export.share_title'), text }).catch(() => { /* dismissed */ });
+    navigator.share({ title: t('settings_ui.export.share_title'), text }).catch(() => {
+      /* dismissed */
+    });
   };
 
   return (
@@ -32,13 +34,13 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
       icon={<UploadFilled size={14} />}
       onClose={onClose}
       width={500}
-      footer={(
+      footer={
         <>
           <FooterFill />
           {canShare() && <Button appearance="primary" label={t('settings_ui.export.share')} icon={<Share2Filled />} onClick={share} />}
           <Button appearance="primary" label={t('settings_ui.export.copy')} icon={<CopyFilled />} onClick={copy} />
         </>
-      )}
+      }
     >
       <Input readOnly label={t('settings_ui.export.field_label')} value={text} onFocus={e => e.currentTarget.select()} />
     </Modal>
@@ -51,9 +53,15 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState<string | null>(null);
 
   const run = () => {
-    if (!text.trim()) { setError(t('settings_ui.import.error_empty')); return; }
+    if (!text.trim()) {
+      setError(t('settings_ui.import.error_empty'));
+      return;
+    }
     const result = importSettings(text);
-    if (!result.ok) { setError(t(`settings_ui.import.error_${result.error}`)); return; }
+    if (!result.ok) {
+      setError(t(`settings_ui.import.error_${result.error}`));
+      return;
+    }
     toast.success({ title: t('settings_ui.import.done', { count: result.applied }) });
     onClose();
   };
@@ -64,13 +72,15 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
       icon={<Download2Filled size={14} />}
       onClose={onClose}
       width={560}
-      footer={(
+      footer={
         <>
-          <SeeMore iconLeft={<CloseFilled />} onClick={onClose}>{t('settings_ui.cancel')}</SeeMore>
+          <SeeMore iconLeft={<CloseFilled />} onClick={onClose}>
+            {t('settings_ui.cancel')}
+          </SeeMore>
           <FooterFill />
           <Button appearance="primary" label={t('settings_ui.import.confirm')} icon={<Download2Filled />} onClick={run} />
         </>
-      )}
+      }
     >
       <div className="flex flex-col gap-3.5">
         <InlineAlert tone="error">{t('settings_ui.import.warning')}</InlineAlert>
@@ -80,7 +90,10 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
           value={text}
           error={error ?? undefined}
           spellCheck={false}
-          onChange={e => { setText(e.target.value); setError(null); }}
+          onChange={e => {
+            setText(e.target.value);
+            setError(null);
+          }}
         />
       </div>
     </Modal>
@@ -101,17 +114,21 @@ export function ResetDialog({ onClose, onBackup }: { onClose: () => void; onBack
       icon={<Refresh1Filled size={14} />}
       onClose={onClose}
       width={460}
-      footer={(
+      footer={
         <>
-          <SeeMore iconLeft={<CloseFilled />} onClick={onClose}>{t('settings_ui.cancel')}</SeeMore>
+          <SeeMore iconLeft={<CloseFilled />} onClick={onClose}>
+            {t('settings_ui.cancel')}
+          </SeeMore>
           <FooterFill />
           <Button appearance="danger-primary" label={t('settings_ui.reset.confirm')} icon={<Refresh1Filled />} onClick={confirm} />
         </>
-      )}
+      }
     >
       <InlineAlert tone="error">
         <strong>{t('settings_ui.reset.warning')}</strong>
-        <SeeMore className="ml-2" onClick={onBackup}>{t('settings_ui.reset.backup')}</SeeMore>
+        <SeeMore className="ml-2" onClick={onBackup}>
+          {t('settings_ui.reset.backup')}
+        </SeeMore>
       </InlineAlert>
     </Modal>
   );

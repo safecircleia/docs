@@ -1,8 +1,5 @@
 import type { ComponentType, SVGProps } from 'react';
-import {
-  CalendarFilled, EggFilled, LeafFilled, PumpkinLanternFilled, RainbowFilled,
-  SnowflakeFilled, SparklesFilled, SunFilled, TreeFilled,
-} from '@mingcute/react/core-filled';
+import { CalendarFilled, EggFilled, LeafFilled, PumpkinLanternFilled, RainbowFilled, SnowflakeFilled, SparklesFilled, SunFilled, TreeFilled } from '@mingcute/react/core-filled';
 import type { SeasonId } from '@/lib/seasons';
 
 export type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;

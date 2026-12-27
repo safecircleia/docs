@@ -27,10 +27,7 @@ interface MenuItemProps {
 }
 
 /** bleh menu row: 28px, 10px radius, hover b4/40%. Selected shows a check and the accent tint. */
-export function MenuItem({
-  icon, label, description, onClick, to, selected, tone = 'default', trailing, disabled,
-  indent, submenu, keepOpen, className,
-}: MenuItemProps) {
+export function MenuItem({ icon, label, description, onClick, to, selected, tone = 'default', trailing, disabled, indent, submenu, keepOpen, className }: MenuItemProps) {
   const popout = use(PopoutContext);
   const lead = selected ? <CheckFilled /> : icon;
   const body = (
@@ -45,7 +42,10 @@ export function MenuItem({
     </>
   );
   const handle = (e: MouseEvent<HTMLElement>) => {
-    if (disabled) { e.preventDefault(); return; }
+    if (disabled) {
+      e.preventDefault();
+      return;
+    }
     onClick?.(e);
     if (!keepOpen) popout?.close();
   };
@@ -56,8 +56,17 @@ export function MenuItem({
     'aria-checked': selected,
     onClick: handle,
   };
-  if (to && !disabled) return <Link {...common} to={to}>{body}</Link>;
-  return <button type="button" {...common} disabled={disabled}>{body}</button>;
+  if (to && !disabled)
+    return (
+      <Link {...common} to={to}>
+        {body}
+      </Link>
+    );
+  return (
+    <button type="button" {...common} disabled={disabled}>
+      {body}
+    </button>
+  );
 }
 
 export function MenuSeparator() {

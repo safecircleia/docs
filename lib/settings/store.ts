@@ -30,7 +30,11 @@ function sanitize(raw: Record<string, unknown>): Settings {
 }
 
 function persist(s: Settings) {
-  try { localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ version: SETTINGS_VERSION, ...diffOf(s) })); } catch { /* storage blocked */ }
+  try {
+    localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ version: SETTINGS_VERSION, ...diffOf(s) }));
+  } catch {
+    /* storage blocked */
+  }
 }
 
 function load(): Settings {
@@ -64,13 +68,19 @@ function watch() {
     applySettings(state);
     notify();
   };
-  const onScheme = () => { if (state?.theme_schedule) refresh(); };
-  const onVisible = () => { if (!document.hidden) refresh(); };
+  const onScheme = () => {
+    if (state?.theme_schedule) refresh();
+  };
+  const onVisible = () => {
+    if (!document.hidden) refresh();
+  };
   let mq: MediaQueryList | null = null;
   try {
     mq = window.matchMedia('(prefers-color-scheme: dark)');
     mq.addEventListener('change', onScheme);
-  } catch { /* no matchMedia */ }
+  } catch {
+    /* no matchMedia */
+  }
   const timer = setInterval(refresh, SEASON_REFRESH_MS);
   document.addEventListener('visibilitychange', onVisible);
   stopWatching = () => {
@@ -157,9 +167,7 @@ export function isIncompatible(key: SettingKey, s: Settings = ensure()): { disab
     const effective = other === 'theme' ? resolveThemeId(s) : s[other];
     if (values.includes(effective)) because.push(other);
   }
-  return because.length
-    ? { disabled: true, reasonKey: def.incompatibleReasonKey, because }
-    : { disabled: false, because };
+  return because.length ? { disabled: true, reasonKey: def.incompatibleReasonKey, because } : { disabled: false, because };
 }
 
 /** One-line JSON of the modified settings plus the schema version. */
@@ -172,7 +180,11 @@ export type ImportResult = { ok: true; applied: number; dropped: string[] } | { 
 /** Replaces the current settings with the file's diffs; unknown or invalid keys are dropped. */
 export function importSettings(json: string): ImportResult {
   let parsed: unknown;
-  try { parsed = JSON.parse(json); } catch { return { ok: false, error: 'invalid_json' }; }
+  try {
+    parsed = JSON.parse(json);
+  } catch {
+    return { ok: false, error: 'invalid_json' };
+  }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { ok: false, error: 'invalid_shape' };
 
   const next: Record<string, unknown> = { ...DEFAULTS };
@@ -181,7 +193,10 @@ export function importSettings(json: string): ImportResult {
   for (const [key, value] of Object.entries(parsed)) {
     if (key === 'version') continue;
     const ok = isSettingKey(key) ? validateValue(key, value) : undefined;
-    if (ok === undefined) { dropped.push(key); continue; }
+    if (ok === undefined) {
+      dropped.push(key);
+      continue;
+    }
     next[key] = ok;
     applied++;
   }
@@ -194,7 +209,9 @@ export function importSettings(json: string): ImportResult {
 
 export function subscribeSettings(fn: () => void): () => void {
   listeners.add(fn);
-  return () => { listeners.delete(fn); };
+  return () => {
+    listeners.delete(fn);
+  };
 }
 
 /** Test-only: forget the cached state so the next read reloads from storage. */

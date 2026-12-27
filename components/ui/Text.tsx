@@ -2,9 +2,7 @@
 
 import type { HTMLAttributes, MouseEvent, ReactNode } from 'react';
 import { Link } from '@/lib/router';
-import {
-  CheckFilled, CloseFilled, DownloadFilled, InformationFilled, RightFilled, ArrowRightUpFilled, WarningFilled,
-} from '@mingcute/react/core-filled';
+import { CheckFilled, CloseFilled, DownloadFilled, InformationFilled, RightFilled, ArrowRightUpFilled, WarningFilled } from '@mingcute/react/core-filled';
 import { cn } from '../../lib/cn';
 
 interface SeeMoreProps {
@@ -28,11 +26,24 @@ export function SeeMore({ children, onClick, to, href, external, iconLeft, class
     </>
   );
   const common = { className: cn('ui-seemore', className), 'data-left': iconLeft ? '' : undefined, 'data-external': external ? '' : undefined, onClick };
-  if (to) return <Link {...common} to={to}>{body}</Link>;
+  if (to)
+    return (
+      <Link {...common} to={to}>
+        {body}
+      </Link>
+    );
   if (href) {
-    return <a {...common} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{body}</a>;
+    return (
+      <a {...common} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+        {body}
+      </a>
+    );
   }
-  return <button type="button" {...common}>{body}</button>;
+  return (
+    <button type="button" {...common}>
+      {body}
+    </button>
+  );
 }
 
 export function SeeMoreGroup({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -40,9 +51,7 @@ export function SeeMoreGroup({ className, ...props }: HTMLAttributes<HTMLDivElem
 }
 
 /** Section header: 16/20 medium c1 with a 14px accent icon. `small` = 14px/16px icon. */
-export function PanelHead({ icon, children, small, action, className }: {
-  icon?: ReactNode; children: ReactNode; small?: boolean; action?: ReactNode; className?: string;
-}) {
+export function PanelHead({ icon, children, small, action, className }: { icon?: ReactNode; children: ReactNode; small?: boolean; action?: ReactNode; className?: string }) {
   return (
     <h4 className={cn('ui-panelhead', className)} data-small={small ? '' : undefined}>
       {icon && <span className="ui-panelhead-icon">{icon}</span>}
@@ -74,9 +83,7 @@ const alertDefaults: Record<AlertTone, { icon: ReactNode; hue?: string }> = {
 };
 
 /** Inline chip alert: k4/15% wash, 13px medium text. */
-export function InlineAlert({ tone = 'default', icon, children, className }: {
-  tone?: AlertTone; icon?: ReactNode; children: ReactNode; className?: string;
-}) {
+export function InlineAlert({ tone = 'default', icon, children, className }: { tone?: AlertTone; icon?: ReactNode; children: ReactNode; className?: string }) {
   const d = alertDefaults[tone];
   return (
     <div role={tone === 'error' ? 'alert' : 'status'} className={cn('ui-alert', d.hue, className)} data-tone={tone}>

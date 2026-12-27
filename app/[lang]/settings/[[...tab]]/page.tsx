@@ -20,5 +20,9 @@ export function generateStaticParams() {
 export default async function Page(props: PageProps<'/[lang]/settings/[[...tab]]'>) {
   const { tab } = await props.params;
   // useSearchParams (deep links) needs a Suspense boundary for static prerendering.
-  return <Suspense><SettingsPage tab={tab?.[0]} /></Suspense>;
+  return (
+    <Suspense>
+      <SettingsPage tab={tab?.[0]} />
+    </Suspense>
+  );
 }

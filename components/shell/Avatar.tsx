@@ -49,9 +49,11 @@ export function Avatar({ seed, name, image, size, className }: { seed: string; n
       style={{ width: size, height: size, containerType: 'inline-size' }}
       aria-hidden="true"
     >
-      {image
-        ? <img src={image} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
-        : <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />}
+      {image ? (
+        <img src={image} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+      )}
       {initial && (
         <span
           className="relative"

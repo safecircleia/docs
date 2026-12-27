@@ -32,12 +32,13 @@ bun install
 bun run dev          # http://localhost:3000
 ```
 
-| Script | What it does |
-| --- | --- |
-| `bun run build` | Production build |
-| `bun run types:check` | Generate Fumadocs / Next types, then `bun check` (TypeScript type check) |
-| `bun lint` | Lint with the ESLint flat config in `eslint.config.mjs` (Bun runs it) |
-| `bun run test` | `bun test --isolate` (settings store, prepaint script) |
+| Script                | What it does                                                                    |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `bun run build`       | Production build                                                                |
+| `bun run types:check` | Generate Fumadocs / Next types, then `bun check` (TypeScript type check)        |
+| `bun lint`            | Lint with the ESLint flat config in `eslint.config.mjs` (Bun runs it)           |
+| `bun fmt`             | Format with the `[fmt]` options in `bunfig.toml` (`bun fmt --check` runs in CI) |
+| `bun run test`        | `bun test --isolate` (settings store, prepaint script)                          |
 
 > This is not the Next.js you know. Read the relevant guide in `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
 
@@ -45,20 +46,20 @@ bun run dev          # http://localhost:3000
 
 All pages live in `content/docs/`, in two languages side by side:
 
-| File | Purpose |
-| --- | --- |
-| `page.mdx` | English page |
-| `page.es.mdx` | Spanish page |
+| File                         | Purpose                            |
+| ---------------------------- | ---------------------------------- |
+| `page.mdx`                   | English page                       |
+| `page.es.mdx`                | Spanish page                       |
 | `meta.json` / `meta.es.json` | Section title, icon and page order |
 
 Top-level folders with `"root": true` become the tab row.
 
-| Section | Covers |
-| --- | --- |
-| `platform/` | Dashboard, Android, iOS, parent app, Canopy OS, private beta |
-| `developers/` | API and integration docs |
-| `ai/` | On-device models and AI features |
-| `support/` | FAQ, known limitations, troubleshooting |
+| Section       | Covers                                                       |
+| ------------- | ------------------------------------------------------------ |
+| `platform/`   | Dashboard, Android, iOS, parent app, Canopy OS, private beta |
+| `developers/` | API and integration docs                                     |
+| `ai/`         | On-device models and AI features                             |
+| `support/`    | FAQ, known limitations, troubleshooting                      |
 
 ### Writing a page
 
@@ -70,20 +71,20 @@ Top-level folders with `"root": true` become the tab row.
 
 ## Code layout
 
-| Path | What it is |
-| --- | --- |
-| `app/[lang]/layout.tsx` | Fonts, prepaint script, i18n provider and `DocsShell` |
-| `app/[lang]/docs/[[...slug]]/page.tsx` | Article plus side column (page tree, table of contents, page actions) |
-| `app/[lang]/settings/` | Appearance settings (themes, colours, fonts, seasonal, accessibility) |
-| `components/shell/` | Masthead, hero, tab row, mobile bar, footer, search |
-| `components/docs-sidebar/`, `components/toc/` | Sidebar page tree and table of contents |
-| `components/shell/card`, `components/ui`, `components/settings`, `components/seasonal` | Ported from sc-dashboard |
-| `layouts/` | Docs layout variants |
-| `styles/` | Design tokens, themes, glass, motion, seasonal and `docs.css` (article, side column, Fumadocs token mapping) |
-| `lib/settings/` | Settings store (`sc_settings` in localStorage) |
-| `lib/prepaint.ts` | Inline script that themes the first frame; `lib/prepaint.test.ts` keeps it in sync with the store |
-| `lib/router.tsx` | `Link` / `NavLink` / `useNavigate` shims over Next so ported components keep their react-router imports |
-| `i18n/` | UI strings for the ported components (react-i18next), one JSON per namespace |
+| Path                                                                                   | What it is                                                                                                   |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `app/[lang]/layout.tsx`                                                                | Fonts, prepaint script, i18n provider and `DocsShell`                                                        |
+| `app/[lang]/docs/[[...slug]]/page.tsx`                                                 | Article plus side column (page tree, table of contents, page actions)                                        |
+| `app/[lang]/settings/`                                                                 | Appearance settings (themes, colours, fonts, seasonal, accessibility)                                        |
+| `components/shell/`                                                                    | Masthead, hero, tab row, mobile bar, footer, search                                                          |
+| `components/docs-sidebar/`, `components/toc/`                                          | Sidebar page tree and table of contents                                                                      |
+| `components/shell/card`, `components/ui`, `components/settings`, `components/seasonal` | Ported from sc-dashboard                                                                                     |
+| `layouts/`                                                                             | Docs layout variants                                                                                         |
+| `styles/`                                                                              | Design tokens, themes, glass, motion, seasonal and `docs.css` (article, side column, Fumadocs token mapping) |
+| `lib/settings/`                                                                        | Settings store (`sc_settings` in localStorage)                                                               |
+| `lib/prepaint.ts`                                                                      | Inline script that themes the first frame; `lib/prepaint.test.ts` keeps it in sync with the store            |
+| `lib/router.tsx`                                                                       | `Link` / `NavLink` / `useNavigate` shims over Next so ported components keep their react-router imports      |
+| `i18n/`                                                                                | UI strings for the ported components (react-i18next), one JSON per namespace                                 |
 
 ## Notes
 

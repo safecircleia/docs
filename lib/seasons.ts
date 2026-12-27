@@ -1,6 +1,10 @@
 export type SeasonId = 'new_years' | 'easter' | 'pride' | 'summer' | 'halloween' | 'pre_fall' | 'fall' | 'christmas';
 
-interface Moment { m: number; d: number; h?: number }
+interface Moment {
+  m: number;
+  d: number;
+  h?: number;
+}
 
 export interface Season {
   id: SeasonId;
@@ -19,8 +23,17 @@ export interface Season {
   iceHeight?: number;
 }
 
-export interface SeasonInstance { season: Season; start: Date; end: Date }
-export interface SeasonResolution { now: Date; current: SeasonInstance | null; prev: SeasonInstance; next: SeasonInstance }
+export interface SeasonInstance {
+  season: Season;
+  start: Date;
+  end: Date;
+}
+export interface SeasonResolution {
+  now: Date;
+  current: SeasonInstance | null;
+  prev: SeasonInstance;
+  next: SeasonInstance;
+}
 
 /** Sorted by start date within a year; the order is load-bearing for overlap resolution. */
 export const SEASONS: readonly Season[] = [
@@ -30,7 +43,19 @@ export const SEASONS: readonly Season[] = [
   { id: 'summer', labelKey: 'seasons.summer', start: { m: 7, d: 1 }, end: { m: 9, d: 10 }, hue: 43, sat: 2.39, lit: 0.89, particles: 0, overlay: null },
   { id: 'halloween', labelKey: 'seasons.halloween', start: { m: 9, d: 24 }, end: { m: 10, d: 31 }, hue: 35, sat: 1.75, lit: 0.67, particles: 0, overlay: 'cobweb' },
   { id: 'pre_fall', labelKey: 'seasons.pre_fall', start: { m: 11, d: 1 }, end: { m: 11, d: 12 }, hue: 43, sat: 1.65, lit: 0.98, particles: 12, overlay: null },
-  { id: 'fall', labelKey: 'seasons.fall', start: { m: 11, d: 13 }, end: { m: 11, d: 22 }, hue: 256, sat: 0.92, lit: 1.06, huePos: 150, particles: 80, overlay: 'ice', iceHeight: 90 },
+  {
+    id: 'fall',
+    labelKey: 'seasons.fall',
+    start: { m: 11, d: 13 },
+    end: { m: 11, d: 22 },
+    hue: 256,
+    sat: 0.92,
+    lit: 1.06,
+    huePos: 150,
+    particles: 80,
+    overlay: 'ice',
+    iceHeight: 90,
+  },
   { id: 'christmas', labelKey: 'seasons.christmas', start: { m: 11, d: 23 }, end: { m: 12, d: 31 }, hue: 19, sat: 2.36, lit: 0.77, particles: 160, overlay: 'ice', iceHeight: 110 },
 ];
 
@@ -39,9 +64,7 @@ function instance(season: Season, year: number): SeasonInstance {
   return {
     season,
     start: new Date(year, start.m - 1, start.d, start.h ?? 0, 0, 0, 0),
-    end: end.h === undefined
-      ? new Date(year, end.m - 1, end.d, 23, 59, 59, 999)
-      : new Date(year, end.m - 1, end.d, end.h, 0, 0, 0),
+    end: end.h === undefined ? new Date(year, end.m - 1, end.d, 23, 59, 59, 999) : new Date(year, end.m - 1, end.d, end.h, 0, 0, 0),
   };
 }
 

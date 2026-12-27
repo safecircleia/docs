@@ -12,7 +12,10 @@ export interface SearchEntry {
   tags?: readonly string[];
 }
 
-export interface SearchResult { entry: SearchEntry; score: number }
+export interface SearchResult {
+  entry: SearchEntry;
+  score: number;
+}
 
 /** Rows that live inside a dialog, so there is nothing on the page to jump to. */
 const NOT_INDEXED: ReadonlySet<string> = new Set(['theme_day', 'theme_night']);
@@ -28,12 +31,10 @@ type Translate = (key: string) => string;
 
 /** One entry per registry setting (in tab order, then registry order), plus any page-specific extras. */
 export function buildSettingsIndex(t: Translate, extra: readonly SearchEntry[] = []): SearchEntry[] {
-  const own: SearchEntry[] = SETTING_KEYS
-    .filter(key => REGISTRY[key].type !== 'internal' && !NOT_INDEXED.has(key))
-    .map(key => {
-      const def = REGISTRY[key];
-      return { id: settingDomId(key), tab: def.tab, title: t(def.titleKey), body: def.bodyKey ? t(def.bodyKey) : undefined, tags: def.tags };
-    });
+  const own: SearchEntry[] = SETTING_KEYS.filter(key => REGISTRY[key].type !== 'internal' && !NOT_INDEXED.has(key)).map(key => {
+    const def = REGISTRY[key];
+    return { id: settingDomId(key), tab: def.tab, title: t(def.titleKey), body: def.bodyKey ? t(def.bodyKey) : undefined, tags: def.tags };
+  });
   const tabRank = (tab: SettingsTab) => TAB_ORDER.indexOf(tab);
   // Array.sort is stable, so registry order survives inside a tab.
   return [...own, ...extra].sort((a, b) => tabRank(a.tab) - tabRank(b.tab));

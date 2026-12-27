@@ -26,23 +26,19 @@ function TimelineItem({ instance, current, anchor, now }: ItemProps) {
   const desc = current ? t('seasonal.current') : date ? relativeTime(date, now) : null;
 
   return (
-    <div
-      className="seasonal-timeline-item colourful"
-      data-current={current ? '' : undefined}
-      data-season={season?.id}
-      style={seasonAccentStyle(season)}
-    >
+    <div className="seasonal-timeline-item colourful" data-current={current ? '' : undefined} data-season={season?.id} style={seasonAccentStyle(season)}>
       <SeasonIcon id={season?.id} size={30} gradient className="seasonal-timeline-icon" />
-      <div className={cn('seasonal-timeline-name', season?.id === 'pride' && 'seasonal-rainbow-text')}>
-        {season ? t(season.labelKey) : t('seasons.none')}
-      </div>
-      {desc && (date && !current ? (
-        <Tooltip content={formatDate(date, 'long')}>
-          <div className="seasonal-desc" tabIndex={0}>{desc}</div>
-        </Tooltip>
-      ) : (
-        <div className="seasonal-desc">{desc}</div>
-      ))}
+      <div className={cn('seasonal-timeline-name', season?.id === 'pride' && 'seasonal-rainbow-text')}>{season ? t(season.labelKey) : t('seasons.none')}</div>
+      {desc &&
+        (date && !current ? (
+          <Tooltip content={formatDate(date, 'long')}>
+            <div className="seasonal-desc" tabIndex={0}>
+              {desc}
+            </div>
+          </Tooltip>
+        ) : (
+          <div className="seasonal-desc">{desc}</div>
+        ))}
     </div>
   );
 }
@@ -59,9 +55,7 @@ export function SeasonalTimeline({ resolution }: { resolution: SeasonResolution 
         <TimelineItem instance={current} current now={now} />
         <TimelineItem instance={next} anchor="start" now={now} />
       </div>
-      <div className="seasonal-timeline-bar">
-        {current && <div className="seasonal-timeline-segment colourful" style={seasonAccentStyle(current.season)} />}
-      </div>
+      <div className="seasonal-timeline-bar">{current && <div className="seasonal-timeline-segment colourful" style={seasonAccentStyle(current.season)} />}</div>
     </div>
   );
 }

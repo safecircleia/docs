@@ -10,7 +10,10 @@ describe('settingDomId', () => {
 
 describe('highlightElement', () => {
   beforeEach(() => jest.useFakeTimers());
-  afterEach(() => { jest.useRealTimers(); document.body.innerHTML = ''; });
+  afterEach(() => {
+    jest.useRealTimers();
+    document.body.innerHTML = '';
+  });
 
   it('adds the class and removes it on animationend so it can retrigger', () => {
     const el = document.createElement('div');
@@ -35,7 +38,10 @@ describe('jumpToSetting', () => {
     jest.useFakeTimers();
     Element.prototype.scrollIntoView = jest.fn();
   });
-  afterEach(() => { jest.useRealTimers(); document.body.innerHTML = ''; });
+  afterEach(() => {
+    jest.useRealTimers();
+    document.body.innerHTML = '';
+  });
 
   it('scrolls the row to the centre, then highlights it', () => {
     document.body.innerHTML = '<div id="setting_noise"></div>';

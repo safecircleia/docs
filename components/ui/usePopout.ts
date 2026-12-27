@@ -24,7 +24,9 @@ export function usePopout() {
 
   useEffect(() => {
     if (!open) return;
-    const track = () => { if (btnRef.current) setRect(btnRef.current.getBoundingClientRect()); };
+    const track = () => {
+      if (btnRef.current) setRect(btnRef.current.getBoundingClientRect());
+    };
     const onDown = (e: MouseEvent) => {
       const t = e.target as Node;
       if (btnRef.current?.contains(t) || menuRef.current?.contains(t)) return;
@@ -49,7 +51,13 @@ export function usePopout() {
   }, [open]);
 
   return {
-    open, mounted, rect, btnRef, menuRef, toggle, close,
+    open,
+    mounted,
+    rect,
+    btnRef,
+    menuRef,
+    toggle,
+    close,
     triggerProps: { 'aria-expanded': open, 'aria-haspopup': 'menu' as const, onClick: toggle },
     popoutProps: { rect, menuRef, open, onClose: close },
   };

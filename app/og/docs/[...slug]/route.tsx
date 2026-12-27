@@ -11,17 +11,14 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/docs/[...
   const page = source.getPage(rest.slice(0, -1), lang);
   if (!page) notFound();
 
-  return new ImageResponse(
-    <DefaultImage title={page.data.title} description={page.data.description} site={appName} />,
-    {
-      width: 1200,
-      height: 630,
-    },
-  );
+  return new ImageResponse(<DefaultImage title={page.data.title} description={page.data.description} site={appName} />, {
+    width: 1200,
+    height: 630,
+  });
 }
 
 export function generateStaticParams() {
-  return source.getPages().map((page) => ({
+  return source.getPages().map(page => ({
     slug: getPageImage(page).segments,
   }));
 }

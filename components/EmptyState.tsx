@@ -17,11 +17,11 @@ export function EmptyState({ title, description, action, icon, face = '(ᵕ—�
   return (
     <div className="animate-item flex flex-col items-center gap-[15px] px-8 py-[30px] text-center" style={style}>
       {icon ? (
-        <div className="flex h-10 w-10 items-center justify-center rounded-item bg-b4/50 text-muted shadow-inset [&>svg]:h-5 [&>svg]:w-5">
-          {icon}
-        </div>
+        <div className="flex h-10 w-10 items-center justify-center rounded-item bg-b4/50 text-muted shadow-inset [&>svg]:h-5 [&>svg]:w-5">{icon}</div>
       ) : (
-        <div aria-hidden className="text-[18px] leading-[22px] font-semibold whitespace-nowrap text-muted">{face}</div>
+        <div aria-hidden className="text-[18px] leading-[22px] font-semibold whitespace-nowrap text-muted">
+          {face}
+        </div>
       )}
       <div className="flex flex-col gap-1">
         <div className="text-[14px] leading-[18px] font-medium text-heading">{title}</div>

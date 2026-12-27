@@ -30,7 +30,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   return (
     <ContentCard
       top={<CtaStrip items={start} />}
-      main={(
+      main={
         <div className="docs-article">
           <Section title={ui.home_browse} display>
             <div className="docs-home-grid">
@@ -47,7 +47,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             </div>
           </Section>
         </div>
-      )}
+      }
     />
   );
 }

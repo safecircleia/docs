@@ -3,7 +3,9 @@ import { relativeTime } from './relativeTime';
 
 const NOW = new Date(2026, 8, 30, 12, 0, 0);
 const ago = (ms: number) => new Date(NOW.getTime() - ms);
-const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR;
+const MIN = 60_000,
+  HOUR = 60 * MIN,
+  DAY = 24 * HOUR;
 
 describe('relativeTime', () => {
   it('uses the largest unit and truncates', () => {

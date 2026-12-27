@@ -19,14 +19,25 @@ export function SeasonInfoRows({ resolution }: { resolution: SeasonResolution })
     <>
       {seasonInfoRows(resolution, now).map(row => {
         const season = row.seasonId ? seasonById(row.seasonId) : undefined;
-        const value = row.key === 'current' && season ? (
-          <span style={seasonAccentStyle(season)}>
-            <SettingCombo season={season.id} icon={<SeasonIcon id={season.id} size={16} />}>{t(season.labelKey)}</SettingCombo>
-          </span>
-        ) : row.date ? (
-          <Tooltip content={formatDate(row.date, 'long')}><span tabIndex={0}>{row.value}</span></Tooltip>
-        ) : row.value;
-        return <SettingInfo key={row.key} title={t(row.labelKey)}>{value}</SettingInfo>;
+        const value =
+          row.key === 'current' && season ? (
+            <span style={seasonAccentStyle(season)}>
+              <SettingCombo season={season.id} icon={<SeasonIcon id={season.id} size={16} />}>
+                {t(season.labelKey)}
+              </SettingCombo>
+            </span>
+          ) : row.date ? (
+            <Tooltip content={formatDate(row.date, 'long')}>
+              <span tabIndex={0}>{row.value}</span>
+            </Tooltip>
+          ) : (
+            row.value
+          );
+        return (
+          <SettingInfo key={row.key} title={t(row.labelKey)}>
+            {value}
+          </SettingInfo>
+        );
       })}
     </>
   );

@@ -1,8 +1,6 @@
 'use client';
 
-import {
-  Fragment, useId, useLayoutEffect, type ReactElement, type ReactNode, type SelectHTMLAttributes,
-} from 'react';
+import { Fragment, useId, useLayoutEffect, type ReactElement, type ReactNode, type SelectHTMLAttributes } from 'react';
 import { DownSmallFilled } from '@mingcute/react/core-filled';
 import { cn } from '../../lib/cn';
 import { MenuHeader, MenuItem } from './Menu';
@@ -69,16 +67,11 @@ function MenuSelect({ value, options, onChange, label, variant = 'default', plac
           {groups.map(g => (
             <Fragment key={g ?? ''}>
               {g && <MenuHeader>{g}</MenuHeader>}
-              {options.filter(o => o.group === g).map(o => (
-                <MenuItem
-                  key={o.value}
-                  label={o.label}
-                  icon={o.icon}
-                  indent={reserve}
-                  selected={o.value === value}
-                  onClick={() => onChange(o.value)}
-                />
-              ))}
+              {options
+                .filter(o => o.group === g)
+                .map(o => (
+                  <MenuItem key={o.value} label={o.label} icon={o.icon} indent={reserve} selected={o.value === value} onClick={() => onChange(o.value)} />
+                ))}
             </Fragment>
           ))}
         </Popout>
@@ -93,8 +86,14 @@ function NativeSelect({ label, className, id, children, ...props }: NativeSelect
   const selectId = id ?? autoId;
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      {label && <label htmlFor={selectId} className="ui-field-label">{label}</label>}
-      <select id={selectId} className={cn('ui-input ui-select-native', className)} {...props}>{children}</select>
+      {label && (
+        <label htmlFor={selectId} className="ui-field-label">
+          {label}
+        </label>
+      )}
+      <select id={selectId} className={cn('ui-input ui-select-native', className)} {...props}>
+        {children}
+      </select>
     </div>
   );
 }

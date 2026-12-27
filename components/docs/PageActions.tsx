@@ -10,7 +10,10 @@ import { SideAction } from '../shell/card';
 
 const COPIED_MS = 2000;
 
-interface PageActionsProps { markdownUrl: string; editUrl: string }
+interface PageActionsProps {
+  markdownUrl: string;
+  editUrl: string;
+}
 
 /** Copy the page as Markdown, open the raw Markdown, or edit it on GitHub. */
 export function PageActions({ markdownUrl, editUrl }: PageActionsProps) {

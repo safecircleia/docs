@@ -28,11 +28,7 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
   const section = activeSection(sections, page.url);
   const { previous, next } = findNeighbour(tree, page.url);
   // Home › section › folders; Fumadocs' own root item is the tree name, not the section.
-  const crumbs = [
-    { name: ui.docs_badge, url: '/' },
-    ...(section.key === 'overview' ? [] : [{ name: section.title, url: section.url }]),
-    ...getBreadcrumbItems(page.url, tree),
-  ];
+  const crumbs = [{ name: ui.docs_badge, url: '/' }, ...(section.key === 'overview' ? [] : [{ name: section.title, url: section.url }]), ...getBreadcrumbItems(page.url, tree)];
   const words = (await page.data.getText('processed')).split(/\s+/).length;
   const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   const MDX = page.data.body;
@@ -52,7 +48,10 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
           </nav>
           <h1 className="docs-title">{page.data.title}</h1>
           {page.data.description && <p className="docs-desc">{page.data.description}</p>}
-          <p className="docs-meta"><TimeFilled aria-hidden="true" />{ui.reading_time.replace('{{count}}', String(minutes))}</p>
+          <p className="docs-meta">
+            <TimeFilled aria-hidden="true" />
+            {ui.reading_time.replace('{{count}}', String(minutes))}
+          </p>
         </header>
 
         <div className="docs-prose prose">
@@ -62,16 +61,28 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
         <nav className="docs-pager" aria-label={ui.pager}>
           {previous ? (
             <Link to={previous.url} className="docs-pager-link" data-dir="prev">
-              <span><LeftSmallFilled aria-hidden="true" />{ui.prev}<kbd>[</kbd></span>
+              <span>
+                <LeftSmallFilled aria-hidden="true" />
+                {ui.prev}
+                <kbd>[</kbd>
+              </span>
               <strong>{previous.name}</strong>
             </Link>
-          ) : <span />}
+          ) : (
+            <span />
+          )}
           {next ? (
             <Link to={next.url} className="docs-pager-link" data-dir="next">
-              <span><kbd>]</kbd>{ui.next}<RightSmallFilled aria-hidden="true" /></span>
+              <span>
+                <kbd>]</kbd>
+                {ui.next}
+                <RightSmallFilled aria-hidden="true" />
+              </span>
               <strong>{next.name}</strong>
             </Link>
-          ) : <span />}
+          ) : (
+            <span />
+          )}
         </nav>
         <PagerKeys prev={previous?.url} next={next?.url} />
       </article>

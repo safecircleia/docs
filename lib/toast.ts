@@ -21,9 +21,7 @@ const toNotify = (type: NotifyType, o: ToastOptions): NotifyOptions => ({
   body: o.description,
   icon: o.icon,
   duration: o.duration,
-  actions: o.button
-    ? [{ label: o.button.title, icon: o.button.icon ?? createElement(ArrowRightFilled), onClick: o.button.onClick }]
-    : undefined,
+  actions: o.button ? [{ label: o.button.title, icon: o.button.icon ?? createElement(ArrowRightFilled), onClick: o.button.onClick }] : undefined,
 });
 
 type Resolvable<A, T> = T | ((arg: A) => T);
@@ -37,20 +35,23 @@ export const toast = {
   error: (o: ToastOptions) => notify.show(toNotify('error', o)),
 
   /** Loading -> success/error in one toast. Returns the original promise. */
-  promise: <T,>(promise: Promise<T>, opts: {
-    loading: ToastOptions;
-    success: Resolvable<T, ToastOptions>;
-    error: Resolvable<unknown, ToastOptions>;
-  }) => notify.promise(promise, {
-    loading: toNotify('info', opts.loading),
-    success: data => toNotify('success', resolve(opts.success, data)),
-    error: err => toNotify('error', resolve(opts.error, err)),
-  }),
+  promise: <T>(
+    promise: Promise<T>,
+    opts: {
+      loading: ToastOptions;
+      success: Resolvable<T, ToastOptions>;
+      error: Resolvable<unknown, ToastOptions>;
+    }
+  ) =>
+    notify.promise(promise, {
+      loading: toNotify('info', opts.loading),
+      success: data => toNotify('success', resolve(opts.success, data)),
+      error: err => toNotify('error', resolve(opts.error, err)),
+    }),
 
   dismiss: (id?: string) => notify.dismiss(id),
   clear: () => notify.clear(),
 
   /** Low-importance confirmation ("Copied", "Saved"): top-centre pill, 3s, newest only. */
   status: (title: string, body?: string) => notify.status(title, body),
-
 };

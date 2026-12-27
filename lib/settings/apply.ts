@@ -7,7 +7,11 @@ const DARK_QUERY = '(prefers-color-scheme: dark)';
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
 
 function matches(query: string): boolean {
-  try { return window.matchMedia(query).matches; } catch { return false; }
+  try {
+    return window.matchMedia(query).matches;
+  } catch {
+    return false;
+  }
 }
 
 export const systemPrefersDark = () => matches(DARK_QUERY);

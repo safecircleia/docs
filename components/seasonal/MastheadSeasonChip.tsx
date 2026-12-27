@@ -20,7 +20,11 @@ export function SeasonChip({ season }: { season: Season }) {
   const accent = seasonAccentStyle(season);
   return (
     <Tooltip
-      content={<span className="colourful font-medium" style={{ ...accent, color: 'oklch(var(--l3-c))' }}>{name}</span>}
+      content={
+        <span className="colourful font-medium" style={{ ...accent, color: 'oklch(var(--l3-c))' }}>
+          {name}
+        </span>
+      }
       sub={t('seasonal.open_settings')}
     >
       <Link

@@ -12,9 +12,20 @@ const toneClass = {
   error: 'text-error',
 } as const;
 
-export function StatCard({ label, value, sub, tone = 'neutral', loading, icon }: {
-  label: string; value: string | number; sub?: string;
-  tone?: keyof typeof toneClass; loading?: boolean; icon?: ReactNode;
+export function StatCard({
+  label,
+  value,
+  sub,
+  tone = 'neutral',
+  loading,
+  icon,
+}: {
+  label: string;
+  value: string | number;
+  sub?: string;
+  tone?: keyof typeof toneClass;
+  loading?: boolean;
+  icon?: ReactNode;
 }) {
   return (
     <Card className="animate-item flex flex-col gap-2 transition-[background-color] duration-200 ease-bleh hover:bg-[color-mix(in_oklch,var(--surface),oklch(var(--b4))_40%)]">

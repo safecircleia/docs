@@ -23,11 +23,17 @@ export function DocsFooter() {
           {t('shell.footer.made_with')} <HeartFilled className="sh-footer-heart" aria-hidden /> {t('shell.footer.for_families')}
         </span>
         <Dot />
-        <a className="sh-footer-link" href={`${SITE}/privacy`} target="_blank" rel="noopener noreferrer">{t('docs.footer_privacy')}</a>
+        <a className="sh-footer-link" href={`${SITE}/privacy`} target="_blank" rel="noopener noreferrer">
+          {t('docs.footer_privacy')}
+        </a>
         <Dot />
-        <a className="sh-footer-link" href={`${SITE}/terms`} target="_blank" rel="noopener noreferrer">{t('docs.footer_terms')}</a>
+        <a className="sh-footer-link" href={`${SITE}/terms`} target="_blank" rel="noopener noreferrer">
+          {t('docs.footer_terms')}
+        </a>
         <Dot />
-        <a className="sh-footer-link" href={`https://github.com/${gitConfig.user}/${gitConfig.repo}`} target="_blank" rel="noopener noreferrer">{t('docs.footer_github')}</a>
+        <a className="sh-footer-link" href={`https://github.com/${gitConfig.user}/${gitConfig.repo}`} target="_blank" rel="noopener noreferrer">
+          {t('docs.footer_github')}
+        </a>
       </div>
     </footer>
   );

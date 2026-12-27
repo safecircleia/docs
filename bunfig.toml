@@ -1,3 +1,10 @@
 [test]
 preload = ["./test-utils/setup.ts"]
 environment = "jsdom"
+
+[fmt]
+singleQuote = true
+printWidth = 180
+trailingComma = "es5"
+arrowParens = "avoid"
+ignorePatterns = ["content/**", "bun.lock"]

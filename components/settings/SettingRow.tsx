@@ -40,8 +40,22 @@ export interface SettingRowProps {
 
 /** Heading block (title, body, reset bubble) with a right-hand control slot. */
 export function SettingRow({
-  id, type = 'action', title, body, icon, lead, modified, onReset, incompatible, disabled, hideIfDisabled, onClick,
-  below, slot = 'default', className, children,
+  id,
+  type = 'action',
+  title,
+  body,
+  icon,
+  lead,
+  modified,
+  onReset,
+  incompatible,
+  disabled,
+  hideIfDisabled,
+  onClick,
+  below,
+  slot = 'default',
+  className,
+  children,
 }: SettingRowProps) {
   const { t } = useTranslation();
   const off = disabled || incompatible !== undefined;
@@ -60,13 +74,25 @@ export function SettingRow({
       onClick={clickable ? onClick : undefined}
     >
       {lead}
-      {icon && <span className="setting-icon" aria-hidden="true">{icon}</span>}
+      {icon && (
+        <span className="setting-icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
       <div className="setting-heading">
         <h5 className="setting-title">
           {title}
           {showReset && (
             <Tooltip content={t('ui.reset')}>
-              <button type="button" className="setting-reset" aria-label={t('ui.reset')} onClick={e => { e.stopPropagation(); onReset?.(); }}>
+              <button
+                type="button"
+                className="setting-reset"
+                aria-label={t('ui.reset')}
+                onClick={e => {
+                  e.stopPropagation();
+                  onReset?.();
+                }}
+              >
                 <Refresh1Filled />
               </button>
             </Tooltip>
@@ -74,9 +100,14 @@ export function SettingRow({
         </h5>
         {body && <p className="setting-body">{body}</p>}
       </div>
-      {children != null && (slot === 'none'
-        ? children
-        : <div className="setting-slot" data-kind={slot === 'default' ? undefined : slot} onClick={clickable ? e => e.stopPropagation() : undefined}>{children}</div>)}
+      {children != null &&
+        (slot === 'none' ? (
+          children
+        ) : (
+          <div className="setting-slot" data-kind={slot === 'default' ? undefined : slot} onClick={clickable ? e => e.stopPropagation() : undefined}>
+            {children}
+          </div>
+        ))}
       {below && <div className="setting-below">{below}</div>}
       {incompatible !== undefined && (
         <div className="setting-overlay" aria-hidden="true">

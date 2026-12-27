@@ -9,12 +9,18 @@ export const isModifierKey = (key: string): key is ModifierKey => (MODIFIER_KEYS
 /** Glyph and tooltip name for a fixed modifier key. */
 export function modifierGlyph(key: ModifierKey, apple: boolean = APPLE): { glyph: string; name: string } {
   switch (key) {
-    case 'mod': return apple ? { glyph: '⌘', name: 'Command' } : { glyph: 'Ctrl', name: 'Ctrl' };
-    case 'ctrl': return { glyph: apple ? '⌃' : 'Ctrl', name: 'Ctrl' };
-    case 'shift': return { glyph: '⇧', name: 'Shift' };
-    case 'alt': return { glyph: apple ? '⌥' : 'Alt', name: apple ? 'Option' : 'Alt' };
-    case 'enter': return { glyph: '⏎', name: 'Enter' };
-    case 'backspace': return { glyph: '⌫', name: 'Backspace' };
+    case 'mod':
+      return apple ? { glyph: '⌘', name: 'Command' } : { glyph: 'Ctrl', name: 'Ctrl' };
+    case 'ctrl':
+      return { glyph: apple ? '⌃' : 'Ctrl', name: 'Ctrl' };
+    case 'shift':
+      return { glyph: '⇧', name: 'Shift' };
+    case 'alt':
+      return { glyph: apple ? '⌥' : 'Alt', name: apple ? 'Option' : 'Alt' };
+    case 'enter':
+      return { glyph: '⏎', name: 'Enter' };
+    case 'backspace':
+      return { glyph: '⌫', name: 'Backspace' };
   }
 }
 

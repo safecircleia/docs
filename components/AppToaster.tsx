@@ -13,18 +13,17 @@ export function AppToaster() {
   return (
     <>
       <div className="ui-notif-host" aria-live="polite">
-        {notifications.map(n => <NotificationCard key={n.id} n={n} />)}
+        {notifications.map(n => (
+          <NotificationCard key={n.id} n={n} />
+        ))}
       </div>
       <div className="ui-status-host">
         {status && (
-          <button
-            key={status.id}
-            type="button"
-            className="ui-status"
-            data-state={status.state}
-            onClick={() => notify.dismissStatus(status.id)}
-          >
-            <span className="ui-status-title">{status.icon}{status.title}</span>
+          <button key={status.id} type="button" className="ui-status" data-state={status.state} onClick={() => notify.dismissStatus(status.id)}>
+            <span className="ui-status-title">
+              {status.icon}
+              {status.title}
+            </span>
             {status.body && <span className="ui-status-body">{status.body}</span>}
           </button>
         )}

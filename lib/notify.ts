@@ -12,7 +12,14 @@ export type NotifyHue = 'neg' | 'pos' | 'warn' | 'orange' | 'accent';
 
 /** Auto-dismiss durations in ms. Errors and alerts linger; confirmations do not. */
 export const DURATION = {
-  generic: 4500, success: 4000, info: 4500, warning: 6000, error: 7000, high: 14000, medium: 9000, status: 3000,
+  generic: 4500,
+  success: 4000,
+  info: 4500,
+  warning: 6000,
+  error: 7000,
+  high: 14000,
+  medium: 9000,
+  status: 3000,
 } as const;
 
 export const MAX_VISIBLE = 5;
@@ -83,9 +90,11 @@ let statusTimer: ReturnType<typeof setTimeout> | undefined;
 let statusExit: ReturnType<typeof setTimeout> | undefined;
 
 const emit = () => listeners.forEach(fn => fn());
-const set = (next: Partial<NotifyState>) => { state = { ...state, ...next }; emit(); };
-const patchOne = (id: string, patch: Partial<Notification>) =>
-  set({ notifications: state.notifications.map(n => (n.id === id ? { ...n, ...patch } : n)) });
+const set = (next: Partial<NotifyState>) => {
+  state = { ...state, ...next };
+  emit();
+};
+const patchOne = (id: string, patch: Partial<Notification>) => set({ notifications: state.notifications.map(n => (n.id === id ? { ...n, ...patch } : n)) });
 
 const defaultDuration = (o: NotifyOptions): number | null =>
   o.duration !== undefined ? o.duration : o.loading ? null : o.progress !== undefined ? null : DURATION[o.type ?? 'generic'];
@@ -140,10 +149,16 @@ export const notify = {
       set({ notifications: state.notifications.filter(n => n.id !== gone.id) });
     }
     const existing = opts.id ? state.notifications.find(n => n.id === opts.id && n.state === 'open') : undefined;
-    if (existing) { notify.update(existing.id, opts); return existing.id; }
+    if (existing) {
+      notify.update(existing.id, opts);
+      return existing.id;
+    }
     const queued = opts.id ? queue.findIndex(q => q.id === opts.id) : -1;
     const n = build(opts);
-    if (queued >= 0) { queue[queued] = n; return n.id; }
+    if (queued >= 0) {
+      queue[queued] = n;
+      return n.id;
+    }
     if (liveCount() >= MAX_VISIBLE) queue.push(n);
     else admit(n);
     return n.id;
@@ -155,8 +170,17 @@ export const notify = {
     const cur = qi >= 0 ? queue[qi] : state.notifications.find(n => n.id === id && n.state === 'open');
     if (!cur) return;
     const merged: NotifyOptions = {
-      id, type: cur.type, title: cur.title, body: cur.body, icon: cur.icon, hue: cur.hue,
-      actions: cur.actions, loading: cur.loading, progress: cur.progress, duration: cur.duration, ...patch,
+      id,
+      type: cur.type,
+      title: cur.title,
+      body: cur.body,
+      icon: cur.icon,
+      hue: cur.hue,
+      actions: cur.actions,
+      loading: cur.loading,
+      progress: cur.progress,
+      duration: cur.duration,
+      ...patch,
     };
     // Changing the type or loading state re-derives the lifetime (a resolved promise gets its type's duration)
     if (patch.duration === undefined && (patch.type !== undefined || patch.loading !== undefined)) {
@@ -164,7 +188,10 @@ export const notify = {
       merged.progress = patch.progress;
     }
     const next = build(merged, cur.run + 1);
-    if (qi >= 0) { queue[qi] = next; return; }
+    if (qi >= 0) {
+      queue[qi] = next;
+      return;
+    }
     set({ notifications: state.notifications.map(n => (n.id === id ? next : n)) });
     clearTimer(id);
     if (next.duration !== null && !next.loading) startTimer(id, next.duration);
@@ -204,14 +231,19 @@ export const notify = {
     if (!n || n.state === 'leaving') return;
     clearTimer(id);
     patchOne(id, { state: 'leaving', paused: false });
-    exits.set(id, setTimeout(() => {
-      exits.delete(id);
-      set({ notifications: state.notifications.filter(x => x.id !== id) });
-      promote();
-    }, EXIT_MS));
+    exits.set(
+      id,
+      setTimeout(() => {
+        exits.delete(id);
+        set({ notifications: state.notifications.filter(x => x.id !== id) });
+        promote();
+      }, EXIT_MS)
+    );
   },
 
-  clear() { notify.dismiss(); },
+  clear() {
+    notify.dismiss();
+  },
 
   /** Top-centre pill: only the newest is shown, auto-removes after 3s, click dismisses. */
   status(title: string, body?: string, icon?: ReactNode): string {
@@ -228,28 +260,38 @@ export const notify = {
     if (!s || s.state === 'leaving' || (id && s.id !== id)) return;
     clearTimeout(statusTimer);
     set({ status: { ...s, state: 'leaving' } });
-    statusExit = setTimeout(() => { if (state.status?.id === s.id) set({ status: null }); }, STATUS_EXIT_MS);
+    statusExit = setTimeout(() => {
+      if (state.status?.id === s.id) set({ status: null });
+    }, STATUS_EXIT_MS);
   },
 
   /**
    * Loading notification that turns into success / error in place.
    * Returns the original promise so callers can keep awaiting it.
    */
-  promise<T>(p: Promise<T>, o: {
-    loading: Omit<NotifyOptions, 'type'>;
-    success: Omit<NotifyOptions, 'type'> | ((data: T) => Omit<NotifyOptions, 'type'>);
-    error: Omit<NotifyOptions, 'type'> | ((err: unknown) => Omit<NotifyOptions, 'type'>);
-  }): Promise<T> {
+  promise<T>(
+    p: Promise<T>,
+    o: {
+      loading: Omit<NotifyOptions, 'type'>;
+      success: Omit<NotifyOptions, 'type'> | ((data: T) => Omit<NotifyOptions, 'type'>);
+      error: Omit<NotifyOptions, 'type'> | ((err: unknown) => Omit<NotifyOptions, 'type'>);
+    }
+  ): Promise<T> {
     const id = notify.show({ ...o.loading, type: 'info', loading: true, duration: null });
     p.then(
       data => notify.update(id, { ...(typeof o.success === 'function' ? o.success(data) : o.success), type: 'success', loading: false }),
-      err => notify.update(id, { ...(typeof o.error === 'function' ? o.error(err) : o.error), type: 'error', loading: false }),
+      err => notify.update(id, { ...(typeof o.error === 'function' ? o.error(err) : o.error), type: 'error', loading: false })
     );
     return p;
   },
 
   getState: (): NotifyState => state,
-  subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; },
+  subscribe(fn: () => void) {
+    listeners.add(fn);
+    return () => {
+      listeners.delete(fn);
+    };
+  },
 
   /** Drops everything immediately (tests). */
   reset() {
@@ -267,5 +309,9 @@ export const notify = {
 
 /** Hue each notification type is drawn in unless `hue` overrides it (generic stays neutral). */
 export const TYPE_HUE: Record<NotifyType, NotifyHue | null> = {
-  generic: null, info: 'accent', success: 'pos', warning: 'orange', error: 'neg',
+  generic: null,
+  info: 'accent',
+  success: 'pos',
+  warning: 'orange',
+  error: 'neg',
 };

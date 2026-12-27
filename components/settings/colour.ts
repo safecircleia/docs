@@ -7,7 +7,11 @@ const GREY_CHROMA = 0.004;
 const LIT_MAX = 1.5;
 const SAT_MAX = 4;
 
-export interface Accent { hue: number; sat: number; lit: number }
+export interface Accent {
+  hue: number;
+  sat: number;
+  lit: number;
+}
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const round = (v: number, places: number) => Number(v.toFixed(places));
@@ -48,7 +52,13 @@ export function oklchToHex(l: number, c: number, h: number): string {
     -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
     -0.0041960863 * l_ - 0.7034186147 * m_ + 1.707614701 * s_,
   ];
-  return `#${lin.map(v => Math.round(clamp(fromLinear(clamp(v, 0, 1)), 0, 1) * 255).toString(16).padStart(2, '0')).join('')}`;
+  return `#${lin
+    .map(v =>
+      Math.round(clamp(fromLinear(clamp(v, 0, 1)), 0, 1) * 255)
+        .toString(16)
+        .padStart(2, '0')
+    )
+    .join('')}`;
 }
 
 /** Hex colour that `--h3` (the accent fill) renders for a hue/sat/lit triple. */

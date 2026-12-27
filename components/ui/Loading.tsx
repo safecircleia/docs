@@ -30,7 +30,9 @@ export function Placeholder({ face, children, className }: { face?: string; chil
   const { t } = useTranslation();
   return (
     <div className={cn('ui-placeholder', className)}>
-      <div className="ui-placeholder-face" aria-hidden>{face ?? t('ui.empty_face')}</div>
+      <div className="ui-placeholder-face" aria-hidden>
+        {face ?? t('ui.empty_face')}
+      </div>
       <div>{children}</div>
     </div>
   );

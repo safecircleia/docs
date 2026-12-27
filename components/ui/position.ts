@@ -1,8 +1,16 @@
 export type Side = 'top' | 'bottom';
 export type Align = 'start' | 'center' | 'end';
 
-export interface Box { left: number; top: number; width: number; height: number }
-export interface Size { width: number; height: number }
+export interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+export interface Size {
+  width: number;
+  height: number;
+}
 
 export interface PlaceOptions {
   side: Side;
@@ -31,14 +39,10 @@ export function computePosition(anchor: Box, floating: Size, o: PlaceOptions): {
   else if (side === 'bottom' && below < need && above > below) side = 'top';
 
   const align = o.align ?? 'center';
-  let left = align === 'start' ? anchor.left
-    : align === 'end' ? anchor.left + anchor.width - floating.width
-    : anchor.left + (anchor.width - floating.width) / 2;
+  let left = align === 'start' ? anchor.left : align === 'end' ? anchor.left + anchor.width - floating.width : anchor.left + (anchor.width - floating.width) / 2;
   left = Math.max(pad, Math.min(left, vw - floating.width - pad));
 
-  const top = side === 'bottom'
-    ? anchor.top + anchor.height + o.offset
-    : anchor.top - o.offset - floating.height;
+  const top = side === 'bottom' ? anchor.top + anchor.height + o.offset : anchor.top - o.offset - floating.height;
   return { left, top, side };
 }
 

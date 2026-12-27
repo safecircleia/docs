@@ -44,7 +44,7 @@ export function Popout({ rect, menuRef, width = 230, open = true, onClose, align
     const next = computePosition(
       { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
       { width: el.offsetWidth, height: el.offsetHeight },
-      { side: 'bottom', align, offset: OFFSET, padding: 6 },
+      { side: 'bottom', align, offset: OFFSET, padding: 6 }
     );
     setPlace(prev => (prev && prev.left === next.left && prev.top === next.top && prev.side === next.side ? prev : next));
   }, [rect, open, align, width, children]);
@@ -74,8 +74,7 @@ export function Popout({ rect, menuRef, width = 230, open = true, onClose, align
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
     const at = items.indexOf(document.activeElement as HTMLElement);
-    const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1
-      : e.key === 'ArrowDown' ? (at + 1) % items.length : (at - 1 + items.length) % items.length;
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : e.key === 'ArrowDown' ? (at + 1) % items.length : (at - 1 + items.length) % items.length;
     items[next].focus();
   };
 

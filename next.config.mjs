@@ -13,7 +13,13 @@ const MOVED = {
 };
 
 function gitSha() {
-  try { return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return 'dev'; }
+  try {
+    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+      .toString()
+      .trim();
+  } catch {
+    return 'dev';
+  }
 }
 
 // Baseline response headers. No full CSP yet (Next inlines scripts); frame-ancestors alone closes clickjacking.
@@ -36,9 +42,7 @@ const config = {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }];
   },
   async redirects() {
-    return Object.entries(MOVED).flatMap(([from, to]) =>
-      ['en', 'es'].map((lang) => ({ source: `/${lang}/docs/${from}`, destination: `/${lang}/docs/${to}`, permanent: true })),
-    );
+    return Object.entries(MOVED).flatMap(([from, to]) => ['en', 'es'].map(lang => ({ source: `/${lang}/docs/${from}`, destination: `/${lang}/docs/${to}`, permanent: true })));
   },
 };
 

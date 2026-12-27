@@ -9,11 +9,19 @@ const NOTICE_DELAY_MS = 1500;
 const SETTINGS_PATH = '/settings/seasonal';
 
 function readSeen(): string | null {
-  try { return localStorage.getItem(LAST_SEASON_KEY); } catch { return null; }
+  try {
+    return localStorage.getItem(LAST_SEASON_KEY);
+  } catch {
+    return null;
+  }
 }
 
 function writeSeen(value: string) {
-  try { localStorage.setItem(LAST_SEASON_KEY, value); } catch { /* storage unavailable: the notice may repeat */ }
+  try {
+    localStorage.setItem(LAST_SEASON_KEY, value);
+  } catch {
+    /* storage unavailable: the notice may repeat */
+  }
 }
 
 /** Once per season (and year), a toast announcing it with a shortcut to its settings. */

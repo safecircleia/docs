@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import {
-  createFlakes, createRng, flakeDiameter, flakePosition, MAX_DT, spriteSpec, stepFlakes, type Viewport,
-} from './particles';
+import { createFlakes, createRng, flakeDiameter, flakePosition, MAX_DT, spriteSpec, stepFlakes, type Viewport } from './particles';
 import { particleCount, seasonById } from './seasons';
 
 const VIEW: Viewport = { width: 1000, height: 800 };
@@ -79,7 +77,8 @@ describe('physics', () => {
   });
   it('keeps flakes within the vertical bounds over a long run', () => {
     const flakes = createFlakes(60, createRng(11));
-    let min = Infinity, max = -Infinity;
+    let min = Infinity,
+      max = -Infinity;
     for (let i = 0; i < 4000; i++) {
       stepFlakes(flakes, 0.016, VIEW);
       for (const f of flakes) {

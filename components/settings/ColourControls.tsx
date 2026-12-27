@@ -25,13 +25,7 @@ export function ColourConvertRow() {
   };
 
   return (
-    <SettingRow
-      id="setting_convert_colour"
-      type="input"
-      title={t('settings_ui.colour.convert_title')}
-      body={t('settings_ui.colour.convert_body')}
-      slot="free"
-    >
+    <SettingRow id="setting_convert_colour" type="input" title={t('settings_ui.colour.convert_title')} body={t('settings_ui.colour.convert_body')} slot="free">
       <div className="flex items-center gap-2.5">
         <SettingInputField
           label={t('settings_ui.colour.hex_label')}

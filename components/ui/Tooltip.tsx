@@ -1,8 +1,18 @@
 'use client';
 
 import {
-  cloneElement, isValidElement, useCallback, useId, useLayoutEffect, useRef, useState,
-  type FocusEvent, type PointerEvent, type ReactElement, type ReactNode, type Ref,
+  cloneElement,
+  isValidElement,
+  useCallback,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type PointerEvent,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../../lib/cn';
@@ -47,7 +57,8 @@ export function Tooltip({ content, sub, placement = 'top', disabled, className, 
   useLayoutEffect(() => {
     if (!mounted) return;
     const update = () => {
-      const a = anchorRef.current, t = tipRef.current;
+      const a = anchorRef.current,
+        t = tipRef.current;
       if (!a || !t || !a.isConnected) return;
       setPos(computePosition(boxOf(a), { width: t.offsetWidth, height: t.offsetHeight }, { side: placement, offset: 2, padding: 6 }));
     };
@@ -66,33 +77,52 @@ export function Tooltip({ content, sub, placement = 'top', disabled, className, 
   if (!isValidElement<TriggerProps>(children)) return children;
   const p = children.props;
   const trigger = cloneElement(children, {
-    ref: mergeRefs(p.ref, (n: HTMLElement | null) => { anchorRef.current = n; }),
+    ref: mergeRefs(p.ref, (n: HTMLElement | null) => {
+      anchorRef.current = n;
+    }),
     'aria-describedby': active ? cn(p['aria-describedby'], id) : p['aria-describedby'],
-    onPointerEnter: e => { p.onPointerEnter?.(e); if (e.pointerType !== 'touch') show(); },
-    onPointerLeave: e => { p.onPointerLeave?.(e); hide(); },
-    onPointerDown: e => { p.onPointerDown?.(e); hide(); },
-    onFocus: e => { p.onFocus?.(e); if (e.currentTarget.matches(':focus-visible')) show(); },
-    onBlur: e => { p.onBlur?.(e); hide(); },
+    onPointerEnter: e => {
+      p.onPointerEnter?.(e);
+      if (e.pointerType !== 'touch') show();
+    },
+    onPointerLeave: e => {
+      p.onPointerLeave?.(e);
+      hide();
+    },
+    onPointerDown: e => {
+      p.onPointerDown?.(e);
+      hide();
+    },
+    onFocus: e => {
+      p.onFocus?.(e);
+      if (e.currentTarget.matches(':focus-visible')) show();
+    },
+    onBlur: e => {
+      p.onBlur?.(e);
+      hide();
+    },
   });
 
   return (
     <>
       {trigger}
-      {mounted && typeof document !== 'undefined' && createPortal(
-        <div
-          ref={tipRef}
-          id={id}
-          role="tooltip"
-          data-state={visible ? 'open' : 'closed'}
-          data-side={pos?.side ?? placement}
-          className={cn('ui-tooltip glass-tooltip', className)}
-          style={{ left: pos?.left ?? -9999, top: pos?.top ?? -9999 }}
-        >
-          {content}
-          {sub != null && <span className="ui-tooltip-sub">{sub}</span>}
-        </div>,
-        document.body
-      )}
+      {mounted &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            ref={tipRef}
+            id={id}
+            role="tooltip"
+            data-state={visible ? 'open' : 'closed'}
+            data-side={pos?.side ?? placement}
+            className={cn('ui-tooltip glass-tooltip', className)}
+            style={{ left: pos?.left ?? -9999, top: pos?.top ?? -9999 }}
+          >
+            {content}
+            {sub != null && <span className="ui-tooltip-sub">{sub}</span>}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
