@@ -2,15 +2,15 @@
   "name": "sc-docs",
   "version": "0.0.0",
   "private": true,
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "opennextjs-cloudflare build",
     "dev": "next dev",
     "start": "next start",
-    "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
+    "types:check": "fumadocs-mdx && next typegen && bun check",
     "postinstall": "fumadocs-mdx",
-    "lint": "eslint",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "bun test --isolate",
+    "test:watch": "bun test --isolate --watch",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
@@ -46,6 +46,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
+    "@types/bun": "1.5.0",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
@@ -56,7 +57,6 @@
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1",
     "wrangler": "^4.166.0"
   }
 }

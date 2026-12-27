@@ -35,9 +35,9 @@ bun run dev          # http://localhost:3000
 | Script | What it does |
 | --- | --- |
 | `bun run build` | Production build |
-| `bun run types:check` | Generate Fumadocs / Next types, then `tsc --noEmit` |
-| `bun run lint` | ESLint |
-| `bun run test` | Vitest (settings store, prepaint script) |
+| `bun run types:check` | Generate Fumadocs / Next types, then `bun check` (TypeScript type check) |
+| `bun lint` | Lint with the ESLint flat config in `eslint.config.mjs` (Bun runs it) |
+| `bun run test` | `bun test --isolate` (settings store, prepaint script) |
 
 > This is not the Next.js you know. Read the relevant guide in `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
 
@@ -87,7 +87,8 @@ Top-level folders with `"root": true` become the tab row.
 
 ## Notes
 
-- TypeScript is on 6.x and ESLint on 9.x: `typescript-eslint` does not support TypeScript 7 yet, and `eslint-config-next` does not support ESLint 10.
+- The toolchain is Bun 1.5.0 (`packageManager`, pinned in CI). Tests run on `bun:test` with jsdom (`bunfig.toml`); `test-utils/bun-test.d.ts` loads its types.
+- TypeScript is on 6.x and ESLint on 9.x: `typescript-eslint` does not support TypeScript 7 yet, and `eslint-config-next` does not support ESLint 10. ESLint stays for the lint rules that `eslint-config-next` runs.
 - Seasonal effects follow the calendar (Halloween, winter, ...). Turn them off in Appearance › Seasonal.
 - Old URLs under `/docs/getting-started/*` and `/docs/using-safecircle/*` redirect to the new pages (`next.config.mjs`).
 
