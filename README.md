@@ -32,12 +32,13 @@ bun install
 bun run dev          # http://localhost:3000
 ```
 
-| Script                | What it does                                                             |
-| --------------------- | ------------------------------------------------------------------------ |
-| `bun run build`       | Production build                                                         |
-| `bun run types:check` | Generate Fumadocs / Next types, then `bun check` (TypeScript type check) |
-| `bun lint`            | Lint with the ESLint flat config in `eslint.config.mjs` (Bun runs it)    |
-| `bun run test`        | `bun test --isolate` (settings store, prepaint script)                   |
+| Script                | What it does                                                                    |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `bun run build`       | Production build                                                                |
+| `bun run types:check` | Generate Fumadocs / Next types, then `bun check` (TypeScript type check)        |
+| `bun lint`            | Lint with the ESLint flat config in `eslint.config.mjs` (Bun runs it)           |
+| `bun fmt`             | Format with the `[fmt]` options in `bunfig.toml` (`bun fmt --check` runs in CI) |
+| `bun run test`        | `bun test --isolate` (settings store, prepaint script)                          |
 
 > This is not the Next.js you know. Read the relevant guide in `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
 
