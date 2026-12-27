@@ -11,7 +11,21 @@ export type InteractiveProps = Omit<ComponentPropsWithoutRef<'button'>, 'type' |
 
 /** Renders a router Link when `to`, an anchor when `href`, otherwise a button. */
 export function Interactive({ to, href, children, ...rest }: InteractiveProps) {
-  if (to) return <Link to={to} {...(rest as ComponentPropsWithoutRef<'a'>)}>{children}</Link>;
-  if (href) return <a href={href} {...(rest as ComponentPropsWithoutRef<'a'>)}>{children}</a>;
-  return <button type="button" {...rest}>{children}</button>;
+  if (to)
+    return (
+      <Link to={to} {...(rest as ComponentPropsWithoutRef<'a'>)}>
+        {children}
+      </Link>
+    );
+  if (href)
+    return (
+      <a href={href} {...(rest as ComponentPropsWithoutRef<'a'>)}>
+        {children}
+      </a>
+    );
+  return (
+    <button type="button" {...rest}>
+      {children}
+    </button>
+  );
 }

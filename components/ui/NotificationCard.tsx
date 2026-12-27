@@ -17,7 +17,11 @@ const typeIcon: Record<NotifyType, ReactNode> = {
 };
 
 const hueClass: Record<NotifyHue, string> = {
-  neg: 'hue-neg', pos: 'hue-pos', warn: 'hue-warn', orange: 'hue-orange', accent: 'colourful',
+  neg: 'hue-neg',
+  pos: 'hue-pos',
+  warn: 'hue-warn',
+  orange: 'hue-orange',
+  accent: 'colourful',
 };
 
 /** One bleh toast: glass card, type icon, title/body, full-height icon actions, countdown bar. */
@@ -39,7 +43,9 @@ export function NotificationCard({ n }: { n: Notification }) {
       onFocus={() => notify.pause(n.id)}
       onBlur={() => notify.resume(n.id)}
     >
-      <span className="ui-notif-icon" aria-hidden>{n.loading ? <Spinner /> : n.icon ?? typeIcon[n.type]}</span>
+      <span className="ui-notif-icon" aria-hidden>
+        {n.loading ? <Spinner /> : (n.icon ?? typeIcon[n.type])}
+      </span>
       <div className="ui-notif-text">
         <div className="ui-notif-title">{n.title}</div>
         {n.body && <div className="ui-notif-body">{n.body}</div>}
@@ -52,7 +58,10 @@ export function NotificationCard({ n }: { n: Notification }) {
               className="ui-btn"
               data-appearance="subtle"
               aria-label={a.label}
-              onClick={() => { a.onClick(); notify.dismiss(n.id); }}
+              onClick={() => {
+                a.onClick();
+                notify.dismiss(n.id);
+              }}
             >
               {a.icon}
             </button>

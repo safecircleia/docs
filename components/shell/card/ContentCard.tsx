@@ -25,8 +25,14 @@ export function ContentCard({ toolbar, top, main, side, bottom, seasonal = true,
       {toolbar}
       {top && <div className="cc-top">{top}</div>}
       <div className="cc-split">
-        <div className="cc-main"><div className="cc-col cc-col-main">{main}</div></div>
-        {side && <aside className="cc-side"><div className="cc-col cc-col-side">{side}</div></aside>}
+        <div className="cc-main">
+          <div className="cc-col cc-col-main">{main}</div>
+        </div>
+        {side && (
+          <aside className="cc-side">
+            <div className="cc-col cc-col-side">{side}</div>
+          </aside>
+        )}
       </div>
       {bottom && <div className="cc-bottom">{bottom}</div>}
     </div>

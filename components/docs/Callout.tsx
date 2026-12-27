@@ -13,7 +13,12 @@ const ICONS: Record<Tone, ComponentType<{ className?: string }>> = {
 
 const ALIAS: Record<string, Tone> = { warning: 'warn', danger: 'error', tip: 'idea' };
 
-interface CalloutProps { type?: string; title?: ReactNode; icon?: ReactNode; children?: ReactNode }
+interface CalloutProps {
+  type?: string;
+  title?: ReactNode;
+  icon?: ReactNode;
+  children?: ReactNode;
+}
 
 /** Drop-in for Fumadocs' Callout: tinted panel, icon aligned with the first line, even padding. */
 export function Callout({ type = 'info', title, icon, children }: CalloutProps) {
@@ -21,7 +26,9 @@ export function Callout({ type = 'info', title, icon, children }: CalloutProps) 
   const Icon = ICONS[tone];
   return (
     <div className="callout" data-tone={tone} role="note">
-      <span className="callout-icon" aria-hidden="true">{icon ?? <Icon />}</span>
+      <span className="callout-icon" aria-hidden="true">
+        {icon ?? <Icon />}
+      </span>
       <div className="callout-body">
         {title && <p className="callout-title">{title}</p>}
         {children && <div className="callout-content">{children}</div>}

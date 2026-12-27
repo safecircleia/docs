@@ -10,9 +10,7 @@ import { isModifierKey, modifierGlyph, recordableKey } from './keys';
  * Key caps for a shortcut. Modifiers ('mod', 'shift', ...) are fixed glyphs; clicking a letter key
  * records the next printable key (Escape or blur cancels).
  */
-export function SettingKeybind({ id, title, body, keys, onChange }: {
-  id?: string; title: string; body?: string; keys: string[]; onChange?: (keys: string[]) => void;
-}) {
+export function SettingKeybind({ id, title, body, keys, onChange }: { id?: string; title: string; body?: string; keys: string[]; onChange?: (keys: string[]) => void }) {
   const { t } = useTranslation();
   const [recording, setRecording] = useState<number | null>(null);
 
@@ -29,7 +27,9 @@ export function SettingKeybind({ id, title, body, keys, onChange }: {
             const { glyph, name } = modifierGlyph(key);
             return (
               <Tooltip key={i} content={name}>
-                <kbd className="ui-kbd keycap" data-fixed="">{glyph}</kbd>
+                <kbd className="ui-kbd keycap" data-fixed="">
+                  {glyph}
+                </kbd>
               </Tooltip>
             );
           }
@@ -46,9 +46,15 @@ export function SettingKeybind({ id, title, body, keys, onChange }: {
               onBlur={() => setRecording(null)}
               onKeyDown={e => {
                 if (!active) return;
-                if (e.key === 'Escape') { setRecording(null); return; }
+                if (e.key === 'Escape') {
+                  setRecording(null);
+                  return;
+                }
                 const next = recordableKey(e.nativeEvent);
-                if (next) { e.preventDefault(); record(i, next); }
+                if (next) {
+                  e.preventDefault();
+                  record(i, next);
+                }
               }}
             >
               {active ? '…' : key}

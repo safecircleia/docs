@@ -34,7 +34,9 @@ export function SideAction({ icon, label, onClick, to, href, on, note, pending, 
       data-on={on ? '' : undefined}
       className="cc-side-action"
     >
-      <span className="cc-side-action-icon" aria-hidden="true">{icon}</span>
+      <span className="cc-side-action-icon" aria-hidden="true">
+        {icon}
+      </span>
       <span className="cc-side-action-label">{label}</span>
       {note && <i className="cc-side-action-note">{note}</i>}
       {pending ? <Spinner className="cc-side-action-end" /> : trailing && <span className="cc-side-action-end">{trailing}</span>}

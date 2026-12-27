@@ -45,7 +45,9 @@ export function SettingsPage({ tab: param }: { tab?: string }) {
   const results = useSettingsSearch(index, query);
 
   // Settings live in localStorage, so render the controls after mount to keep hydration clean.
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   useEffect(() => (deepLink ? jumpToSetting(deepLink) : undefined), [deepLink, tab]);
   useEffect(() => (pick ? jumpToSetting(pick.id) : undefined), [pick]);
 
@@ -68,9 +70,15 @@ export function SettingsPage({ tab: param }: { tab?: string }) {
   return (
     <ContentCard
       toolbar={<ToolbarTabs tabs={tabs} active={results.active ? null : tab} hrefFor={tabPath} />}
-      main={results.active
-        ? <SettingsSearchResults results={results.results} query={results.query} onPick={openResult} />
-        : <div key={tab} className="animate-page flex flex-col gap-10"><Body /></div>}
+      main={
+        results.active ? (
+          <SettingsSearchResults results={results.results} query={results.query} onPick={openResult} />
+        ) : (
+          <div key={tab} className="animate-page flex flex-col gap-10">
+            <Body />
+          </div>
+        )
+      }
       side={<SettingsSidebar query={query} onQueryChange={setQuery} />}
     />
   );

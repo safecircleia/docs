@@ -6,7 +6,8 @@ import { cn } from '../../lib/cn';
 /** Two opposed comet arcs (bleh loading glyph). Rotation comes from .ui-spinner. */
 export function Spinner({ size, className, still }: { size?: number; className?: string; still?: boolean }) {
   const uid = useId();
-  const a = `${uid}a`, b = `${uid}b`;
+  const a = `${uid}a`,
+    b = `${uid}b`;
   return (
     <svg
       aria-hidden

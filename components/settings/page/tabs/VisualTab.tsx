@@ -3,8 +3,18 @@
 import { useTranslation } from 'react-i18next';
 import { DropFilled, FontFilled, PicFilled } from '@mingcute/react/core-filled';
 import {
-  ColourControls, ColourTiles, FontPreview, SETTINGS_TAB_ICONS, SettingCheckbox, SettingGroup, SettingInput, SettingRadio,
-  SettingRange, SettingsPanel, SettingSwitch, ThemePicker,
+  ColourControls,
+  ColourTiles,
+  FontPreview,
+  SETTINGS_TAB_ICONS,
+  SettingCheckbox,
+  SettingGroup,
+  SettingInput,
+  SettingRadio,
+  SettingRange,
+  SettingsPanel,
+  SettingSwitch,
+  ThemePicker,
 } from '@/components/settings';
 import { Section } from '@/components/shell/card';
 import { AvatarPreview } from './AvatarPreview';

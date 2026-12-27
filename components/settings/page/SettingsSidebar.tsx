@@ -9,7 +9,9 @@ export function SettingsSidebar({ query, onQueryChange }: { query: string; onQue
   const { t } = useTranslation();
   return (
     <>
-      <div className="px-5"><SettingsSearchBox value={query} onChange={onQueryChange} /></div>
+      <div className="px-5">
+        <SettingsSearchBox value={query} onChange={onQueryChange} />
+      </div>
       <SideCta line={t('docs.settings_cta_line')} action={{ label: t('docs.not_found_cta'), to: '/docs' }} />
       <SettingsActions />
       <VersionLines />

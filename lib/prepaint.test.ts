@@ -75,14 +75,33 @@ describe('index.html prepaint script', () => {
     const { fromHtml, fromTs } = both(() => undefined);
     expect(fromHtml).toEqual(fromTs);
     expect(fromHtml.attrs).toEqual({
-      'data-bleh--theme': 'oled', 'data-bleh--theme_type': 'dark', 'data-theme': 'dark', 'data-bleh--season': 'halloween',
+      'data-bleh--theme': 'oled',
+      'data-bleh--theme_type': 'dark',
+      'data-theme': 'dark',
+      'data-bleh--season': 'halloween',
     });
     expect(fromHtml.vars).toEqual({});
     expect(fromHtml.classes).toEqual([]);
   });
 
   it('agrees with the season table on every boundary day', () => {
-    const days: [number, number][] = [[1, 1], [1, 14], [1, 15], [4, 2], [6, 30], [9, 10], [9, 23], [9, 24], [10, 31], [11, 1], [11, 12], [11, 13], [11, 22], [11, 23], [12, 31]];
+    const days: [number, number][] = [
+      [1, 1],
+      [1, 14],
+      [1, 15],
+      [4, 2],
+      [6, 30],
+      [9, 10],
+      [9, 23],
+      [9, 24],
+      [10, 31],
+      [11, 1],
+      [11, 12],
+      [11, 13],
+      [11, 22],
+      [11, 23],
+      [12, 31],
+    ];
     for (const [month, day] of days) {
       jest.setSystemTime(new Date(2026, month - 1, day, 12));
       const { fromHtml, fromTs } = both(() => undefined);
@@ -139,19 +158,41 @@ describe('index.html prepaint script', () => {
   });
 
   it('mirrors every bubble attribute and css variable', () => {
-    const { fromHtml, fromTs } = both(store({
-      solarium: false, noise: 0.5, sat_bg: 2, font_choice: 'custom', font: 'Fira Sans', font_serif: false,
-      font_weight: 300, font_weight_medium: 600, font_weight_bold: 800, grid_glow: false, avatar_radius: 'squircle',
-      compact: true, reduced_motion: true, show_scroller: true, underline_links: true, seasonal_overlays: false,
-    }));
+    const { fromHtml, fromTs } = both(
+      store({
+        solarium: false,
+        noise: 0.5,
+        sat_bg: 2,
+        font_choice: 'custom',
+        font: 'Fira Sans',
+        font_serif: false,
+        font_weight: 300,
+        font_weight_medium: 600,
+        font_weight_bold: 800,
+        grid_glow: false,
+        avatar_radius: 'squircle',
+        compact: true,
+        reduced_motion: true,
+        show_scroller: true,
+        underline_links: true,
+        seasonal_overlays: false,
+      })
+    );
     expect(fromHtml).toEqual(fromTs);
     expect(fromHtml.attrs).toMatchObject({
-      'data-bleh--solarium': 'false', 'data-bleh--font_choice': 'custom', 'data-bleh--avatar_radius': 'squircle',
-      'data-bleh--compact': 'true', 'data-bleh--seasonal_overlays': 'false',
+      'data-bleh--solarium': 'false',
+      'data-bleh--font_choice': 'custom',
+      'data-bleh--avatar_radius': 'squircle',
+      'data-bleh--compact': 'true',
+      'data-bleh--seasonal_overlays': 'false',
     });
     expect(fromHtml.vars).toEqual({
-      '--noise-opacity': '0.5', '--sat-bg': '2', '--custom-font': '"Fira Sans"',
-      '--fw-regular': '300', '--fw-medium': '600', '--fw-bold': '800',
+      '--noise-opacity': '0.5',
+      '--sat-bg': '2',
+      '--custom-font': '"Fira Sans"',
+      '--fw-regular': '300',
+      '--fw-medium': '600',
+      '--fw-bold': '800',
     });
   });
 
@@ -176,15 +217,32 @@ describe('index.html prepaint script', () => {
   it('reads legacy appearance values', () => {
     const { fromHtml, fromTs } = both(() => {
       localStorage.setItem('sc_theme', 'darker');
-      localStorage.setItem('sc_appearance', JSON.stringify({
-        hue: 298, sat: 1.28, lit: 0.9, font: 'hyperlegible', serifHeadings: false, glass: false, grain: false,
-        reducedMotion: true, underlineLinks: false, showScroller: true, gridGlow: true, avatarRadius: 'square',
-      }));
+      localStorage.setItem(
+        'sc_appearance',
+        JSON.stringify({
+          hue: 298,
+          sat: 1.28,
+          lit: 0.9,
+          font: 'hyperlegible',
+          serifHeadings: false,
+          glass: false,
+          grain: false,
+          reducedMotion: true,
+          underlineLinks: false,
+          showScroller: true,
+          gridGlow: true,
+          avatarRadius: 'square',
+        })
+      );
     });
     expect(fromHtml).toEqual(fromTs);
     expect(fromHtml.attrs).toMatchObject({
-      'data-bleh--theme': 'darker', 'data-bleh--solarium': 'false', 'data-bleh--font_choice': 'hyperlegible',
-      'data-bleh--font_serif': 'false', 'data-bleh--show_scroller': 'true', 'data-bleh--avatar_radius': 'square',
+      'data-bleh--theme': 'darker',
+      'data-bleh--solarium': 'false',
+      'data-bleh--font_choice': 'hyperlegible',
+      'data-bleh--font_serif': 'false',
+      'data-bleh--show_scroller': 'true',
+      'data-bleh--avatar_radius': 'square',
     });
     expect(fromHtml.vars).toMatchObject({ '--noise-opacity': '0', '--hue-user': '298' });
   });

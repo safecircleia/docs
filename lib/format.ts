@@ -43,7 +43,9 @@ export function useNow(intervalMs: number = DEFAULT_NOW_INTERVAL_MS): Date {
   useEffect(() => {
     const tick = () => setNow(new Date());
     const timer = setInterval(tick, intervalMs);
-    const onVisible = () => { if (!document.hidden) tick(); };
+    const onVisible = () => {
+      if (!document.hidden) tick();
+    };
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       clearInterval(timer);

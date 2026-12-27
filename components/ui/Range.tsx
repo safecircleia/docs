@@ -29,19 +29,30 @@ const decimals = (step: number) => (String(step).split('.')[1] ?? '').length;
 export function Range({ value, min, max, step = 1, onChange, onCommit, label, format, variant = 'default', disabled, className }: RangeProps) {
   const [local, setLocal] = useState(value);
   const [seen, setSeen] = useState(value);
-  if (value !== seen) { setSeen(value); setLocal(value); }
+  if (value !== seen) {
+    setSeen(value);
+    setLocal(value);
+  }
 
   const latest = useRef({ onChange, onCommit });
-  useEffect(() => { latest.current = { onChange, onCommit }; });
+  useEffect(() => {
+    latest.current = { onChange, onCommit };
+  });
   const emit = useMemo(() => throttle((v: number) => latest.current.onChange(v), THROTTLE_MS), []);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const el = input.current;
     if (!el) return;
-    const commit = () => { emit.flush(); latest.current.onCommit?.(Number(el.value)); };
+    const commit = () => {
+      emit.flush();
+      latest.current.onCommit?.(Number(el.value));
+    };
     el.addEventListener('change', commit);
-    return () => { el.removeEventListener('change', commit); emit.cancel(); };
+    return () => {
+      el.removeEventListener('change', commit);
+      emit.cancel();
+    };
   }, [emit]);
 
   const span = max - min;
@@ -49,12 +60,7 @@ export function Range({ value, min, max, step = 1, onChange, onCommit, label, fo
   const text = format ? format(local) : String(Number(local.toFixed(decimals(step))));
 
   return (
-    <div
-      className={cn('ui-range', className)}
-      style={{ '--p': p } as CSSProperties}
-      data-variant={variant}
-      data-disabled={disabled ? '' : undefined}
-    >
+    <div className={cn('ui-range', className)} style={{ '--p': p } as CSSProperties} data-variant={variant} data-disabled={disabled ? '' : undefined}>
       <input
         ref={input}
         type="range"
@@ -66,7 +72,11 @@ export function Range({ value, min, max, step = 1, onChange, onCommit, label, fo
         step={step}
         value={local}
         disabled={disabled}
-        onChange={e => { const v = Number(e.target.value); setLocal(v); emit(v); }}
+        onChange={e => {
+          const v = Number(e.target.value);
+          setLocal(v);
+          emit(v);
+        }}
       />
       <div className="ui-range-track" aria-hidden>
         <div className="ui-range-fill" />

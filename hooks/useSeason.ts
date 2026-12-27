@@ -15,7 +15,9 @@ export function useSeason(): { resolution: SeasonResolution; active: SeasonInsta
     setResolution(resolveSeason(new Date()));
     const refresh = () => setResolution(resolveSeason(new Date()));
     const timer = setInterval(refresh, REFRESH_MS);
-    const onVisible = () => { if (!document.hidden) refresh(); };
+    const onVisible = () => {
+      if (!document.hidden) refresh();
+    };
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       clearInterval(timer);

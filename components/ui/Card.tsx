@@ -6,10 +6,7 @@ import { cn } from '../../lib/cn';
 /** bleh ".sour" card: b5 surface, hairline ring + soft drop shadow, 12px radius. */
 export function Card({ className, padded = true, children, ...props }: HTMLAttributes<HTMLDivElement> & { padded?: boolean }) {
   return (
-    <div
-      className={cn('relative bg-surface rounded-card shadow-1 overflow-hidden', padded && 'p-5', className)}
-      {...props}
-    >
+    <div className={cn('relative bg-surface rounded-card shadow-1 overflow-hidden', padded && 'p-5', className)} {...props}>
       {children}
     </div>
   );

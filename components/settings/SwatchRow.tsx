@@ -5,9 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { BrushFilled, CheckFilled, EditFilled, User3Filled } from '@mingcute/react/core-filled';
 import { useSettings } from '../../hooks/useSetting';
 import { useSeason } from '../../hooks/useSeason';
-import {
-  ACCENT_PRESETS, DEFAULT_ACCENT, SEASONAL_ACCENT_PRESETS, setSettings, type AccentPreset,
-} from '../../lib/settings';
+import { ACCENT_PRESETS, DEFAULT_ACCENT, SEASONAL_ACCENT_PRESETS, setSettings, type AccentPreset } from '../../lib/settings';
 import type { Accent } from './colour';
 import { SettingRow } from './SettingRow';
 import { useBinding } from './useBinding';
@@ -15,8 +13,7 @@ import { useBinding } from './useBinding';
 const SEASONAL_PRESET_SEASONS: ReadonlySet<string> = new Set(['christmas', 'new_years']);
 const EPSILON = 0.001;
 
-const sameAccent = (a: Accent, b: Accent) =>
-  Math.abs(a.hue - b.hue) < EPSILON && Math.abs(a.sat - b.sat) < EPSILON && Math.abs(a.lit - b.lit) < EPSILON;
+const sameAccent = (a: Accent, b: Accent) => Math.abs(a.hue - b.hue) < EPSILON && Math.abs(a.sat - b.sat) < EPSILON && Math.abs(a.lit - b.lit) < EPSILON;
 
 interface SwatchProps extends Accent {
   label: string;
@@ -64,9 +61,7 @@ export function SwatchRow({ avatarAccent }: { avatarAccent?: Accent | null }) {
   const user: Accent = { hue: s.hue, sat: s.sat, lit: s.lit };
   const seasonal = active?.season;
   const base: Accent = seasonal ? { hue: seasonal.hue, sat: seasonal.sat, lit: seasonal.lit } : DEFAULT_ACCENT;
-  const presets: readonly AccentPreset[] = seasonal && SEASONAL_PRESET_SEASONS.has(seasonal.id)
-    ? [...SEASONAL_ACCENT_PRESETS, ...ACCENT_PRESETS]
-    : ACCENT_PRESETS;
+  const presets: readonly AccentPreset[] = seasonal && SEASONAL_PRESET_SEASONS.has(seasonal.id) ? [...SEASONAL_ACCENT_PRESETS, ...ACCENT_PRESETS] : ACCENT_PRESETS;
   const seasonalIds = new Set(SEASONAL_ACCENT_PRESETS.map(p => p.id));
 
   const type = s.accent_type;

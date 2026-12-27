@@ -10,7 +10,12 @@ import { Popout, usePopout } from '../ui';
 import { DocsSearch } from './DocsSearch';
 import { sectionIcon } from './sectionIcons';
 
-interface TabProps { to: string; label: string; Icon: ReturnType<typeof sectionIcon>; active: boolean }
+interface TabProps {
+  to: string;
+  label: string;
+  Icon: ReturnType<typeof sectionIcon>;
+  active: boolean;
+}
 
 function Tab({ to, label, Icon, active }: TabProps) {
   return (
@@ -21,7 +26,11 @@ function Tab({ to, label, Icon, active }: TabProps) {
   );
 }
 
-interface DocsTabsProps { sections: NavSection[]; activeKey: string | null; settingsActive: boolean }
+interface DocsTabsProps {
+  sections: NavSection[];
+  activeKey: string | null;
+  settingsActive: boolean;
+}
 
 /** The 46px tab row under the hero: doc sections on the left, appearance on the right. */
 export function DocsTabs({ sections, activeKey, settingsActive }: DocsTabsProps) {

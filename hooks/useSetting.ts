@@ -3,7 +3,11 @@ import { DEFAULTS, getSetting, getSettings, setSetting, subscribeSettings, type 
 
 /** Subscribes to one key; re-renders only when that value changes. */
 export function useSetting<K extends SettingKey>(key: K): [Settings[K], (value: Settings[K]) => void] {
-  const value = useSyncExternalStore(subscribeSettings, () => getSetting(key), () => DEFAULTS[key]);
+  const value = useSyncExternalStore(
+    subscribeSettings,
+    () => getSetting(key),
+    () => DEFAULTS[key]
+  );
   const set = useCallback((next: Settings[K]) => setSetting(key, next), [key]);
   return [value, set];
 }

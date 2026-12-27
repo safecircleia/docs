@@ -34,7 +34,11 @@ export function ToolbarPill({ icon, label, count, selected, onClick, to, href, r
       data-selected={selected ? '' : undefined}
       className="cc-pill"
     >
-      {icon && <span className="cc-pill-icon" aria-hidden="true">{icon}</span>}
+      {icon && (
+        <span className="cc-pill-icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
       <span>{label}</span>
       {count != null && count > 0 && <span className="cc-pill-count">{count}</span>}
     </Interactive>
@@ -67,10 +71,21 @@ export function ToolbarTabs<T extends string>({ tabs, active, onChange, hrefFor,
   ));
   return (
     <Toolbar>
-      {asLinks
-        ? <nav className="cc-toolbar-list" aria-label={t('card.toolbar_label')}>{items}</nav>
-        : <div className="cc-toolbar-list" role="tablist" aria-label={t('card.toolbar_label')}>{items}</div>}
-      {trailing && <><div className="cc-toolbar-fill" />{trailing}</>}
+      {asLinks ? (
+        <nav className="cc-toolbar-list" aria-label={t('card.toolbar_label')}>
+          {items}
+        </nav>
+      ) : (
+        <div className="cc-toolbar-list" role="tablist" aria-label={t('card.toolbar_label')}>
+          {items}
+        </div>
+      )}
+      {trailing && (
+        <>
+          <div className="cc-toolbar-fill" />
+          {trailing}
+        </>
+      )}
     </Toolbar>
   );
 }

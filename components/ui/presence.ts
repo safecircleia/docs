@@ -13,8 +13,13 @@ export function usePresence(open: boolean, exitMs: number) {
     if (open) {
       setMounted(true);
       let inner = 0;
-      const outer = requestAnimationFrame(() => { inner = requestAnimationFrame(() => setVisible(true)); });
-      return () => { cancelAnimationFrame(outer); cancelAnimationFrame(inner); };
+      const outer = requestAnimationFrame(() => {
+        inner = requestAnimationFrame(() => setVisible(true));
+      });
+      return () => {
+        cancelAnimationFrame(outer);
+        cancelAnimationFrame(inner);
+      };
     }
     setVisible(false);
     const t = setTimeout(() => setMounted(false), exitMs);
@@ -38,23 +43,39 @@ export function throttle<A extends unknown[]>(fn: (...args: A) => void, ms: numb
   let last = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let pending: A | null = null;
-  const run = (args: A) => { last = Date.now(); pending = null; fn(...args); };
+  const run = (args: A) => {
+    last = Date.now();
+    pending = null;
+    fn(...args);
+  };
   const throttled = (...args: A) => {
     const wait = ms - (Date.now() - last);
     if (wait <= 0) {
-      if (timer) { clearTimeout(timer); timer = null; }
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
       run(args);
       return;
     }
     pending = args;
-    timer ??= setTimeout(() => { timer = null; if (pending) run(pending); }, wait);
+    timer ??= setTimeout(() => {
+      timer = null;
+      if (pending) run(pending);
+    }, wait);
   };
   throttled.flush = () => {
-    if (timer) { clearTimeout(timer); timer = null; }
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
     if (pending) run(pending);
   };
   throttled.cancel = () => {
-    if (timer) { clearTimeout(timer); timer = null; }
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
     pending = null;
   };
   return throttled;

@@ -94,7 +94,9 @@ export function DocsMasthead() {
         <div className="sh-cluster">
           <MastheadSeasonChip />
           {/* useSearchParams needs a boundary for static prerendering */}
-          <Suspense fallback={null}><LanguageMenu /></Suspense>
+          <Suspense fallback={null}>
+            <LanguageMenu />
+          </Suspense>
           <AppearanceMenu />
           <span className="sh-account-sep" aria-hidden="true" />
         </div>

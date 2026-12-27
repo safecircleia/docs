@@ -4,7 +4,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { useTranslation } from 'react-i18next';
 import { ArrowUpFilled } from '@mingcute/react/core-filled';
 
-export interface TocItem { title: ReactNode; url: string; depth: number }
+export interface TocItem {
+  title: ReactNode;
+  url: string;
+  depth: number;
+}
 
 /** Scroll position as 0..1 of the document. */
 function useScrollProgress(): number {
@@ -16,7 +20,9 @@ function useScrollProgress(): number {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
@@ -66,7 +72,12 @@ export function PageToc({ items }: { items: TocItem[] }) {
         </span>
       </div>
       {items.length > 0 && (
-        <ul className="toc-list" ref={list} style={thumb ? ({ '--thumb-top': `${thumb.top}px`, '--thumb-h': `${thumb.height}px` } as CSSProperties) : undefined} data-thumb={thumb ? '' : undefined}>
+        <ul
+          className="toc-list"
+          ref={list}
+          style={thumb ? ({ '--thumb-top': `${thumb.top}px`, '--thumb-h': `${thumb.height}px` } as CSSProperties) : undefined}
+          data-thumb={thumb ? '' : undefined}
+        >
           {items.map(item => (
             <li key={item.url}>
               <a href={item.url} className="toc-link" data-active={item.url === `#${active}` ? '' : undefined} data-depth={Math.max(0, item.depth - 2)}>

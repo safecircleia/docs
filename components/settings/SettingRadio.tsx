@@ -18,13 +18,13 @@ export function SettingRadio({ bind }: { bind: KeyOf<string> }) {
       modified={b.modified}
       onReset={b.reset}
       incompatible={b.incompatible}
-      below={(
+      below={
         <div className="setting-options" role="radiogroup" aria-label={b.title}>
           {options.map(o => (
             <Radio key={String(o.value)} checked={b.value === o.value} onChange={() => b.set(o.value)} label={b.t(o.labelKey)} />
           ))}
         </div>
-      )}
+      }
     />
   );
 }
@@ -44,15 +44,13 @@ export function SettingOptions({ id, title, body, items }: { id?: string; title:
       type="options"
       title={title}
       body={body}
-      below={(
+      below={
         <div className="setting-options">
           {items.map((item, i) => (
-            <Fragment key={item === 'sep' ? `sep-${i}` : item.bind}>
-              {item === 'sep' ? <div className="setting-options-sep" /> : <OptionCheckbox bind={item.bind} />}
-            </Fragment>
+            <Fragment key={item === 'sep' ? `sep-${i}` : item.bind}>{item === 'sep' ? <div className="setting-options-sep" /> : <OptionCheckbox bind={item.bind} />}</Fragment>
           ))}
         </div>
-      )}
+      }
     />
   );
 }

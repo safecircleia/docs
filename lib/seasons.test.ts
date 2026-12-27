@@ -19,7 +19,7 @@ describe('resolveSeason', () => {
     expect(id(resolveSeason(new Date(2026, 10, 1)).current)).toBe('pre_fall');
   });
 
-  it('Jan 3 is new_years and its prev is last year\'s christmas', () => {
+  it("Jan 3 is new_years and its prev is last year's christmas", () => {
     const r = resolveSeason(new Date(2027, 0, 3));
     expect(id(r.current)).toBe('new_years');
     expect(id(r.prev)).toBe('christmas');
@@ -42,7 +42,7 @@ describe('resolveSeason', () => {
     expect(id(r.next)).toBe('easter');
   });
 
-  it('Dec 31 23:59:59 is inclusive and wraps next to next year\'s new_years', () => {
+  it("Dec 31 23:59:59 is inclusive and wraps next to next year's new_years", () => {
     const r = resolveSeason(new Date(2026, 11, 31, 23, 59, 59));
     expect(id(r.current)).toBe('christmas');
     expect(id(r.next)).toBe('new_years');

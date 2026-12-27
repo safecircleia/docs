@@ -21,7 +21,9 @@ export function CtaStrip({ items, className }: { items: CtaItem[]; className?: s
     <div className={cn('cc-cta-strip', className)}>
       {items.map((item, i) => (
         <Interactive key={i} to={item.to} onClick={item.onClick} className={cn('cc-cta', item.hue && `hue-${item.hue}`)}>
-          <span className="cc-cta-icon" aria-hidden="true">{item.icon}</span>
+          <span className="cc-cta-icon" aria-hidden="true">
+            {item.icon}
+          </span>
           <span className="cc-cta-text">
             <strong>{item.title}</strong>
             {item.body && <span>{item.body}</span>}

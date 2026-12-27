@@ -5,9 +5,7 @@ import { useSeason } from '../../hooks/useSeason';
 import { useSettings } from '../../hooks/useSetting';
 import { prefersReducedMotion, resolvedThemeType } from '@/lib/settings';
 import { particleCount } from '@/lib/seasons';
-import {
-  createFlakes, createRng, flakeDrawSize, flakePosition, MOBILE_MAX_WIDTH, spriteSpec, stepFlakes, type SpriteSpec,
-} from '@/lib/particles';
+import { createFlakes, createRng, flakeDrawSize, flakePosition, MOBILE_MAX_WIDTH, spriteSpec, stepFlakes, type SpriteSpec } from '@/lib/particles';
 
 const MAX_DPR = 2;
 const RESIZE_DEBOUNCE_MS = 150;
@@ -43,7 +41,11 @@ function useReducedMotion(): boolean {
   return prefersReducedMotion(settings);
 }
 
-interface Config { count: number; themeType: 'light' | 'dark'; lite: boolean }
+interface Config {
+  count: number;
+  themeType: 'light' | 'dark';
+  lite: boolean;
+}
 
 /** One fixed canvas of falling snow. Stops completely (no rAF) whenever there is nothing to show. */
 export function SeasonalParticles() {
@@ -63,9 +65,15 @@ export function SeasonalParticles() {
     const onResize = () => setMobile(window.innerWidth <= MOBILE_MAX_WIDTH);
     onResize();
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const debounced = () => { clearTimeout(timer); timer = setTimeout(onResize, RESIZE_DEBOUNCE_MS); };
+    const debounced = () => {
+      clearTimeout(timer);
+      timer = setTimeout(onResize, RESIZE_DEBOUNCE_MS);
+    };
     window.addEventListener('resize', debounced);
-    return () => { clearTimeout(timer); window.removeEventListener('resize', debounced); };
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', debounced);
+    };
   }, []);
 
   useEffect(() => {
@@ -75,14 +83,7 @@ export function SeasonalParticles() {
   }, [enabled, count, themeType, lite]);
 
   if (!enabled) return null;
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-[1000] h-full w-full opacity-80"
-      style={{ contain: 'strict' }}
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-[1000] h-full w-full opacity-80" style={{ contain: 'strict' }} />;
 }
 
 /** Sizes the canvas, runs the loop and returns the cleanup. */
@@ -135,13 +136,19 @@ function runParticles(canvas: HTMLCanvasElement, { count, themeType, lite }: Con
     last = performance.now();
     raf = requestAnimationFrame(frame);
   };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  };
 
   const onVisibility = () => (document.hidden ? stop() : start());
   let resizeTimer: ReturnType<typeof setTimeout> | undefined;
   const onResize = () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { size(); draw(); }, RESIZE_DEBOUNCE_MS);
+    resizeTimer = setTimeout(() => {
+      size();
+      draw();
+    }, RESIZE_DEBOUNCE_MS);
   };
 
   document.addEventListener('visibilitychange', onVisibility);

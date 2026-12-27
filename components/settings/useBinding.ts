@@ -1,10 +1,7 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '../../hooks/useSetting';
-import {
-  REGISTRY, isIncompatible, resetSetting, setSetting,
-  type SettingDef, type SettingKey, type Settings,
-} from '../../lib/settings';
+import { REGISTRY, isIncompatible, resetSetting, setSetting, type SettingDef, type SettingKey, type Settings } from '../../lib/settings';
 import { settingDomId } from './jump';
 
 /** Setting keys whose value type is T (boolean keys, number keys, ...). */

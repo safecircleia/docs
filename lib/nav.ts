@@ -2,9 +2,24 @@ import type { ReactNode } from 'react';
 import type * as PageTree from 'fumadocs-core/page-tree';
 
 /** Plain, serialisable view of the Fumadocs page tree for the client shell. Icons are server-rendered nodes. */
-export interface NavLeaf { type: 'page'; name: string; url: string; icon?: ReactNode }
-export interface NavFolder { type: 'folder'; name: string; url?: string; icon?: ReactNode; defaultOpen?: boolean; children: NavNode[] }
-export interface NavSeparator { type: 'separator'; name?: string }
+export interface NavLeaf {
+  type: 'page';
+  name: string;
+  url: string;
+  icon?: ReactNode;
+}
+export interface NavFolder {
+  type: 'folder';
+  name: string;
+  url?: string;
+  icon?: ReactNode;
+  defaultOpen?: boolean;
+  children: NavNode[];
+}
+export interface NavSeparator {
+  type: 'separator';
+  name?: string;
+}
 export type NavNode = NavLeaf | NavFolder | NavSeparator;
 
 export interface NavSection {
@@ -65,10 +80,7 @@ export function buildSections(tree: PageTree.Root, overviewTitle: string, overvi
     description: overviewDescription,
     url: overviewUrl,
     prefix: overviewUrl,
-    children: [
-      ...convert(rootPages),
-      ...sections.map<NavFolder>(s => ({ type: 'folder', name: s.title, url: s.url, children: s.children })),
-    ],
+    children: [...convert(rootPages), ...sections.map<NavFolder>(s => ({ type: 'folder', name: s.title, url: s.url, children: s.children }))],
   };
   return [overview, ...sections];
 }

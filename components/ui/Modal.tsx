@@ -32,9 +32,7 @@ const stack: symbol[] = [];
  * bleh dialog: glass panel that rises 6px, scrim without blur, Escape / backdrop to close.
  * Mount it conditionally; it plays the exit before calling onClose.
  */
-export function Modal({
-  title, description, icon, bare, onClose, children, footer, width = 460, dismissable = true, className,
-}: ModalProps) {
+export function Modal({ title, description, icon, bare, onClose, children, footer, width = 460, dismissable = true, className }: ModalProps) {
   const { t } = useTranslation();
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
@@ -58,7 +56,10 @@ export function Modal({
     if (!dismissable || timer.current) return;
     setOpen(false);
     const ms = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--modal-close-dur')) || DEFAULT_CLOSE_MS;
-    timer.current = setTimeout(() => { timer.current = undefined; onClose(); }, ms);
+    timer.current = setTimeout(() => {
+      timer.current = undefined;
+      onClose();
+    }, ms);
   }, [onClose, dismissable]);
 
   useEffect(() => {
@@ -116,7 +117,11 @@ export function Modal({
 
 /** Action row: space-between, 6px gap, wraps; stacks on mobile. `end` right-aligns. */
 export function ModalFooter({ children, end, className }: { children: ReactNode; end?: boolean; className?: string }) {
-  return <div className={cn('ui-modal-footer', className)} data-end={end ? '' : undefined}>{children}</div>;
+  return (
+    <div className={cn('ui-modal-footer', className)} data-end={end ? '' : undefined}>
+      {children}
+    </div>
+  );
 }
 
 /** Flexible spacer that pushes the following actions to the right. */

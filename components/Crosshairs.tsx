@@ -24,10 +24,18 @@ export function Crosshairs() {
 
   return (
     <>
-      <span aria-hidden="true" style={style('tl')}><CrosshairIcon /></span>
-      <span aria-hidden="true" style={style('tr')}><CrosshairIcon /></span>
-      <span aria-hidden="true" style={style('bl')}><CrosshairIcon /></span>
-      <span aria-hidden="true" style={style('br')}><CrosshairIcon /></span>
+      <span aria-hidden="true" style={style('tl')}>
+        <CrosshairIcon />
+      </span>
+      <span aria-hidden="true" style={style('tr')}>
+        <CrosshairIcon />
+      </span>
+      <span aria-hidden="true" style={style('bl')}>
+        <CrosshairIcon />
+      </span>
+      <span aria-hidden="true" style={style('br')}>
+        <CrosshairIcon />
+      </span>
     </>
   );
 }

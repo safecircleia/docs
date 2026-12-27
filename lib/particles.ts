@@ -14,7 +14,10 @@ export interface Flake {
   t: number;
 }
 
-export interface Viewport { width: number; height: number }
+export interface Viewport {
+  width: number;
+  height: number;
+}
 
 export const MOBILE_MAX_WIDTH = 980;
 export const MAX_DT = 0.05;

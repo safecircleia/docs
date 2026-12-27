@@ -16,7 +16,14 @@ export interface TabItem<T extends string> {
  * bleh tabs. segmented = view-buttons group (selected = primary), pill = toolbar tabs,
  * underline = nav row with the glowing bar, tabbed = in-card tabs with a hairline.
  */
-export function Tabs<T extends string>({ tabs, active, onChange, variant = 'segmented', className, 'aria-label': ariaLabel }: {
+export function Tabs<T extends string>({
+  tabs,
+  active,
+  onChange,
+  variant = 'segmented',
+  className,
+  'aria-label': ariaLabel,
+}: {
   tabs: TabItem<T>[];
   active: T;
   onChange: (key: T) => void;
@@ -41,15 +48,7 @@ export function Tabs<T extends string>({ tabs, active, onChange, variant = 'segm
       {tabs.map(tab => {
         const isActive = tab.key === active;
         return (
-          <button
-            key={tab.key}
-            role="tab"
-            type="button"
-            aria-selected={isActive}
-            tabIndex={isActive ? 0 : -1}
-            onClick={() => onChange(tab.key)}
-            className="ui-btn ui-tab"
-          >
+          <button key={tab.key} role="tab" type="button" aria-selected={isActive} tabIndex={isActive ? 0 : -1} onClick={() => onChange(tab.key)} className="ui-btn ui-tab">
             {tab.icon}
             {tab.label}
             {tab.count != null && tab.count > 0 && <span className="ui-badge ui-tab-count">{tab.count}</span>}

@@ -12,7 +12,11 @@ export function ConstructionStrip({ children, mascot, className }: { children: R
     <div className={cn('cc-construction colourful', className)} style={AMBER}>
       <TrafficConeFilled size={16} className="cc-construction-icon" aria-hidden="true" />
       <div className="cc-construction-text">{children}</div>
-      {mascot && <div className="cc-construction-mascot" aria-hidden="true"><div>{mascot}</div></div>}
+      {mascot && (
+        <div className="cc-construction-mascot" aria-hidden="true">
+          <div>{mascot}</div>
+        </div>
+      )}
     </div>
   );
 }

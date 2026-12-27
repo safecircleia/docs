@@ -50,7 +50,9 @@ export function ThemePicker({ backdrop }: { backdrop?: string | null }) {
       {settings.theme_schedule && (
         <CardTip className="theme-tip">
           {t('prefs.schedule.tip', { day: t(`prefs.theme.opt.${settings.theme_day}`), night: t(`prefs.theme.opt.${settings.theme_night}`) })}
-          <SeeMore className="ml-2" onClick={() => setScheduling(true)}>{t('prefs.schedule.change')}</SeeMore>
+          <SeeMore className="ml-2" onClick={() => setScheduling(true)}>
+            {t('prefs.schedule.change')}
+          </SeeMore>
         </CardTip>
       )}
       {scheduling && <ScheduleDialog onClose={() => setScheduling(false)} />}

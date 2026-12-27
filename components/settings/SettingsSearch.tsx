@@ -15,7 +15,11 @@ export function HighlightText({ text, query }: { text: string; query: string }) 
   let cursor = 0;
   ranges.forEach(([start, end], i) => {
     if (start > cursor) parts.push(<Fragment key={`t${i}`}>{text.slice(cursor, start)}</Fragment>);
-    parts.push(<mark key={`m${i}`} className="search-mark">{text.slice(start, end)}</mark>);
+    parts.push(
+      <mark key={`m${i}`} className="search-mark">
+        {text.slice(start, end)}
+      </mark>
+    );
     cursor = end;
   });
   if (cursor < text.length) parts.push(<Fragment key="end">{text.slice(cursor)}</Fragment>);
@@ -23,9 +27,7 @@ export function HighlightText({ text, query }: { text: string; query: string }) 
 }
 
 /** Sidebar search field (28px, icon on the right). Controlled; the page owns the query. */
-export function SettingsSearchBox({ value, onChange, onSubmit }: {
-  value: string; onChange: (value: string) => void; onSubmit?: (value: string) => void;
-}) {
+export function SettingsSearchBox({ value, onChange, onSubmit }: { value: string; onChange: (value: string) => void; onSubmit?: (value: string) => void }) {
   const { t } = useTranslation();
   return (
     <div className="settings-search" role="search">
@@ -38,7 +40,9 @@ export function SettingsSearchBox({ value, onChange, onSubmit }: {
         autoComplete="off"
         spellCheck={false}
         onChange={e => onChange(e.target.value)}
-        onKeyDown={e => { if (e.key === 'Enter') onSubmit?.(value); }}
+        onKeyDown={e => {
+          if (e.key === 'Enter') onSubmit?.(value);
+        }}
       />
       <SearchFilled aria-hidden="true" />
     </div>
@@ -46,9 +50,7 @@ export function SettingsSearchBox({ value, onChange, onSubmit }: {
 }
 
 /** Results page for the main column: count, then one row per match, or an empty state. */
-export function SettingsSearchResults({ results, query, onPick }: {
-  results: SearchResult[]; query: string; onPick: (entry: SearchEntry) => void;
-}) {
+export function SettingsSearchResults({ results, query, onPick }: { results: SearchResult[]; query: string; onPick: (entry: SearchEntry) => void }) {
   const { t } = useTranslation();
   if (results.length === 0) {
     return (
@@ -63,16 +65,26 @@ export function SettingsSearchResults({ results, query, onPick }: {
   }
   return (
     <div className="search-page">
-      <p className="search-found" aria-live="polite">{t('settings_ui.search.found', { count: results.length })}</p>
+      <p className="search-found" aria-live="polite">
+        {t('settings_ui.search.found', { count: results.length })}
+      </p>
       <div className="search-results">
         {results.map(({ entry }) => {
           const Icon = SETTINGS_TAB_ICONS[entry.tab];
           return (
             <button key={entry.id} type="button" className="search-result" onClick={() => onPick(entry)}>
-              <span className="search-result-icon" aria-hidden="true"><Icon size={16} /></span>
+              <span className="search-result-icon" aria-hidden="true">
+                <Icon size={16} />
+              </span>
               <span className="search-result-main">
-                <span className="search-result-title"><HighlightText text={entry.title} query={query} /></span>
-                {entry.body && <span className="search-result-body"><HighlightText text={entry.body} query={query} /></span>}
+                <span className="search-result-title">
+                  <HighlightText text={entry.title} query={query} />
+                </span>
+                {entry.body && (
+                  <span className="search-result-body">
+                    <HighlightText text={entry.body} query={query} />
+                  </span>
+                )}
               </span>
               <span className="search-result-tab">{t(`prefs.tab.${entry.tab}`)}</span>
             </button>

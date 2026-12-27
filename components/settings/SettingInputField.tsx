@@ -25,13 +25,15 @@ export interface SettingInputFieldProps {
 }
 
 /** Text input for settings rows: Enter submits, Escape reverts, validation shows an error bubble. */
-export function SettingInputField({
-  value, onSubmit, validate, label, maxLength, placeholder, disabled, swatch, className, children,
-}: SettingInputFieldProps) {
+export function SettingInputField({ value, onSubmit, validate, label, maxLength, placeholder, disabled, swatch, className, children }: SettingInputFieldProps) {
   const [draft, setDraft] = useState(value);
   const [seen, setSeen] = useState(value);
   const [error, setError] = useState<string | null>(null);
-  if (value !== seen) { setSeen(value); setDraft(value); setError(null); }
+  if (value !== seen) {
+    setSeen(value);
+    setDraft(value);
+    setError(null);
+  }
 
   const submit = () => {
     const next = draft.trim();
@@ -40,8 +42,13 @@ export function SettingInputField({
     if (!problem) onSubmit(next);
   };
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') { e.preventDefault(); submit(); }
-    else if (e.key === 'Escape') { setDraft(value); setError(null); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submit();
+    } else if (e.key === 'Escape') {
+      setDraft(value);
+      setError(null);
+    }
   };
 
   const width = swatch ? undefined : Math.max(MIN_WIDTH, (maxLength ?? 0) * PX_PER_CHAR + CHROME);
@@ -64,10 +71,17 @@ export function SettingInputField({
           disabled={disabled}
           spellCheck={false}
           autoComplete="off"
-          onChange={e => { setDraft(e.target.value); setError(null); }}
+          onChange={e => {
+            setDraft(e.target.value);
+            setError(null);
+          }}
           onKeyDown={onKeyDown}
         />
-        {error && <div className="setting-input-error" role="alert">{error}</div>}
+        {error && (
+          <div className="setting-input-error" role="alert">
+            {error}
+          </div>
+        )}
       </div>
       {typeof children === 'function' ? children(draft) : children}
     </>

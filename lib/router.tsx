@@ -53,13 +53,7 @@ export function NavLink({ to, end, className, children, ...rest }: NavLinkProps)
   const state = { isActive };
   const cls = typeof className === 'function' ? className(state) : className;
   return (
-    <NextLink
-      href={href}
-      className={cn(cls)}
-      aria-current={isActive ? 'page' : undefined}
-      data-active={isActive ? '' : undefined}
-      {...rest}
-    >
+    <NextLink href={href} className={cn(cls)} aria-current={isActive ? 'page' : undefined} data-active={isActive ? '' : undefined} {...rest}>
       {typeof children === 'function' ? children(state) : children}
     </NextLink>
   );
@@ -74,7 +68,7 @@ export function useNavigate() {
       if (opts?.replace) router.replace(href);
       else router.push(href);
     },
-    [router, lang],
+    [router, lang]
   );
 }
 

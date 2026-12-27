@@ -1,22 +1,22 @@
-@import "tailwindcss";
-@import "fumadocs-ui/css/lib/default-colors.css";
-@import "fumadocs-ui/css/lib/base.css";
-@import "fumadocs-ui/css/lib/shiki.css";
-@import "fumadocs-ui/css/generated/shared.css";
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/lib/default-colors.css';
+@import 'fumadocs-ui/css/lib/base.css';
+@import 'fumadocs-ui/css/lib/shiki.css';
+@import 'fumadocs-ui/css/generated/shared.css';
 @plugin "../node_modules/fumadocs-ui/dist/tailwind/typography.js";
-@import "../styles/tokens.css";
-@import "../styles/themes.css";
-@import "../styles/base.css";
-@import "../styles/motion.css";
-@import "../styles/seasonal.css";
-@import "../components/ui/ui.css";
-@import "../components/shell/card/card.css";
-@import "../components/shell/shell.css";
-@import "../components/settings/settings.css";
-@import "../components/seasonal/seasonal.css";
-@import "../components/settings/page/settings-account.css";
-@import "../styles/docs.css";
-@import "../styles/docs-layout.css";
+@import '../styles/tokens.css';
+@import '../styles/themes.css';
+@import '../styles/base.css';
+@import '../styles/motion.css';
+@import '../styles/seasonal.css';
+@import '../components/ui/ui.css';
+@import '../components/shell/card/card.css';
+@import '../components/shell/shell.css';
+@import '../components/settings/settings.css';
+@import '../components/seasonal/seasonal.css';
+@import '../components/settings/page/settings-account.css';
+@import '../styles/docs.css';
+@import '../styles/docs-layout.css';
 
 /* Tailwind names for the tokens in src/styles/. Colours are full colours (oklch triplets are wrapped
    here); shadows map one token each (shadow-1 = card border + card shadow). */
@@ -95,5 +95,9 @@
    utilities, so a theme value would emit both and the side-only rule wins. These unlayered rules beat
    them; the cost is that variants (md:rounded-s) and mixing with other radius utilities don't work,
    use rounded-[var(--radius-s)] there. */
-.rounded-s { border-radius: var(--radius-s); }
-.rounded-l { border-radius: var(--radius-l); }
+.rounded-s {
+  border-radius: var(--radius-s);
+}
+.rounded-l {
+  border-radius: var(--radius-l);
+}

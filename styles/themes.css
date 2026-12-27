@@ -5,7 +5,8 @@
    element can render another theme. S(k) = sat * k * card vibrancy.
    ───────────────────────────────────────────────────────────── */
 
-:root, .theme-scope {
+:root,
+.theme-scope {
   --sat-s: calc(var(--sat) * var(--sat-bg));
 
   --b2: 0.47 calc(var(--sat-s) * 0.04) var(--hue);
@@ -159,14 +160,20 @@
 
 /* Firefox and Safari cannot reference an SVG filter from backdrop-filter */
 @supports (-moz-appearance: none) {
-  :root, .theme-scope { --solarium: var(--card-blur); }
+  :root,
+  .theme-scope {
+    --solarium: var(--card-blur);
+  }
 }
 @supports (font: -apple-system-body) {
-  :root, .theme-scope { --solarium: var(--card-blur); }
+  :root,
+  .theme-scope {
+    --solarium: var(--card-blur);
+  }
 }
 
 /* ── Dark (default Ash is the base above) ── */
-[data-bleh--theme="darker"] {
+[data-bleh--theme='darker'] {
   --b2: 0.37 calc(var(--sat-s) * 0.04) var(--hue);
   --b3: 0.31 calc(var(--sat-s) * 0.04) var(--hue);
   --b4: 0.26 calc(var(--sat-s) * 0.03) var(--hue);
@@ -188,7 +195,7 @@
 }
 
 /* ── Void ── */
-[data-bleh--theme="oled"] {
+[data-bleh--theme='oled'] {
   --b2: 0.35 calc(var(--sat-s) * 0.08) var(--hue);
   --b3: 0.25 calc(var(--sat-s) * 0.04) var(--hue);
   --b4: 0.16 calc(var(--sat-s) * 0.02) var(--hue);
@@ -237,7 +244,7 @@
 }
 
 /* ── Rosé Pine / Kanagawa Dragon: literal surfaces, no card vibrancy ── */
-[data-bleh--theme="rose_pine"] {
+[data-bleh--theme='rose_pine'] {
   --b2: 0.4299 0.0392 290.42;
   --b3: 0.3717 0.0358 291.1;
   --b4: 0.3008 0.0423 289.23;
@@ -253,7 +260,7 @@
   --card-blur-opacity: 60%;
   --group-shadow: inset 0 0 0 1px oklch(var(--b2) / 36%), 0 1px 2px 0 oklch(var(--b6) / 30%);
 }
-[data-bleh--theme="kanagawa_dragon"] {
+[data-bleh--theme='kanagawa_dragon'] {
   --b2: 0.351 0.0037 84.58;
   --b3: 0.2938 0.0015 17.25;
   --b4: 0.2925 0.0022 17.42;
@@ -273,7 +280,7 @@
 }
 
 /* ── light type: Light is the base, Ink and Rosé Pine Dawn override ── */
-[data-bleh--theme_type="light"] {
+[data-bleh--theme_type='light'] {
   --c1: 0 calc(var(--sat) * 0.06) var(--hue);
   --c2: 0.28 calc(var(--sat) * 0.04) var(--hue);
   --c3: 0.55 calc(var(--sat) * 0.02) var(--hue);
@@ -355,7 +362,7 @@
   --graph-colour-10: oklch(70% 60% 360);
 }
 
-[data-bleh--theme="light"] {
+[data-bleh--theme='light'] {
   --b2: 0.82 0 0;
   --b3: 0.94 0 0;
   --b4: 0.91 0 0;
@@ -366,7 +373,7 @@
   --tooltip: 0.92 0 0;
 }
 
-[data-bleh--theme="ink"] {
+[data-bleh--theme='ink'] {
   --b2: 0.70 calc(var(--sat-s) * 0.12) var(--hue);
   --b3: 0.94 calc(var(--sat-s) * 0.12) var(--hue);
   --b4: 0.85 calc(var(--sat-s) * 0.10) var(--hue);
@@ -423,7 +430,7 @@
   --graph-colour-10: oklch(70% 50% 360);
 }
 
-[data-bleh--theme="rose_pine_dawn"] {
+[data-bleh--theme='rose_pine_dawn'] {
   --b2: 0.8031 0.006 334;
   --b3: 0.942 0.0057 31.06;
   --b4: 0.8989 0.0145 64.34;
@@ -472,7 +479,8 @@
 }
 
 /* ── glass off: every glass surface goes opaque and the blur becomes a small brightness drop ── */
-[data-bleh--solarium="false"], [data-bleh--solarium="false"] .theme-scope {
+[data-bleh--solarium='false'],
+[data-bleh--solarium='false'] .theme-scope {
   --solarium: var(--solarium-compensate);
   --solarium-bright: var(--solarium-compensate);
   --solarium-dark: var(--solarium-compensate);
@@ -484,5 +492,7 @@
 
 /* ≤980px the card fills the viewport: no outer shadow */
 @media (max-width: 980px) {
-  :root { --card-shadow: 0 0 transparent; }
+  :root {
+    --card-shadow: 0 0 transparent;
+  }
 }

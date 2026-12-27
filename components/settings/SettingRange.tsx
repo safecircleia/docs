@@ -16,25 +16,8 @@ export function SettingRange({ bind }: { bind: KeyOf<number> }) {
     else b.set(v as never);
   };
   return (
-    <SettingRow
-      id={b.id}
-      type="input"
-      title={b.title}
-      body={b.body}
-      slot="range"
-      modified={b.modified}
-      onReset={b.reset}
-      incompatible={b.incompatible}
-    >
-      <Range
-        value={b.value as number}
-        min={min}
-        max={max}
-        step={step}
-        label={b.title}
-        variant={bind === 'hue' ? 'hue' : 'default'}
-        onChange={onChange}
-      />
+    <SettingRow id={b.id} type="input" title={b.title} body={b.body} slot="range" modified={b.modified} onReset={b.reset} incompatible={b.incompatible}>
+      <Range value={b.value as number} min={min} max={max} step={step} label={b.title} variant={bind === 'hue' ? 'hue' : 'default'} onChange={onChange} />
     </SettingRow>
   );
 }

@@ -6,13 +6,13 @@ import { i18n } from '@/lib/i18n';
 
 // Markdown URLs carry the language as their first segment (/llms.mdx/docs/es/...), one rewriter pair per language.
 const REWRITERS = Object.fromEntries(
-  i18n.languages.map((lang) => [
+  i18n.languages.map(lang => [
     lang,
     {
       docs: rewritePath(`${docsRoute}{/*path}`, `${docsContentRoute}/${lang}{/*path}/content.md`).rewrite,
       suffix: rewritePath(`${docsRoute}{/*path}.md`, `${docsContentRoute}/${lang}{/*path}/content.md`).rewrite,
     },
-  ]),
+  ])
 );
 const LOCALE_PREFIX = new RegExp(`^/(${i18n.languages.join('|')})(/|$)`);
 

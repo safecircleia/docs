@@ -1,9 +1,26 @@
 import { describe, it, expect, beforeEach, jest, spyOn } from 'bun:test';
 import { en, es } from '../../i18n/resources';
 import {
-  ACCENT_PRESETS, DEFAULTS, REGISTRY, SEASONAL_ACCENT_PRESETS, SETTING_KEYS, exportSettings, getSetting, getSettings, importSettings, isIncompatible, isModified,
-  prefersReducedMotion, resetAllSettings, resetSetting, resetSettingsStore, resolvedTheme, resolvedThemeType,
-  setSetting, setSettings, subscribeSettings,
+  ACCENT_PRESETS,
+  DEFAULTS,
+  REGISTRY,
+  SEASONAL_ACCENT_PRESETS,
+  SETTING_KEYS,
+  exportSettings,
+  getSetting,
+  getSettings,
+  importSettings,
+  isIncompatible,
+  isModified,
+  prefersReducedMotion,
+  resetAllSettings,
+  resetSetting,
+  resetSettingsStore,
+  resolvedTheme,
+  resolvedThemeType,
+  setSetting,
+  setSettings,
+  subscribeSettings,
 } from './index';
 
 const root = () => document.documentElement;
@@ -192,7 +209,9 @@ describe('store', () => {
   });
 
   it('survives blocked storage', () => {
-    const spy = spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+    const spy = spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
     expect(() => setSetting('compact', true)).not.toThrow();
     expect(getSetting('compact')).toBe(true);
     spy.mockRestore();
@@ -320,15 +339,41 @@ describe('import and export', () => {
 describe('legacy migration', () => {
   it('maps sc_theme and sc_appearance and removes the old keys', () => {
     localStorage.setItem('sc_theme', 'system');
-    localStorage.setItem('sc_appearance', JSON.stringify({
-      hue: 40, sat: 1.6, lit: 1, font: 'custom', customFont: 'Lora', serifHeadings: false, glass: false, grain: false,
-      reducedMotion: true, underlineLinks: true, showScroller: true, gridGlow: false, avatarRadius: 'squircle',
-    }));
+    localStorage.setItem(
+      'sc_appearance',
+      JSON.stringify({
+        hue: 40,
+        sat: 1.6,
+        lit: 1,
+        font: 'custom',
+        customFont: 'Lora',
+        serifHeadings: false,
+        glass: false,
+        grain: false,
+        reducedMotion: true,
+        underlineLinks: true,
+        showScroller: true,
+        gridGlow: false,
+        avatarRadius: 'squircle',
+      })
+    );
     expect(getSettings()).toEqual({
       ...DEFAULTS,
-      theme_schedule: true, accent_type: 'colour', hue: 40, sat: 1.6, lit: 1, font_choice: 'custom', font: 'Lora',
-      font_serif: false, solarium: false, noise: 0, reduced_motion: true, underline_links: true, show_scroller: true,
-      grid_glow: false, avatar_radius: 'squircle',
+      theme_schedule: true,
+      accent_type: 'colour',
+      hue: 40,
+      sat: 1.6,
+      lit: 1,
+      font_choice: 'custom',
+      font: 'Lora',
+      font_serif: false,
+      solarium: false,
+      noise: 0,
+      reduced_motion: true,
+      underline_links: true,
+      show_scroller: true,
+      grid_glow: false,
+      avatar_radius: 'squircle',
     });
     expect(localStorage.getItem('sc_theme')).toBeNull();
     expect(localStorage.getItem('sc_appearance')).toBeNull();

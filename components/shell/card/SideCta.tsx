@@ -5,7 +5,12 @@ import { RightSmallFilled } from '@mingcute/react/core-filled';
 import { cn } from '../../../lib/cn';
 import { Interactive } from './Interactive';
 
-export interface SideCtaAction { label: ReactNode; onClick?: () => void; to?: string; href?: string }
+export interface SideCtaAction {
+  label: ReactNode;
+  onClick?: () => void;
+  to?: string;
+  href?: string;
+}
 
 /** Sidebar CTA: gradient strip with a bold line and a see-more style link (or any node). */
 export function SideCta({ line, action, className }: { line: ReactNode; action?: ReactNode | SideCtaAction; className?: string }) {
@@ -18,7 +23,9 @@ export function SideCta({ line, action, className }: { line: ReactNode; action?:
           {action.label}
           <RightSmallFilled size={14} aria-hidden="true" />
         </Interactive>
-      ) : action}
+      ) : (
+        action
+      )}
     </div>
   );
 }
@@ -27,7 +34,9 @@ export function SideCta({ line, action, className }: { line: ReactNode; action?:
 export function VersionLines({ lines, className }: { lines: ReactNode[]; className?: string }) {
   return (
     <div className={cn('cc-version', className)}>
-      {lines.map((line, i) => <p key={i}>{line}</p>)}
+      {lines.map((line, i) => (
+        <p key={i}>{line}</p>
+      ))}
     </div>
   );
 }

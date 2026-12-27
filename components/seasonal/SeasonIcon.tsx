@@ -9,12 +9,7 @@ import { seasonIcon } from './seasonIcons';
  * Season icon. `gradient` fills it with the accent's l2-c to l4-c vertical gradient
  * (c1 to c3 when no season is given); the parent must be `.colourful` for the accent.
  */
-export function SeasonIcon({ id, size = 18, gradient = false, className }: {
-  id: SeasonId | null | undefined;
-  size?: number;
-  gradient?: boolean;
-  className?: string;
-}) {
+export function SeasonIcon({ id, size = 18, gradient = false, className }: { id: SeasonId | null | undefined; size?: number; gradient?: boolean; className?: string }) {
   const Icon = seasonIcon(id);
   const gradId = useId();
   if (!gradient) return <Icon size={size} className={className} aria-hidden />;

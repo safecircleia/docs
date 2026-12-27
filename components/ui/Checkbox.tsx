@@ -23,7 +23,9 @@ export function Checkbox({ checked, onChange, label, disabled, className, 'aria-
       onClick={() => onChange(!checked)}
       className={cn('ui-check-row', className)}
     >
-      <span className="ui-check-box"><CheckFilled className="ui-check-glyph" /></span>
+      <span className="ui-check-box">
+        <CheckFilled className="ui-check-glyph" />
+      </span>
       {label}
     </button>
   );
@@ -38,7 +40,9 @@ export function Radio({ checked, onChange, label, disabled, className, 'aria-lab
       aria-checked={checked}
       aria-label={label ? undefined : ariaLabel}
       disabled={disabled}
-      onClick={() => { if (!checked) onChange?.(); }}
+      onClick={() => {
+        if (!checked) onChange?.();
+      }}
       className={cn('ui-check-row', className)}
     >
       <span className="ui-check-box" />

@@ -38,8 +38,7 @@ function migrateAppearance(a: Raw, out: Diff) {
   if (a.avatarRadius === 'circle' || a.avatarRadius === 'squircle' || a.avatarRadius === 'square') out.avatar_radius = a.avatarRadius;
 
   const { hue, sat, lit } = a;
-  if (typeof hue === 'number' && typeof sat === 'number' && typeof lit === 'number'
-    && (hue !== DEFAULT_ACCENT.hue || sat !== DEFAULT_ACCENT.sat || lit !== DEFAULT_ACCENT.lit)) {
+  if (typeof hue === 'number' && typeof sat === 'number' && typeof lit === 'number' && (hue !== DEFAULT_ACCENT.hue || sat !== DEFAULT_ACCENT.sat || lit !== DEFAULT_ACCENT.lit)) {
     Object.assign(out, { accent_type: 'colour', hue, sat, lit });
   }
 }

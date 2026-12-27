@@ -32,13 +32,22 @@ export function DocsShell({ sections, children }: { sections: NavSection[]; chil
 
   return (
     <div className="sh-root" data-layout={docsPage ? 'docs' : undefined}>
-      <div className="sh-backdrop" data-ready="" aria-hidden="true"><div className="sh-backdrop-img sh-backdrop-docs" /></div>
+      <div className="sh-backdrop" data-ready="" aria-hidden="true">
+        <div className="sh-backdrop-img sh-backdrop-docs" />
+      </div>
       <div className="seasonal-strip sh-desktop-only" aria-hidden="true" />
       <DocsMasthead />
       <DocsMobileBar {...tabProps} />
       <main className="sh-main">
         {docsPage ? null : settingsActive ? (
-          <DocsHero asHeading seed="appearance" iconKey="settings" eyebrow={t('docs.hero_settings_eyebrow')} title={t('docs.hero_settings_title')} description={t('docs.hero_settings_body')} />
+          <DocsHero
+            asHeading
+            seed="appearance"
+            iconKey="settings"
+            eyebrow={t('docs.hero_settings_eyebrow')}
+            title={t('docs.hero_settings_title')}
+            description={t('docs.hero_settings_body')}
+          />
         ) : (
           <DocsHero asHeading={pathname === '/'} seed={section.key} iconKey={section.key} title={section.title} description={section.description} />
         )}

@@ -7,7 +7,10 @@ describe('Tabs', () => {
     const onChange = jest.fn();
     render(
       <Tabs
-        tabs={[{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta', count: 3 }]}
+        tabs={[
+          { key: 'a', label: 'Alpha' },
+          { key: 'b', label: 'Beta', count: 3 },
+        ]}
         active="a"
         onChange={onChange}
       />
@@ -20,7 +23,10 @@ describe('Tabs', () => {
 
   it('renders every variant and moves with the arrow keys', () => {
     const onChange = jest.fn();
-    const tabs = [{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta' }];
+    const tabs = [
+      { key: 'a', label: 'Alpha' },
+      { key: 'b', label: 'Beta' },
+    ];
     for (const variant of ['segmented', 'pill', 'underline', 'tabbed'] as const) {
       const { container, unmount } = render(<Tabs tabs={tabs} active="a" onChange={onChange} variant={variant} />);
       expect(container.querySelector('[role="tablist"]')).toHaveAttribute('data-variant', variant);

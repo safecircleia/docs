@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '../lib/cn';
 import { Spinner } from './ui/Spinner';
 
-export type ButtonAppearance =
-  | 'default' | 'primary' | 'danger' | 'danger-primary' | 'ghost' | 'subtle' | 'accented' | 'sponsor';
+export type ButtonAppearance = 'default' | 'primary' | 'danger' | 'danger-primary' | 'ghost' | 'subtle' | 'accented' | 'sponsor';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   appearance?: ButtonAppearance;
@@ -33,10 +32,7 @@ const hueClass: Partial<Record<ButtonAppearance, string>> = {
  * bleh button: 28px, 9px radius, b3 fill that darkens on hover (snapping on, easing out),
  * press scale .98. Primary = accent fill with black text. `to`/`href` render a link.
  */
-export function Button({
-  appearance = 'default', label, htmlButtonType, size = 'md', icon, iconRight, loading,
-  to, href, className, children, ...props
-}: ButtonProps) {
+export function Button({ appearance = 'default', label, htmlButtonType, size = 'md', icon, iconRight, loading, to, href, className, children, ...props }: ButtonProps) {
   const { t } = useTranslation();
   const cls = cn('ui-btn', hueClass[appearance], className);
   const content = loading ? (
@@ -68,12 +64,24 @@ export function Button({
       'aria-disabled': inert || undefined,
       tabIndex: inert ? -1 : rest.tabIndex,
       onClick: (e: MouseEvent<HTMLAnchorElement>) => {
-        if (inert) { e.preventDefault(); return; }
+        if (inert) {
+          e.preventDefault();
+          return;
+        }
         (onClick as MouseEventHandler<HTMLAnchorElement> | undefined)?.(e);
       },
     };
-    if (to) return <Link {...common} to={to}>{content}</Link>;
-    return <a {...common} href={href} target={href?.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{content}</a>;
+    if (to)
+      return (
+        <Link {...common} to={to}>
+          {content}
+        </Link>
+      );
+    return (
+      <a {...common} href={href} target={href?.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+        {content}
+      </a>
+    );
   }
 
   const nativeType = htmlButtonType ?? (props.type as 'button' | 'submit' | undefined) ?? 'button';

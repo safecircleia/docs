@@ -1,7 +1,5 @@
 import type { ComponentType } from 'react';
-import {
-  BrushFilled, LeafFilled, Layout2Filled, WheelchairFilled,
-} from '@mingcute/react/core-filled';
+import { BrushFilled, LeafFilled, Layout2Filled, WheelchairFilled } from '@mingcute/react/core-filled';
 import type { SettingsTab } from '../../lib/settings';
 
 export type SettingsIcon = ComponentType<{ size?: number | string; className?: string }>;

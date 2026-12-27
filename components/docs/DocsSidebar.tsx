@@ -11,7 +11,10 @@ import { Section, SideAction, SideActions } from '../shell/card';
 import { sectionIcon } from '../shell/sectionIcons';
 import { IconButton } from '../ui';
 
-interface Match { page: NavLeaf; trail: string[] }
+interface Match {
+  page: NavLeaf;
+  trail: string[];
+}
 
 const STAGGER_S = 0.03;
 const STAGGER_MAX = 10;
@@ -33,7 +36,14 @@ const pagesOf = (s: NavSection): NavNode[] => (s.key === 'overview' ? s.children
 
 function Rows({ nodes, path }: { nodes: NavNode[]; path: string }) {
   return nodes.map((node, i) => {
-    if (node.type === 'separator') return node.name ? <p key={i} className="dn-sep">{node.name}</p> : <hr key={i} className="dn-rule" />;
+    if (node.type === 'separator')
+      return node.name ? (
+        <p key={i} className="dn-sep">
+          {node.name}
+        </p>
+      ) : (
+        <hr key={i} className="dn-rule" />
+      );
     if (node.type === 'page') return <PageRow key={node.url} page={node} active={node.url === path} />;
     return <FolderRow key={`${node.name}-${i}`} folder={node} path={path} />;
   });
@@ -42,7 +52,11 @@ function Rows({ nodes, path }: { nodes: NavNode[]; path: string }) {
 function PageRow({ page, active }: { page: NavLeaf; active: boolean }) {
   return (
     <Link to={page.url} className="ui-btn ui-menu-item dn-row" aria-current={active ? 'page' : undefined}>
-      {page.icon && <span className="ui-menu-lead" aria-hidden="true">{page.icon}</span>}
+      {page.icon && (
+        <span className="ui-menu-lead" aria-hidden="true">
+          {page.icon}
+        </span>
+      )}
       <span className="ui-menu-body">{page.name}</span>
     </Link>
   );
@@ -60,11 +74,19 @@ function FolderRow({ folder, path }: { folder: NavFolder; path: string }) {
   return (
     <div className="dn-folder" data-open={open ? '' : undefined}>
       <button type="button" className="ui-btn ui-menu-item dn-row" aria-expanded={open} onClick={() => setOpen(v => !v)}>
-        {folder.icon && <span className="ui-menu-lead" aria-hidden="true">{folder.icon}</span>}
+        {folder.icon && (
+          <span className="ui-menu-lead" aria-hidden="true">
+            {folder.icon}
+          </span>
+        )}
         <span className="ui-menu-body">{folder.name}</span>
         <DownSmallFilled className="dn-chevron" aria-hidden="true" />
       </button>
-      {open && <div className="dn-children animate-menu"><Rows nodes={folder.children} path={path} /></div>}
+      {open && (
+        <div className="dn-children animate-menu">
+          <Rows nodes={folder.children} path={path} />
+        </div>
+      )}
     </div>
   );
 }
@@ -84,9 +106,15 @@ function Results({ matches, query, cursor, path }: { matches: Match[]; query: st
           aria-current={page.url === path ? 'page' : undefined}
           data-cursor={i === cursor ? '' : undefined}
         >
-          {page.icon && <span className="search-result-icon" aria-hidden="true">{page.icon}</span>}
+          {page.icon && (
+            <span className="search-result-icon" aria-hidden="true">
+              {page.icon}
+            </span>
+          )}
           <span className="search-result-main">
-            <span className="search-result-title"><HighlightText text={page.name} query={query} /></span>
+            <span className="search-result-title">
+              <HighlightText text={page.name} query={query} />
+            </span>
             <span className="search-result-body">{trail.join(' › ')}</span>
           </span>
         </Link>
@@ -138,9 +166,7 @@ export function DocsSidebar({ sections }: { sections: NavSection[] }) {
   const q = query.trim().toLowerCase();
   const matches = useMemo(() => {
     if (!q) return null;
-    return sections
-      .flatMap(s => flatten(pagesOf(s), [s.title]))
-      .filter(({ page, trail }) => `${page.name} ${trail.join(' ')}`.toLowerCase().includes(q));
+    return sections.flatMap(s => flatten(pagesOf(s), [s.title])).filter(({ page, trail }) => `${page.name} ${trail.join(' ')}`.toLowerCase().includes(q));
   }, [sections, q]);
 
   useEffect(() => {
@@ -165,7 +191,10 @@ export function DocsSidebar({ sections }: { sections: NavSection[] }) {
 
   const onFilterKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') {
-      if (query) { e.stopPropagation(); setQuery(''); } else input.current?.blur();
+      if (query) {
+        e.stopPropagation();
+        setQuery('');
+      } else input.current?.blur();
       return;
     }
     if (!matches?.length) return;
@@ -199,7 +228,10 @@ export function DocsSidebar({ sections }: { sections: NavSection[] }) {
               aria-label={t('docs.filter_pages')}
               autoComplete="off"
               spellCheck={false}
-              onChange={e => { setQuery(e.target.value); setCursor(0); }}
+              onChange={e => {
+                setQuery(e.target.value);
+                setCursor(0);
+              }}
               onKeyDown={onFilterKey}
             />
             <SearchFilled aria-hidden="true" />

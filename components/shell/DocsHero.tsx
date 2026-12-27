@@ -34,7 +34,9 @@ export function DocsHero({ seed, iconKey, eyebrow, title, description, asHeading
       </div>
       <div className="sh-hero-text">
         <p className="sh-hero-eyebrow">{eyebrow ?? t('docs.hero_eyebrow')}</p>
-        <p className="sh-hero-title" {...(asHeading ? { role: 'heading', 'aria-level': 1 } : {})}>{title}</p>
+        <p className="sh-hero-title" {...(asHeading ? { role: 'heading', 'aria-level': 1 } : {})}>
+          {title}
+        </p>
         {description && <p className="sh-hero-desc">{description}</p>}
       </div>
     </section>
