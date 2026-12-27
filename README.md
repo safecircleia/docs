@@ -37,7 +37,7 @@ bun run dev          # http://localhost:3000
 | `bun run build` | Production build |
 | `bun run types:check` | Generate Fumadocs / Next types, then `bun check` (TypeScript type check) |
 | `bun lint` | Lint with the ESLint flat config in `eslint.config.mjs` (Bun runs it) |
-| `bun run test` | `bun test --isolate` over `lib/`, `components/` and `hooks/` (settings store, prepaint script) |
+| `bun run test` | `bun test --isolate` (settings store, prepaint script) |
 
 > This is not the Next.js you know. Read the relevant guide in `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
 
