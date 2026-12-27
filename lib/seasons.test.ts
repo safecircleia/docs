@@ -92,7 +92,7 @@ describe('season table vs styles/tokens.css', () => {
 
   it('declares the same accent for every season', () => {
     for (const s of SEASONS) {
-      const rule = new RegExp(`\\[data-bleh--season="${s.id}"\\][^{]*\\{([^}]*)\\}`).exec(css);
+      const rule = new RegExp(`\\[data-bleh--season=["']${s.id}["']\\][^{]*\\{([^}]*)\\}`).exec(css);
       expect(rule, `${s.id} rule`).not.toBeNull();
       const body = rule![1];
       expect(body).toContain(`--hue-seasonal: ${s.hue};`);
